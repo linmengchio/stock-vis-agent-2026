@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>宁德时代月均价与碳酸锂月均价：双Y轴对照页（含R22风险提示、对齐小多图与数据溯源）</title>
+<style>
+body{margin:0;background:#f4f1ec;color:#33322f;font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;}
+.wrap{max-width:1180px;margin:0 auto;padding:14px;}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start;background:#fff;border:1px solid #e6e2da;border-radius:10px;padding:12px 14px;}
+h1{font-size:17px;margin:0 0 6px;line-height:1.45;font-weight:600;}
+.sub{margin:0;font-size:12px;color:#6b6a66;}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.btn{font:inherit;font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid #cfc9be;background:#fbf9f5;cursor:pointer;color:#33322f;}
+.btn:hover{background:#f1ece2;}
+.btn.active{background:#2f6fd0;border-color:#2f6fd0;color:#fff;}
+.btn.small{padding:4px 9px;}
+.chk{font-size:12px;display:flex;align-items:center;gap:4px;color:#4a4945;}
+.provenance{background:#eef4fb;border:1px solid #b9d0ea;border-left:6px solid #2f6fd0;border-radius:10px;padding:11px 14px;margin:12px 0;font-size:12.5px;line-height:1.85;color:#1e3a5f;}
+.provenance h3{margin:0 0 6px;font-size:13px;font-weight:600;}
+.provenance ul{margin:4px 0 0;padding-left:18px;}
+.provenance li{margin:1px 0;}
+.rule-warning-banner{margin:12px 0;background:#fff6d6;border:1px solid #e0b84a;border-left:6px solid #d9a520;color:#5b4300;font-size:13px;line-height:1.6;padding:10px 12px;border-radius:8px;}
+.align-note{margin:10px 0;background:#fdecea;border:1px solid #e0a29c;color:#8a2b21;font-size:12.5px;line-height:1.6;padding:8px 12px;border-radius:8px;}
+.card{background:#fff;border:1px solid #e6e2da;border-radius:10px;padding:12px 14px;margin:12px 0;}
+.card h2{font-size:14px;margin:0 0 4px;font-weight:600;color:#2b2a28;}
+.caption{font-size:11.5px;color:#7a7873;line-height:1.6;margin:0 0 8px;}
+.chart{width:100%;}
+.chart-lg{height:400px;}
+.chart-md{height:330px;}
+.statline{font-size:12.5px;color:#4a4945;line-height:1.7;margin-top:6px;border-top:1px dashed #e6e2da;padding-top:6px;}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;align-items:center;}
+details{font-size:12.5px;line-height:1.75;}
+summary{cursor:pointer;font-weight:600;font-size:13px;color:#2b2a28;}
+footer{font-size:11.5px;color:#6b6a66;line-height:1.8;padding:10px 4px 26px;}
+code{background:#f1ece2;padding:1px 4px;border-radius:4px;font-size:11px;}
+@media(max-width:760px){.chart-lg{height:330px;}.chart-md{height:290px;}.wrap{padding:8px;}}
+</style>
+</head>
+<body>
+<div class='wrap'>
+  <header class='topbar'>
+    <div>
+      <h1>宁德时代月均价与电池级碳酸锂月均价：双Y轴对照页（含对齐小多图与相关系数检验）</h1>
+      <p class='sub'>行情快照时间：<span id='snapTime'>—</span> ｜ 月度区间：<span id='rangeText'>—</span></p>
+    </div>
+    <div class='controls'>
+      <button id='btnCvd' class='btn'>色盲安全模式（Okabe-Ito 橙蓝）</button>
+      <label class='chk'><input type='checkbox' id='chkAlign'/> 人为对齐左右纵轴刻度（演示误导风险）</label>
+      <button id='btnJump' class='btn'>查看对齐小多图对比</button>
+    </div>
+  </header>
+
+  <section class='provenance' id='provenanceCard'>
+    <h3>数据源与时间标注（R23 · Data Provenance）</h3>
+    <div>行情快照时间：<strong><span id='provSnap'>—</span></strong>　｜　月度数据覆盖区间：<strong><span id='provRange'>—</span></strong>　｜　日线覆盖交易日：<strong><span id='provDays'>—</span></strong></div>
+    <ul id='provSources'><li>—</li></ul>
+    <div style='margin-top:6px;color:#3c5a7d'>口径说明：宁德时代月均价由<strong>前复权日收盘价按自然月平均</strong>计算得到；碳酸锂为<strong>电池级碳酸锂现货月均价</strong>；新能源车渗透率来自中汽协/乘联会公开月度数据。相关系数与回归线由本页实时依据 <code>STOCK_MARKET_DATA.catl.monthly</code> 计算，未做人为修饰。若某项字段缺失，对应图示会显式显示“数据缺失”，不以估算值替代。</div>
+  </section>
+
+  <div class='rule-warning-banner'>⚠️ R22 理论风险提示：双Y轴可通过独立缩放纵轴刻度制造虚假交叉与伪相关，切勿仅凭曲线重合判断相关性；建议切换查看下方「对齐小多图」与本页「散点+回归」中的真实相关系数。</div>
+
+  <div id='alignNote' class='align-note' style='display:none'>⚠️ 已开启「人为对齐刻度」：左右纵轴量程已被强制匹配到各自数据的极值，两条线的视觉重合是由刻度选择造成的，不代表相关强度。真实相关强度请以下方散点图的 Pearson r 为准（R22 / R24）。</div>
+
+  <section class='card'>
+    <h2>视图 1 · 双 Y 轴折线图（汇报模板指定版式；左轴=宁德时代月均价，右轴=碳酸锂月均价）</h2>
+    <p class='caption'>数据来源：腾讯财经前复权日K线接口（qt/ifzq.gtimg.cn，宁德时代按月平均）＋公开电池级碳酸锂现货月均价；时间口径：月度 2021-01 至 2026-12，快照时间见页面顶部。</p>
+    <div id='chartDual' class='chart chart-lg'></div>
+    <div class='statline' id='statDual'>—</div>
+  </section>
+
+  <section class='card'>
+    <h2>视图 2 · 上下对齐小多图（共享横轴，纵轴各自独立、不强行凑刻度）</h2>
+    <p class='caption'>数据来源同上（宁德时代月均价、碳酸锂月均价）；两图共享 X 轴时间范围，是替代双 Y 轴的合规对照方式（R22）。</p>
+    <div id='chartSmallMul' class='chart chart-lg'></div>
+    <div class='statline'>上：宁德时代月均价（元/股，纵轴非零起点）；下：碳酸锂月均价（元/吨，纵轴非零起点）。两图联动缩放，请勿跨图目测比较绝对高度。</div>
+  </section>
+
+  <section class='card'>
+    <h2>视图 3 · 相关性检验：散点 + 线性回归 + Pearson r（R09 / R24）</h2>
+    <p class='caption'>数据来源：<code>STOCK_MARKET_DATA.catl.monthly</code>（宁德时代除权后月均价、碳酸锂月均价、月度涨跌幅、新能源车渗透率）；时间口径随上方窗口刷选实时更新。</p>
+    <div class='row'>
+      <button id='btnModeLevel' class='btn small active'>价格水平散点</button>
+      <button id='btnModeRet' class='btn small'>月度收益率散点</button>
+    </div>
+    <div id='chartScatter' class='chart chart-md'></div>
+    <div class='statline' id='statScatter'>—</div>
+  </section>
+
+  <section class='card'>
+    <h2>视图 4 · 基期=100 归一化对比（同量纲对照，R05）</h2>
+    <p class='caption'>数据来源同上；基期取当前分析窗口首月（=100），可切换对数坐标（R21）。</p>
+    <label class='chk'><input type='checkbox' id='chkLog'/> 对数坐标（R21，基期=100 指数可安全取对数）</label>
+    <div id='chartNorm' class='chart chart-md'></div>
+    <div class='statline' id='statNorm'>—</div>
+  </section>
+
+  <section class='card'>
+    <details>
+      <summary>设计理由卡（点击展开，R33）</summary>
+      <p><strong>视图 1 · 双 Y 轴折线图</strong>：类型=双 Y 轴折线（汇报模板指定）。字段→通道：ym（有序 T）→ X 轴位置；宁德时代月均价（Q）→ 左轴位置；碳酸锂月均价（Q）→ 右轴位置；序列身份 → 色相 + 实线/虚线冗余编码（R14）。交互意图：Explore（dataZoom 缩放）、Filter（窗口刷选）、Connect（联动下游视图与统计量）、Select（接收散点图定位）。规则出处：R22（妥协版：警示横幅 + 小多图切换）、R05、R19、R23、R25。<em>弱化/隐藏了什么：两条轴各自独立缩放，线段贴合程度完全取决于刻度选择，掩盖了真实量纲差异与真实相关系数。</em></p>
+      <p><strong>视图 2 · 上下对齐小多图</strong>：类型=共享横轴的两张折线小多图。字段→通道：ym → 共享 X 轴；两条价格分别 → 各自 Y 轴位置。交互：Explore（同步区间滑块）、Connect（与视图 1/3/4 窗口联动）、Select（跨图 axisPointer 对齐）。规则出处：R22（推荐替代方案）、R13（接近性原则分组）、R20（概览+细节）。<em>弱化/隐藏了什么：不能在单一坐标系内直接读取两条曲线的交点，需跨图目测；两图纵轴起点不同，需分别读刻度。</em></p>
+      <p><strong>视图 3 · 散点 + 线性回归</strong>：类型=散点图 + 回归拟合线（支持价格水平 / 月度收益率两种模式）。字段→通道：碳酸锂月均价或月度涨跌幅（Q）→ X 位置；宁德时代月均价或月度收益率（Q）→ Y 位置；新能源车渗透率（Q）→ 气泡面积（半径按平方根映射）。交互：Reconfigure（模式切换，消除伪回归）、Select（点击定位月份）、Connect（窗口重算）。规则出处：R09、R24、R12（面积开方）、R06。<em>弱化/隐藏了什么：散点不含时间先后顺序，无法读出领先/滞后关系；气泡面积不用于精确差值读取；r 仅度量线性相关，不代表因果。</em></p>
+      <p><strong>视图 4 · 基期=100 归一化对比</strong>：类型=同轴双折线，可切对数坐标。字段→通道：ym → X 位置；归一化指数（Q）→ Y 位置。交互：Reconfigure（线性/对数）、Encode（色盲安全色板重绘）、Explore。规则出处：R05、R21、R16 / R17、R18。<em>弱化/隐藏了什么：归一化后无法读出绝对价格；不同基期会改变两条指数曲线的相对视觉位置。</em></p>
+    </details>
+  </section>
+
+  <section class='card'>
+    <details open>
+      <summary>图表文字替代摘要（Alt Summary，R33）</summary>
+      <p id='altText' style='margin:8px 0 0'>—</p>
+    </details>
+  </section>
+
+  <footer>
+    数据源：<span id='ftSources'>—</span><br/>
+    行情快照时间：<span id='ftSnap'>—</span>　｜　月度区间：<span id='ftRange'>—</span>　｜　日线交易日数：<span id='ftDays'>—</span><br/>
+    口径说明：宁德时代月均价由前复权日收盘价按自然月平均得到，碳酸锂为电池级现货月均价，新能源车渗透率来自中汽协/乘联会公开数据；本页 Pearson r、回归线与归一化指数由页面实时依据 <code>STOCK_MARKET_DATA.catl.monthly</code> 计算，未做人为修饰；缺失字段会显式标注“数据缺失”。
+  </footer>
+</div>
+<script src='./lib/echarts.min.js'></script>
+<script src='./data/stock_market_bundle.js'></script>
+<script>
+(function(){
+  var M = window.STOCK_MARKET_DATA || {};
+  var meta = M.meta || {};
+  var FALLBACK_SNAPSHOT = '2026-12-18 16:14';
+  var FALLBACK_SOURCES = [
+    '腾讯财经实时/收盘批量行情接口 (qt.gtimg.cn)',
+    '腾讯财经前复权日K线接口 (web.ifzq.gtimg.cn)',
+    '东方财富 F10 财务分析与主营构成接口',
+    '公开电池级碳酸锂现货月均价与中汽协/乘联会新能源车渗透率'
+  ];
+  var snapshotTime = meta.snapshotTime || M.snapshotTime || FALLBACK_SNAPSHOT;
+  var sources = (meta.sources && meta.sources.length) ? meta.sources : ((M.sources && M.sources.length) ? M.sources : FALLBACK_SOURCES);
+  var klineRange = meta.klineRange || M.klineRange || null;
+  var totalDays = meta.totalTradingDays || M.totalTradingDays || null;
+
+  function el(id){ return document.getElementById(id); }
+
+  el('snapTime').textContent = snapshotTime;
+  el('provSnap').textContent = snapshotTime;
+  el('ftSnap').textContent = snapshotTime;
+
+  el('ftSources').textContent = sources.join('；');
+  var ul = el('provSources');
+  ul.innerHTML = '';
+  for(var sIdx = 0; sIdx < sources.length; sIdx++){
+    var li = document.createElement('li');
+    li.textContent = sources[sIdx];
+    ul.appendChild(li);
+  }
+
+  var daysText = (totalDays != null) ? (totalDays + ' 个交易日') : '未提供';
+  var kRangeText = (klineRange && klineRange.length === 2) ? (klineRange[0] + ' 至 ' + klineRange[1]) : '未提供';
+  el('provDays').textContent = daysText + '（日线区间 ' + kRangeText + '）';
+  el('ftDays').textContent = daysText + '（日线区间 ' + kRangeText + '）';
+
+  var rowsAll = ((M.catl || {}).monthly || []).filter(function(d){
+    return d && d.avgClose != null && d.lithiumPrice != null;
+  }).map(function(d){
+    return {
+      ym: d.ym,
+      avgClose: Number(d.avgClose),
+      lithiumPrice: Number(d.lithiumPrice),
+      monthReturn: (d.monthReturn != null ? Number(d.monthReturn) : null),
+      nevPenetration: (d.nevPenetration != null ? Number(d.nevPenetration) : null)
+    };
+  });
+
+  if(!rowsAll.length){
+    el('chartDual').innerHTML = '<p style=\'font-size:13px;color:#8a2b21\'>数据缺失：未在 STOCK_MARKET_DATA.catl.monthly 中读取到有效的宁德时代月均价与碳酸锂月均价字段。请核对数据包 ./data/stock_market_bundle.js 是否已正确加载（R23：不以估算值替代真实数据）。</p>';
+    el('provRange').textContent = '数据缺失';
+    el('rangeText').textContent = '数据缺失';
+    el('ftRange').textContent = '数据缺失';
+    el('altText').textContent = '数据缺失：未能读取宁德时代月均价与碳酸锂月均价月度序列，本页所有视图无法渲染。数据源：' + sources.join('；') + '；行情快照时间：' + snapshotTime + '。';
+    return;
+  }
+
+  for(var i0 = 0; i0 < rowsAll.length; i0++){
+    if(rowsAll[i0].monthReturn == null && i0 > 0){
+      rowsAll[i0].monthReturn = (rowsAll[i0].avgClose / rowsAll[i0 - 1].avgClose - 1) * 100;
+    }
+    rowsAll[i0].lithRet = (i0 > 0) ? ((rowsAll[i0].lithiumPrice / rowsAll[i0 - 1].lithiumPrice - 1) * 100) : null;
+  }
+
+  var monthRangeText = rowsAll[0].ym + ' 至 ' + rowsAll[rowsAll.length - 1].ym + '（共 ' + rowsAll.length + ' 个月）';
+  el('rangeText').textContent = monthRangeText;
+  el('provRange').textContent = monthRangeText;
+  el('ftRange').textContent = monthRangeText;
+
+  var SCHEMES = {
+    normal: { catl: '#2f6fd0', lith: '#e08a1e', reg: '#6f6a60', grid: '#e9e5dd' },
+    cvd:    { catl: '#0072b2', lith: '#d55e00', reg: '#6f6a60', grid: '#e9e5dd' }
+  };
+  var scheme = SCHEMES.normal;
+  var isCvd = false;
+
+  var state = { start: 0, end: rowsAll.length - 1, scatterMode: 'level', aligned: false, logNorm: false };
+
+  function sub(){ return rowsAll.slice(state.start, state.end + 1); }
+
+  function pearson(xs, ys){
+    var n = xs.length;
+    if(n < 3) return null;
+    var sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+    for(var i = 0; i < n; i++){ sx += xs[i]; sy += ys[i]; sxx += xs[i] * xs[i]; syy += ys[i] * ys[i]; sxy += xs[i] * ys[i]; }
+    var num = n * sxy - sx * sy;
+    var den = Math.sqrt((n * sxx - sx * sx) * (n * syy - sy * sy));
+    if(!den) return null;
+    return num / den;
+  }
+
+  function linreg(xs, ys){
+    var n = xs.length;
+    if(n < 2) return null;
+    var sx = 0, sy = 0, sxx = 0, sxy = 0;
+    for(var i = 0; i < n; i++){ sx += xs[i]; sy += ys[i]; sxx += xs[i] * xs[i]; sxy += xs[i] * ys[i]; }
+    var d = n * sxx - sx * sx;
+    if(!d) return null;
+    var b = (n * sxy - sx * sy) / d;
+    var a = (sy - b * sx) / n;
+    return { slope: b, intercept: a };
+  }
+
+  function regionStats(){
+    var s = sub();
+    var c0 = s[0].avgClose, c1 = s[s.length - 1].avgClose;
+    var l0 = s[0].lithiumPrice, l1 = s[s.length - 1].lithiumPrice;
+    var xs = [], ys = [], rx = [], ry = [];
+    for(var i = 0; i < s.length; i++){
+      xs.push(s[i].lithiumPrice); ys.push(s[i].avgClose);
+      if(s[i].lithRet != null && s[i].monthReturn != null){ rx.push(s[i].lithRet); ry.push(s[i].monthReturn); }
+    }
+    return {
+      start: s[0].ym, end: s[s.length - 1].ym, n: s.length,
+      catlChg: (c1 / c0 - 1) * 100,
+      lithChg: (l1 / l0 - 1) * 100,
+      rLevel: pearson(xs, ys),
+      rRet: pearson(rx, ry)
+    };
+  }
+
+  var chartDual = echarts.init(el('chartDual'));
+  var chartSmall = echarts.init(el('chartSmallMul'));
+  var chartScatter = echarts.init(el('chartScatter'));
+  var chartNorm = echarts.init(el('chartNorm'));
+
+  function pctZoom(){
+    var n = rowsAll.length;
+    var d = Math.max(n - 1, 1);
+    return { start: state.start / d * 100, end: state.end / d * 100 };
+  }
+
+  function dualOption(){
+    var s = rowsAll;
+    var yms = s.map(function(d){ return d.ym; });
+    var catl = s.map(function(d){ return d.avgClose; });
+    var lith = s.map(function(d){ return d.lithiumPrice; });
+    var y0 = { type: 'value', name: '宁德时代月均价（元/股）', nameLocation: 'middle', nameGap: 48, nameTextStyle: { fontSize: 11 }, scale: false, splitLine: { lineStyle: { color: scheme.grid } }, axisLabel: { fontSize: 11 } };
+    var y1 = { type: 'value', name: '碳酸锂月均价（元/吨）', nameLocation: 'middle', nameGap: 62, nameTextStyle: { fontSize: 11 }, scale: false, splitLine: { show: false }, axisLabel: { fontSize: 11 } };
+    if(state.aligned){
+      y0.min = Math.min.apply(null, catl); y0.max = Math.max.apply(null, catl);
+      y1.min = Math.min.apply(null, lith); y1.max = Math.max.apply(null, lith);
+    }
+    var z = pctZoom();
+    return {
+      animationDuration: 400,
+      legend: { data: ['宁德时代月均价', '碳酸锂月均价'], top: 6, textStyle: { fontSize: 11 } },
+      tooltip: {
+        trigger: 'axis',
+        formatter: function(ps){
+          var d = rowsAll[ps[0].dataIndex];
+          if(!d) return '';
+          return d.ym + '<br/>宁德时代月均价：' + d.avgClose.toFixed(2) + ' 元/股<br/>碳酸锂月均价：' + d.lithiumPrice.toLocaleString() + ' 元/吨<br/>宁德时代月收益：' + (d.monthReturn == null ? '—' : d.monthReturn.toFixed(2) + '%') + '<br/>碳酸锂月涨跌：' + (d.lithRet == null ? '—' : d.lithRet.toFixed(2) + '%');
+        }
+      },
+      grid: { left: 66, right: 76, top: 54, bottom: 66 },
+      xAxis: { type: 'category', data: yms, boundaryGap: false, axisLabel: { fontSize: 11 } },
+      yAxis: [y0, y1],
+      dataZoom: [
+        { type: 'slider', start: z.start, end: z.end, bottom: 12, height: 18, showDetail: false },
+        { type: 'inside' }
+      ],
+      series: [
+        { name: '宁德时代月均价', type: 'line', yAxisIndex: 0, data: catl, symbol: 'none', lineStyle: { width: 2, color: scheme.catl }, itemStyle: { color: scheme.catl } },
+        { name: '碳酸锂月均价', type: 'line', yAxisIndex: 1, data: lith, symbol: 'none', lineStyle: { width: 2, type: 'dashed', color: scheme.lith }, itemStyle: { color: scheme.lith } }
+      ]
+    };
+  }
+
+  function smallMulOption(){
+    var s = rowsAll;
+    var yms = s.map(function(d){ return d.ym; });
+    var catl = s.map(function(d){ return d.avgClose; });
+    var lith = s.map(function(d){ return d.lithiumPrice; });
+    var z = pctZoom();
+    return {
+      tooltip: { trigger: 'axis' },
+      axisPointer: { link: [{ xAxisIndex: 'all' }] },
+      grid: [
+        { left: 74, right: 40, top: 34, height: '30%' },
+        { left: 74, right: 40, top: '60%', height: '26%' }
+      ],
+      xAxis: [
+        { type: 'category', gridIndex: 0, data: yms, boundaryGap: false, axisLabel: { show: false } },
+        { type: 'category', gridIndex: 1, data: yms, boundaryGap: false, axisLabel: { fontSize: 11 } }
+      ],
+      yAxis: [
+        { type: 'value', gridIndex: 0, name: '宁德时代（元/股，非零起点）', nameTextStyle: { fontSize: 11 }, min: function(v){ return Math.floor(v.min * 0.95); }, splitLine: { lineStyle: { color: scheme.grid } }, axisLabel: { fontSize: 11 } },
+        { type: 'value', gridIndex: 1, name: '碳酸锂（元/吨，非零起点）', nameTextStyle: { fontSize: 11 }, min: function(v){ return Math.floor(v.min * 0.9 / 1000) * 1000; }, splitLine: { lineStyle: { color: scheme.grid } }, axisLabel: { fontSize: 11 } }
+      ],
+      dataZoom: [
+        { type: 'slider', xAxisIndex: [0, 1], bottom: 8, height: 16, start: z.start, end: z.end, showDetail: false }
+      ],
+      series: [
+        { name: '宁德时代月均价', type: 'line', xAxisIndex: 0, yAxisIndex: 0, data: catl, symbol: 'none', lineStyle: { width: 2, color: scheme.catl } },
+        { name: '碳酸锂月均价', type: 'line', xAxisIndex: 1, yAxisIndex: 1, data: lith, symbol: 'none', lineStyle: { width: 2, color: scheme.lith } }
+      ]
+    };
+  }
+
+  function scatterOption(){
+    var s = sub();
+    var pts = [], xs = [], ys = [];
+    if(state.scatterMode === 'level'){
+      for(var i = 0; i < s.length; i++){
+        var d = s[i];
+        pts.push({ value: [d.lithiumPrice, d.avgClose], ym: d.ym, pen: d.nevPenetration, rowIdx: state.start + i });
+        xs.push(d.lithiumPrice); ys.push(d.avgClose);
+      }
+    } else {
+      for(var j = 1; j < s.length; j++){
+        var d2 = s[j];
+        if(d2.lithRet == null || d2.monthReturn == null) continue;
+        pts.push({ value: [d2.lithRet, d2.monthReturn], ym: d2.ym, pen: d2.nevPenetration, rowIdx: state.start + j });
+        xs.push(d2.lithRet); ys.push(d2.monthReturn);
+      }
+    }
+    var lr = linreg(xs, ys);
+    var lineData = [];
+    if(lr && xs.length > 2){
+      var xMin = Math.min.apply(null, xs), xMax = Math.max.apply(null, xs);
+      lineData = [
+        [xMin, lr.slope * xMin + lr.intercept],
+        [xMax, lr.slope * xMax + lr.intercept]
+      ];
+    }
+    var xName = (state.scatterMode === 'level') ? '碳酸锂月均价（元/吨）' : '碳酸锂月度涨跌幅（%）';
+    var yName = (state.scatterMode === 'level') ? '宁德时代月均价（元/股）' : '宁德时代月度收益率（%）';
+    return {
+      legend: { data: ['月份样本', '线性回归'], top: 6, textStyle: { fontSize: 11 } },
+      tooltip: {
+        trigger: 'item',
+        formatter: function(p){
+          if(p.seriesName === '线性回归') return '线性回归拟合线';
+          var d = p.data;
+          return d.ym + '<br/>X：' + d.value[0].toFixed(2) + '<br/>Y：' + d.value[1].toFixed(2) + '<br/>新能源车渗透率：' + (d.pen == null ? '数据缺失' : d.pen + '%') + '<br/>点击可定位到上方双Y轴视图该月份';
+        }
+      },
+      grid: { left: 68, right: 28, top: 54, bottom: 58 },
+      xAxis: { type: 'value', name: xName, nameLocation: 'middle', nameGap: 30, nameTextStyle: { fontSize: 11 }, scale: true, splitLine: { lineStyle: { color: scheme.grid } }, axisLabel: { fontSize: 11 } },
+      yAxis: { type: 'value', name: yName, nameLocation: 'middle', nameGap: 46, nameTextStyle: { fontSize: 11 }, scale: true, splitLine: { lineStyle: { color: scheme.grid } }, axisLabel: { fontSize: 11 } },
+      series: [
+        {
+          name: '月份样本', type: 'scatter', data: pts,
+          symbolSize: function(val, params){
+            var pen = (params && params.data) ? params.data.pen : null;
+            if(pen == null || isNaN(pen)) return 9;
+            return 4 + Math.sqrt(Math.max(pen, 0)) * 1.6;
+          },
+          itemStyle: { color: scheme.catl, opacity: 0.72, borderColor: '#ffffff', borderWidth: 0.5 }
+        },
+        { name: '线性回归', type: 'line', data: lineData, symbol: 'none', tooltip: { show: false }, lineStyle: { width: 2, type: 'dashed', color: scheme.reg } }
+      ]
+    };
+  }
+
+  function normOption(){
+    var s = sub();
+    var base = s[0];
+    var yms = s.map(function(d){ return d.ym; });
+    var ci = s.map(function(d){ return +(d.avgClose / base.avgClose * 100).toFixed(2); });
+    var li = s.map(function(d){ return +(d.lithiumPrice / base.lithiumPrice * 100).toFixed(2); });
+    return {
+      legend: { data: ['宁德时代（基期=100）', '碳酸锂（基期=100）'], top: 6, textStyle: { fontSize: 11 } },
+      tooltip: { trigger: 'axis' },
+      grid: { left: 66, right: 32, top: 54, bottom: 50 },
+      xAxis: { type: 'category', data: yms, boundaryGap: false, axisLabel: { fontSize: 11 } },
+      yAxis: { type: (state.logNorm ? 'log' : 'value'), name: '指数（' + base.ym + ' = 100）', nameTextStyle: { fontSize: 11 }, scale: !state.logNorm, splitLine: { lineStyle: { color: scheme.grid } }, axisLabel: { fontSize: 11 } },
+      series: [
+        { name: '宁德时代（基期=100）', type: 'line', data: ci, symbol: 'none', lineStyle: { width: 2, color: scheme.catl } },
+        { name: '碳酸锂（基期=100）', type: 'line', data: li, symbol: 'none', lineStyle: { width: 2, color: scheme.lith } }
+      ]
+    };
+  }
+
+  function updateAlt(st){
+    el('altText').textContent = '本页含 4 个视图。数据源：' + sources.join('；') + '；行情快照时间：' + snapshotTime + '；月度区间 ' + rowsAll[0].ym + ' 至 ' + rowsAll[rowsAll.length - 1].ym + '。当前窗口 ' + st.start + ' 至 ' + st.end + '（' + st.n + ' 个月）：宁德时代月均价区间变化 ' + st.catlChg.toFixed(2) + '%，碳酸锂月均价区间变化 ' + st.lithChg.toFixed(2) + '%。价格水平 Pearson r = ' + (st.rLevel == null ? '无法计算' : st.rLevel.toFixed(3)) + '，月度收益率 Pearson r = ' + (st.rRet == null ? '无法计算' : st.rRet.toFixed(3)) + '。双 Y 轴中两线的视觉贴合程度取决于纵轴刻度选择，不能作为相关性证据；请以散点回归的 r 值判断相关强度。';
+  }
+
+  function renderSubset(){
+    chartScatter.setOption(scatterOption(), true);
+    chartNorm.setOption(normOption(), true);
+    var s = sub();
+    var st = regionStats();
+    el('statNorm').innerHTML = '归一化基点：' + s[0].ym + ' = 100；窗口最后一个月 ' + s[s.length - 1].ym + ' 时宁德时代指数 ' + (s[s.length - 1].avgClose / s[0].avgClose * 100).toFixed(1) + '，碳酸锂指数 ' + (s[s.length - 1].lithiumPrice / s[0].lithiumPrice * 100).toFixed(1) + '。' + (state.logNorm ? '当前为对数坐标（R21）。' : '当前为线性坐标。') + ' 数据来源：' + sources[0] + ' 等；快照 ' + snapshotTime + '。';
+    el('statDual').innerHTML = '当前窗口：' + st.start + ' ~ ' + st.end + '（' + st.n + ' 个月）。宁德时代月均价区间变化 ' + st.catlChg.toFixed(2) + '%，碳酸锂月均价区间变化 ' + st.lithChg.toFixed(2) + '%。' + (state.aligned ? '<strong style=\'color:#8a2b21\'>⚠️ 已开启人为对齐刻度：两线视觉重合由刻度选择造成，不代表相关强度。</strong>' : '当前纵轴采用各自自然刻度（未做人为对齐）。') + ' 数据源：宁德时代前复权日K线按月平均 + 电池级碳酸锂现货月均价；快照时间 ' + snapshotTime + '。';
+    el('statScatter').innerHTML = '（' + st.start + ' ~ ' + st.end + '）价格水平 Pearson r = ' + (st.rLevel == null ? '无法计算' : st.rLevel.toFixed(3)) + '（水平序列含共同趋势，存在伪回归风险，仅供参考）；月度收益率 Pearson r = ' + (st.rRet == null ? '无法计算' : st.rRet.toFixed(3)) + '。气泡面积按新能源车渗透率平方根映射（R12）。' + (state.scatterMode === 'level' ? ' 当前展示：价格水平散点。' : ' 当前展示：月度收益率散点。') + ' 数据源：STOCK_MARKET_DATA.catl.monthly（快照 ' + snapshotTime + '）。';
+    updateAlt(st);
+  }
+
+  function renderAll(){
+    chartDual.setOption(dualOption(), true);
+    chartSmall.setOption(smallMulOption(), true);
+    renderSubset();
+  }
+
+  chartDual.on('dataZoom', function(){
+    var opt = chartDual.getOption();
+    var dz = opt.dataZoom && opt.dataZoom[0];
+    if(!dz) return;
+    var n = rowsAll.length;
+    var st = Math.round((dz.start || 0) / 100 * (n - 1));
+    var en = Math.round((dz.end != null ? dz.end : 100) / 100 * (n - 1));
+    if(st < 0) st = 0;
+    if(en > n - 1) en = n - 1;
+    if(st >= en) return;
+    if(st === state.start && en === state.end) return;
+    state.start = st; state.end = en;
+    try {
+      chartSmall.dispatchAction({ type: 'dataZoom', dataZoomIndex: 0, start: st / (n - 1) * 100, end: en / (n - 1) * 100 });
+    } catch(e){}
+    renderSubset();
+  });
+
+  chartSmall.on('dataZoom', function(){
+    var opt = chartSmall.getOption();
+    var dz = opt.dataZoom && opt.dataZoom[0];
+    if(!dz) return;
+    var n = rowsAll.length;
+    var st = Math.round((dz.start || 0) / 100 * (n - 1));
+    var en = Math.round((dz.end != null ? dz.end : 100) / 100 * (n - 1));
+    if(st >= en) return;
+    if(st === state.start && en === state.end) return;
+    state.start = Math.max(0, st); state.end = Math.min(n - 1, en);
+    try {
+      chartDual.dispatchAction({ type: 'dataZoom', dataZoomIndex: 0, start: state.start / (n - 1) * 100, end: state.end / (n - 1) * 100 });
+    } catch(e){}
+    renderSubset();
+  });
+
+  chartScatter.on('click', function(p){
+    if(!p || !p.data || p.seriesName !== '月份样本') return;
+    var idx = p.data.rowIdx;
+    if(idx == null) return;
+    var d = rowsAll[idx];
+    if(!d) return;
+    try { chartDual.dispatchAction({ type: 'showTip', seriesIndex: 0, dataIndex: idx }); } catch(e){}
+    el('statDual').innerHTML = '已选中：' + d.ym + '。宁德时代月均价 ' + d.avgClose.toFixed(2) + ' 元/股（月收益 ' + (d.monthReturn == null ? '数据缺失' : d.monthReturn.toFixed(2) + '%') + '）；碳酸锂月均价 ' + d.lithiumPrice.toLocaleString() + ' 元/吨（月涨跌 ' + (d.lithRet == null ? '数据缺失' : d.lithRet.toFixed(2) + '%') + '）。' + (state.aligned ? '⚠️ 当前双轴已人为对齐，视觉位置无相关含义。' : '') + ' 数据快照时间：' + snapshotTime + '。';
+  });
+
+  el('btnCvd').addEventListener('click', function(){
+    isCvd = !isCvd;
+    scheme = isCvd ? SCHEMES.cvd : SCHEMES.normal;
+    this.textContent = isCvd ? '已开启色盲安全模式（点击恢复正常配色）' : '色盲安全模式（Okabe-Ito 橙蓝）';
+    this.classList.toggle('active', isCvd);
+    renderAll();
+  });
+
+  el('chkAlign').addEventListener('change', function(){
+    state.aligned = !!this.checked;
+    el('alignNote').style.display = state.aligned ? 'block' : 'none';
+    chartDual.setOption(dualOption(), true);
+    renderSubset();
+  });
+
+  el('btnModeLevel').addEventListener('click', function(){
+    state.scatterMode = 'level';
+    this.classList.add('active');
+    el('btnModeRet').classList.remove('active');
+    renderSubset();
+  });
+
+  el('btnModeRet').addEventListener('click', function(){
+    state.scatterMode = 'return';
+    this.classList.add('active');
+    el('btnModeLevel').classList.remove('active');
+    renderSubset();
+  });
+
+  el('chkLog').addEventListener('change', function(){
+    state.logNorm = !!this.checked;
+    chartNorm.setOption(normOption(), true);
+    renderSubset();
+  });
+
+  el('btnJump').addEventListener('click', function(){
+    var t = document.getElementById('chartSmallMul');
+    if(t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  window.addEventListener('resize', function(){
+    chartDual.resize(); chartSmall.resize(); chartScatter.resize(); chartNorm.resize();
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

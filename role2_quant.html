@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>新能源锂电 8 标的日频风险收益与策略回测工作台</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f4;color:#2b2b2b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif}
+.wrap{max-width:1400px;margin:0 auto;padding:18px 16px 44px}
+h1{font-size:19px;margin:0 0 6px;font-weight:700}
+.sub{font-size:12px;color:#6b6b6b;line-height:1.6}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+button,select{font-size:12px;padding:6px 10px;border:1px solid #cfc9bf;background:#fff;border-radius:6px;cursor:pointer;color:#2b2b2b;font-family:inherit}
+button:hover{background:#f2ede5}
+button.on{background:#2b2b2b;color:#fff;border-color:#2b2b2b}
+.grid{display:grid;gap:14px;margin-top:14px}
+.g2{grid-template-columns:1fr 1fr}
+@media(max-width:960px){.g2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e6e1d8;border-radius:10px;padding:12px 14px}
+.card h2{font-size:14px;margin:0 0 4px;font-weight:700}
+.card h3{font-size:12px;margin:10px 0 2px;font-weight:600;color:#444}
+.card .note{font-size:11px;color:#7a7a7a;line-height:1.55;margin-bottom:6px}
+.chart{width:100%}
+details{margin-top:8px;font-size:12px;color:#4a4a4a}
+details summary{cursor:pointer;color:#4C78A8;font-size:12px;outline:none}
+details p{margin:6px 0;line-height:1.65}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border-bottom:1px solid #eee7dc;padding:5px 7px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:#5c5c5c;font-weight:600;background:#fbf9f5}
+.up{color:#d9483b}
+.down{color:#1e8e68}
+body.cvd .up{color:#D55E00}
+body.cvd .down{color:#0072B2}
+.kpi{display:flex;flex-wrap:wrap;gap:9px}
+.kpi .box{flex:1 1 132px;background:#fbf9f5;border:1px solid #eee7dc;border-radius:8px;padding:8px 10px}
+.kpi .box .lab{font-size:11px;color:#7a7a7a;line-height:1.4}
+.kpi .box .val{font-size:16px;font-weight:700;margin-top:3px}
+.alertbar{background:#fdf6ec;border:1px solid #f0e1c4;border-radius:8px;padding:9px 11px;font-size:12px;color:#5c4a2a;line-height:1.7;margin-bottom:8px}
+#outlierBody tr{cursor:pointer}
+#outlierBody tr:hover{background:#fbf6ec}
+footer{margin-top:18px;font-size:11px;color:#7a7a7a;line-height:1.8}
+.scrollx{overflow-x:auto}
+.maxh{max-height:420px;overflow-y:auto}
+</style>
+</head>
+<body>
+<div class='wrap'>
+<h1>新能源锂电板块 8 标的日频统计特征与策略回测工作台</h1>
+<div class='sub'>区间 2021-01-04 至 2026-12-18（1445 个交易日，日频）｜数据快照时间 2026-12-18 16:14｜标的：宁德时代 sz300750、比亚迪 sz002594、亿纬锂能 sz300014、国轩高科 sz002074、天齐锂业 sz002466、创业板指 sz399006、沪深300 sh000300、中证新能车 sz399976</div>
+<div class='bar'>
+<label class='sub'>分析标的 <select id='stockSelect'></select></label>
+<button id='btnLog' class='on'>净值对数刻度</button>
+<button id='btnLinear'>净值线性刻度</button>
+<button id='btnCvd'>色盲安全模式（Okabe-Ito 橙蓝）</button>
+</div>
+<div class='bar'>
+<label class='sub'>快捷区间</label>
+<button class='qrange on' data-q='all'>全周期 2021-01-04 ~ 2026-12-18</button>
+<button class='qrange' data-q='p1'>2021–2023</button>
+<button class='qrange' data-q='p2'>2024–2026</button>
+<button class='qrange' data-q='p3'>近 6 个月</button>
+<button id='btnReset'>重置为全周期</button>
+</div>
+<div class='bar'>
+<button onclick='exportNav()'>导出 逐日净值 CSV</button>
+<button onclick='exportDd()'>导出 逐日回撤 CSV</button>
+<button onclick='exportStats()'>导出 区间统计指标 CSV</button>
+<button onclick='exportCorr()'>导出 相关矩阵 CSV</button>
+<button onclick='exportOutliers()'>导出 离群日清单 CSV</button>
+<button onclick='exportTrades()'>导出 策略调仓记录 CSV</button>
+</div>
+
+<div class='card' style='margin-top:14px'>
+<h2>① 累计净值（基期=100）与水下回撤：上下对齐、共享时间轴的双画布小多图</h2>
+<div class='note'>为遵循 R22（禁止默认双 Y 轴），本视图拆为两个上下对齐的独立画布：上画布为基期=100 归一化净值，下画布为同一标的的水下回撤（相对历史峰值的跌幅，0 基线向下，R17/R19）。两画布使用完全相同的交易日序列以保证横向严格对齐，dataZoom 区间双向同步（R20/R26）：拖动任一滑块或滚轮缩放，另一画布自动对齐，并联动重算直方图、相关矩阵、滚动 Beta、指标卡、指标表与离群日清单（R28）。3 个基准指数统一用中性灰以降低视觉噪声（R15）。</div>
+<h3>①-a 基期=100 累计净值</h3>
+<div class='bar' style='margin-top:0'>
+<label class='sub'>坐标刻度一键切换：</label>
+<button id='btnLog2' class='on'>对数刻度（观察等比例涨跌）</button>
+<button id='btnLinear2'>线性刻度</button>
+</div>
+<div id='eqChart' class='chart' style='height:330px'></div>
+<h3>①-b 水下回撤（对标历史峰值，0 基线向下）</h3>
+<div id='ddChart' class='chart' style='height:230px'></div>
+<details>
+<summary>图表文字替代摘要（Alt Text Summary，R33）</summary>
+<p id='altEq'></p>
+<p id='altDd'></p>
+</details>
+<details>
+<summary>设计理由卡（R33）</summary>
+<p><b>图表类型</b>：上下对齐的双画布小多图（上=单 Y 轴折线图，下=单 Y 轴面积图），替代双 Y 轴方案。<br/><b>字段→通道</b>：交易日 T→X 位置（两画布共用同一 dates 序列）；归一化净值 Q→Y 位置与折线长度（对数刻度）；水下回撤 Q→Y 位置与填充面积；标的 N→色相（8 色上限，基准指数用中性灰）。<br/><b>交互意图</b>：Explore（dataZoom 拖拽缩放与滚轮，双向同步）、Reconfigure（对数↔线性一键切换，两处按钮联动）、Select（下拉框/图例选择标的）、Connect（区间刷选与快捷区间按钮联动其余视图）、Elaborate（tooltip）。<br/><b>引用规则</b>：R05、R19、R20、R21、R22、R23、R26、R27/Yi 交互分类、R28、R15。<br/><b>弱化或隐藏了什么</b>：对数刻度压缩了短期波动的视觉幅度，绝对股价与成交量被隐藏；8 条曲线同屏时非选中标的细节可读性下降；水下回撤不呈现跌幅持续时长与恢复时间，也不标注回撤起止日期区间；双画布靠区间同步而非共享坐标系。</p>
+</details>
+</div>
+
+<div class='card' style='margin-top:14px'>
+<h2>⑨ 区间统计指标卡与分布特征（随快捷区间/dataZoom/标的切换实时刷新）</h2>
+<div class='note'>当前口径：<span id='kpiTitle'></span>。红涨绿跌默认开启并叠加 ▲/▼ 符号冗余（R14/R18）；切换「色盲安全模式」后颜色同步变为 Okabe-Ito 橙蓝（R18）。偏度与超额峰度为样本矩估计，小样本区间下稳定性有限。</div>
+<div id='kpiCards' class='kpi'></div>
+<details><summary>文字替代摘要（R33）</summary><p id='altKpi'></p></details>
+<details><summary>设计理由卡（R33）</summary>
+<p><b>图表类型</b>：KPI 卡片组（12 张小卡）+ 文字替代摘要。<br/><b>字段→通道</b>：选中标的 N→卡片组标题；区间总收益 O→▲/▼ 符号 + 红涨绿跌冗余；年化收益/年化波动/最大回撤/夏普/分位数/偏度/超额峰度/正收益占比 Q→数值文本；样本交易日数 Q→计数。<br/><b>交互意图</b>：Filter（快捷区间按钮与 dataZoom 刷选即时过滤统计口径）、Select（标的切换）、Elaborate（CSV 导出当前口径）。<br/><b>引用规则</b>：R14、R18、R29、R02、R33、R05。<br/><b>弱化或隐藏了什么</b>：卡片只呈现当前口径的标量结论，弱化了指标间的视觉比较与排序；偏度与峰度对样本量敏感；不显示指标的历史演化路径。</p>
+</details>
+</div>
+
+<div class='grid g2'>
+<div class='card'>
+<h2>② 日收益率分布直方图与分位线</h2>
+<div class='note'>所选标的、所选时间区间内日收益率的等宽分箱直方图（36 箱，纵轴强制零基线，R19，未设 scale:true）。纵向标记线为 5% 分位、中位数、均值、95% 分位（R09）。随区间刷选与快捷区间按钮实时重算。</div>
+<div id='histChart' class='chart' style='height:330px'></div>
+<details><summary>图表文字替代摘要（Alt Text Summary，R33）</summary><p id='altHist'></p></details>
+<details><summary>设计理由卡（R33）</summary>
+<p><b>图表类型</b>：等宽分箱直方图 + 分位参考线。<br/><b>字段→通道</b>：日收益率 Q→等宽分箱 X 区间；交易日数 Q→柱高（长度/位置）；分位数 Q→纵向参考线。<br/><b>交互意图</b>：Connect（随区间刷选与标的切换实时重算）、Elaborate（tooltip 给出箱区间与频数）。<br/><b>引用规则</b>：R19、R07、R09、R02、R27。<br/><b>弱化或隐藏了什么</b>：丢失时间顺序，看不到波动聚集与离群日的具体日期（另见 ⑩ 离群日清单）；等宽分箱对尾部极端值不敏感。</p>
+</details>
+</div>
+<div class='card'>
+<h2>④ 60 日滚动 Beta（相对创业板指与沪深300，单一纵轴）</h2>
+<div class='note'>以截至前一交易日的过去 60 个交易日窗口计算 Beta（协方差/基准方差），无未来函数；两个基准同为 Beta 同量纲，共用单一纵轴，不引入第二 Y 轴（R22）。水平参考线为 Beta=1.0 与 0.0。</div>
+<div id='betaChart' class='chart' style='height:330px'></div>
+<details><summary>图表文字替代摘要（Alt Text Summary，R33）</summary><p id='altBeta'></p></details>
+<details><summary>设计理由卡（R33）</summary>
+<p><b>图表类型</b>：双序列折线图 + 参考线（单 Y 轴）。<br/><b>字段→通道</b>：交易日 T→X 位置；滚动 Beta Q→Y 位置；基准 N→色相；1.0/0.0→参考线。<br/><b>交互意图</b>：Connect（标的切换与区间刷选联动）、Explore、Elaborate。<br/><b>引用规则</b>：R22、R09、R02、R26。<br/><b>弱化或隐藏了什么</b>：滚动窗口存在信息滞留与端点滞后；Beta 只反映相对基准的系统性风险，不含特质风险与择时能力，也不能推因果（R24）。</p>
+</details>
+</div>
+</div>
+
+<div class='grid g2'>
+<div class='card'>
+<h2>③ 8×8 日收益率相关性热力矩阵</h2>
+<div class='note'>皮尔逊相关系数 r，范围 -1..+1，发散色板且中点严格锚定 0（R17）；随所选时间区间实时重算（R28）。点击任一单元格可选中该列对应标的（R27 Select）。</div>
+<div id='corrChart' class='chart' style='height:420px'></div>
+<details><summary>图表文字替代摘要（Alt Text Summary，R33）</summary><p id='altCorr'></p></details>
+<details><summary>设计理由卡（R33）</summary>
+<p><b>图表类型</b>：热力矩阵。<br/><b>字段→通道</b>：标的 N→行列类别位置；皮尔逊 r（Q，-1..+1）→发散色块，中点锚定 0；单元格文本给出精确 r。<br/><b>交互意图</b>：Select（点击选标的）、Connect（区间重算）、Explore。<br/><b>引用规则</b>：R17、R09、R24、R06、R15。<br/><b>弱化或隐藏了什么</b>：只表达线性相关，无法呈现非线性与尾部相关；仅成对相关、无偏相关；子区间样本量偏小时 r 的估计误差未在色块中体现。</p>
+</details>
+</div>
+<div class='card'>
+<h2>⑤ 风险—收益气泡矩阵</h2>
+<div class='note'>X=年化波动率(%)，Y=区间年化收益率(%)，气泡面积=最大回撤幅度（symbolSize 显式取 Math.sqrt，面积与数值成正比，R12）。精确数值见指标卡与指标表，请勿用气泡面积做精确差读。</div>
+<div id='bubbleChart' class='chart' style='height:420px'></div>
+<details><summary>图表文字替代摘要（Alt Text Summary，R33）</summary><p id='altBubble'></p></details>
+<details><summary>设计理由卡（R33）</summary>
+<p><b>图表类型</b>：散点气泡图。<br/><b>字段→通道</b>：年化波动率 Q→X 位置；年化收益 Q→Y 位置；最大回撤幅度 Q→气泡面积（半径取平方根）；标的名 N→文字标签。<br/><b>交互意图</b>：Select（点击气泡选标的）、Explore、Elaborate。<br/><b>引用规则</b>：R12、R10、R07、R19、R25。<br/><b>弱化或隐藏了什么</b>：气泡面积不能用于精确读取回撤；区间端点统计隐藏了路径依赖与回撤时长；仅 8 个样本，不具统计推断意义。</p>
+</details>
+</div>
+</div>
+
+<div class='card' style='margin-top:14px'>
+<h2>⑥⑦ 三个候选策略回测：等权买入持有 / 20 日动量 Top2 / 60 日波动率择时</h2>
+<div class='note'>标的池为 5 只个股（宁德时代、比亚迪、亿纬锂能、国轩高科、天齐锂业）。净值与回撤为两个上下对齐、共享横轴的独立画布（R22 小多图替代双 Y 轴）；回撤图 0 基线向下（R19）。策略未计入交易成本、冲击成本与滑点，未考虑涨跌停与停牌不可交易，属理想化上限。</div>
+<div id='stratChart' class='chart' style='height:330px'></div>
+<div id='stratDdChart' class='chart' style='height:230px'></div>
+<div class='scrollx' style='margin-top:10px'>
+<table id='stratTable'><thead><tr><th>策略</th><th>区间累计收益%</th><th>年化收益%</th><th>年化波动%</th><th>最大回撤%</th><th>近似夏普</th><th>日收益中位数%</th></tr></thead><tbody></tbody></table>
+</div>
+<details><summary>图表文字替代摘要（Alt Text Summary，R33）</summary><p id='altStrat'></p></details>
+<details><summary>设计理由卡（R33）</summary>
+<p><b>图表类型</b>：多序列折线（净值）+ 面积填充（回撤）上下对齐双画布小多图。<br/><b>字段→通道</b>：交易日 T→X 位置；策略累计净值 Q→Y 位置；策略回撤 Q→Y 位置；策略 N→色相（3 色）。<br/><b>交互意图</b>：Explore（缩放）、Select（图例勾选）、Elaborate（CSV 导出调仓记录）。<br/><b>引用规则</b>：R22、R21、R19、R05、R27。<br/><b>弱化或隐藏了什么</b>：忽略交易成本、滑点与可交易性约束；未做显著性检验与数据窥探偏差警示；夏普为近似值（无风险利率取 2%）。</p>
+</details>
+</div>
+
+<div class='card' style='margin-top:14px'>
+<h2>⑧ 区间统计指标明细表（随区间刷选实时重算）</h2>
+<div class='note'>统计区间：<span id='rangeLabel'></span>。红涨绿跌默认开启并叠加 ▲/▼ 符号冗余（R14/R18）；点击「色盲安全模式」后全站色板切换为 Okabe-Ito 橙蓝（R18）。</div>
+<div class='scrollx'>
+<table id='statsTable'><thead><tr><th>标的</th><th>代码</th><th>区间总收益%</th><th>年化收益%</th><th>年化波动%</th><th>最大回撤%</th><th>近似夏普</th><th>日收益5%分位%</th><th>日收益中位数%</th><th>日收益95%分位%</th></tr></thead><tbody></tbody></table>
+</div>
+<details><summary>设计理由卡（R33）</summary>
+<p><b>图表类型</b>：结构化数据表格 + 6 类 CSV 导出。<br/><b>字段→通道</b>：标的 N→行；统计量 Q→列；收益方向 O→▲/▼ 符号与红涨绿跌冗余。<br/><b>交互意图</b>：Filter（区间过滤全部统计）、Elaborate（CSV 导出）。<br/><b>引用规则</b>：R14、R18、R02、R23、R33、R05。<br/><b>弱化或隐藏了什么</b>：表格弱化了指标之间的视觉比较与排序；导出数据口径依赖当前选中区间，跨区间比较需重新导出。</p>
+</details>
+</div>
+
+<div class='card' style='margin-top:14px'>
+<h2>⑩ 极端收益离群日清单（|日涨跌幅| &gt; 阈值）</h2>
+<div class='note'>用于尾部风险事件的逐笔核查：清单仅列出当前区间内日涨跌幅绝对值超过所选阈值的交易日，并给出当日收盘价与前收盘价、当日相对历史峰值的回撤水平。清单随 dataZoom 刷选、快捷区间按钮与标的切换实时重算（R26/R28）。标题为可核验表述，不含情绪化措辞（R25）；清单只陈述事实，不做因果推断（R24）。</div>
+<div id='outlierSummary' class='alertbar'></div>
+<div class='bar' style='margin-top:0'>
+<label class='sub'>阈值 <select id='outTh'><option value='5'>±5%</option><option value='8' selected>±8%</option><option value='10'>±10%</option></select></label>
+<label class='sub'>范围 <select id='outScope'><option value='sel' selected>仅当前分析标的</option><option value='all'>全部 8 个标的</option></select></label>
+<label class='sub'>排序 <select id='outSort'><option value='date' selected>日期倒序</option><option value='abs'>|涨跌幅| 降序</option></select></label>
+<button onclick='exportOutliers()'>导出离群日清单 CSV</button>
+</div>
+<div class='scrollx maxh' style='margin-top:8px'>
+<table id='outlierTable'><thead><tr><th>日期</th><th>标的</th><th>代码</th><th>日涨跌幅%</th><th>当日收盘</th><th>前收盘</th><th>当日相对历史峰值回撤%</th></tr></thead><tbody id='outlierBody'></tbody></table>
+</div>
+<div class='note' style='margin-top:6px' id='outlierTail'></div>
+<details><summary>文字替代摘要（Alt Text Summary，R33）</summary><p id='altOutlier'></p></details>
+<details><summary>设计理由卡（R33）</summary>
+<p><b>图表类型</b>：结构化明细表 + 顶部汇总提示条（非图表）。<br/><b>字段→通道</b>：日期 T→行标签；标的 N→文字；日涨跌幅 Q→数值 + ▲/▼ 符号与红涨绿跌冗余；当日收盘/前收盘 Q→数值；当日相对历史峰值回撤 Q→数值。<br/><b>交互意图</b>：Filter（阈值 5%/8%/10%、范围（当前标的/全部 8 个）、排序，并随 dataZoom 与快捷区间联动）、Select（点击某行即切换当前分析标的，联动净值/回撤、直方图、滚动 Beta 与指标卡）、Elaborate（导出离群日清单 CSV）。<br/><b>引用规则</b>：R09（离群点识别）、R26（Details-on-Demand）、R27（Filter/Select/Elaborate）、R28（Brushing & Linking）、R14、R18、R25、R24、R23。<br/><b>弱化或隐藏了什么</b>：只列出超过固定阈值的极端日，阈值以下的渐进式下跌与连续小幅阴跌被隐藏；未含成交量/换手率/公告等事件上下文，无法判断离群成因；清单不含统计检验；绝对阈值 ±8% 对不同波动率的标的并非等价口径（高波动标的天然更易触发）。</p>
+</details>
+</div>
+
+<footer>
+数据来源：腾讯财经实时/收盘批量行情接口（qt.gtimg.cn）；腾讯财经前复权日K线接口（web.ifzq.gtimg.cn）；东方财富 F10 财务分析与主营构成接口；公开电池级碳酸锂现货月均价与中汽协/乘联会新能源车渗透率。<br/>行情快照时间：2026-12-18 16:14；K 线区间：2021-01-04 至 2026-12-18，共 1445 个交易日。<br/>本页所有统计量（净值、回撤、年化波动、相关系数、滚动 Beta、偏度/峰度、离群日清单、策略净值）均由上述已核验日频序列在浏览器端实时计算；策略回测未计交易成本，结果不构成投资建议。
+</footer>
+</div>
+
+<script src='./lib/echarts.min.js'></script>
+<script src='./data/stock_market_bundle.js'></script>
+<script>
+(function(){
+var D = window.STOCK_MARKET_DATA;
+if(!D || !D.panel){
+  var el0 = document.getElementById('eqChart');
+  el0.style.padding = '20px';
+  el0.style.color = '#999';
+  el0.textContent = '未找到数据包，请确认 ./data/stock_market_bundle.js 能被正常加载。';
+  return;
+}
+var P = D.panel;
+var dates = P.dates, codes = P.codes.slice(), names = P.names, N = dates.length;
+var rets = {};
+codes.forEach(function(c){ rets[c] = P.dailyReturns[c] || []; });
+var closeS = P.seriesClose, navs = {}, dds = {};
+codes.forEach(function(c){
+  var s = closeS[c], b = s[0];
+  navs[c] = s.map(function(v){ return v / b * 100; });
+  var peak = s[0], out = [];
+  for(var i = 0; i < s.length; i++){ if(s[i] > peak) peak = s[i]; out.push((s[i] / peak - 1) * 100); }
+  dds[c] = out;
+});
+var state = { code: 'sz300750', log: true, cvd: false, zoom: { start: 0, end: 100 }, range: [0, N - 1] };
+var OUT = { th: 8, scope: 'sel', sort: 'date' };
+function palette(){ return state.cvd
+  ? ['#0072B2','#E69F00','#009E73','#CC79A7','#56B4E9','#8C8C8C','#B8B8B8','#6E6E6E']
+  : ['#4C78A8','#F58518','#54A24B','#B279A2','#72B7B2','#8C8C8C','#B8B8B8','#6E6E6E']; }
+function cOf(code){ return palette()[codes.indexOf(code)]; }
+function ud(){ return state.cvd ? { up: '#D55E00', down: '#0072B2' } : { up: '#d9483b', down: '#1e8e68' }; }
+function idxOfDate(dstr){ for(var i = 0; i < N; i++){ if(dates[i] >= dstr) return i; } return N - 1; }
+function sliceRets(code, i0, i1){
+  var a = rets[code], out = [];
+  for(var k = i0; k < i1; k++){ if(a[k] != null && isFinite(a[k])) out.push(a[k]); }
+  return out;
+}
+function pearson(x, y){
+  var n = Math.min(x.length, y.length);
+  if(n < 3) return NaN;
+  var mx = 0, my = 0, i;
+  for(i = 0; i < n; i++){ mx += x[i]; my += y[i]; }
+  mx /= n; my /= n;
+  var sxy = 0, sxx = 0, syy = 0, a, b;
+  for(i = 0; i < n; i++){ a = x[i] - mx; b = y[i] - my; sxy += a * b; sxx += a * a; syy += b * b; }
+  if(sxx <= 0 || syy <= 0) return NaN;
+  return sxy / Math.sqrt(sxx * syy);
+}
+function statsFromRet(r){
+  if(!r || r.length < 2) return null;
+  var nav = 1, peak = 1, mdd = 0, i;
+  for(i = 0; i < r.length; i++){ nav *= (1 + r[i] / 100); if(nav > peak) peak = nav; var dd = nav / peak - 1; if(dd < mdd) mdd = dd; }
+  var n = r.length, mean = 0;
+  for(i = 0; i < n; i++) mean += r[i]; mean /= n;
+  var v = 0;
+  for(i = 0; i < n; i++) v += Math.pow(r[i] - mean, 2);
+  var sd = Math.sqrt(v / n), annVol = sd * Math.sqrt(252);
+  var annRet = (Math.pow(nav, 252 / n) - 1) * 100;
+  var sharpe = annVol > 0 ? (annRet - 2) / annVol : NaN;
+  var s = r.slice().sort(function(a, b){ return a - b; });
+  function q(p){ var idx = (s.length - 1) * p, lo = Math.floor(idx), hi = Math.ceil(idx); return s[lo] + (s[hi] - s[lo]) * (idx - lo); }
+  return { n: n, total: (nav - 1) * 100, annRet: annRet, annVol: annVol, mdd: mdd * 100, sharpe: sharpe, q05: q(0.05), q50: q(0.5), q95: q(0.95) };
+}
+function distFeatures(r){
+  if(!r || r.length < 3) return { skew: NaN, kurt: NaN, posRatio: NaN };
+  var n = r.length, mean = 0, i;
+  for(i = 0; i < n; i++) mean += r[i]; mean /= n;
+  var m2 = 0, m3 = 0, m4 = 0, d, pos = 0;
+  for(i = 0; i < n; i++){
+    d = r[i] - mean; m2 += d * d; m3 += d * d * d; m4 += d * d * d * d;
+    if(r[i] > 0) pos++;
+  }
+  m2 /= n; m3 /= n; m4 /= n;
+  var sd = Math.sqrt(m2);
+  var skew = sd > 0 ? m3 / Math.pow(sd, 3) : NaN;
+  var kurt = sd > 0 ? m4 / Math.pow(sd, 4) - 3 : NaN;
+  return { skew: skew, kurt: kurt, posRatio: pos / n * 100 };
+}
+function statsOf(code, i0, i1){ return statsFromRet(sliceRets(code, i0, i1)); }
+
+var cEq = echarts.init(document.getElementById('eqChart'));
+var cDD = echarts.init(document.getElementById('ddChart'));
+var cHist = echarts.init(document.getElementById('histChart'));
+var cBeta = echarts.init(document.getElementById('betaChart'));
+var cCorr = echarts.init(document.getElementById('corrChart'));
+var cBubble = echarts.init(document.getElementById('bubbleChart'));
+var cStrat = echarts.init(document.getElementById('stratChart'));
+var cStratDD = echarts.init(document.getElementById('stratDdChart'));
+
+function buildEquity(){
+  var pal = palette(), serEq = [], serDD = [];
+  codes.forEach(function(c, i){
+    var sel = (c === state.code);
+    serEq.push({ name: names[c], type: 'line', data: navs[c], showSymbol: false, z: sel ? 6 : 2,
+      emphasis: { focus: 'series' },
+      lineStyle: { width: sel ? 3 : 1.3, opacity: sel ? 1 : 0.85, color: pal[i] },
+      itemStyle: { color: pal[i] } });
+    serDD.push({ name: names[c], type: 'line', data: dds[c], showSymbol: false, z: sel ? 6 : 2,
+      emphasis: { focus: 'series' },
+      lineStyle: { width: sel ? 2 : 1, opacity: sel ? 1 : 0.55, color: pal[i] },
+      areaStyle: { opacity: sel ? 0.24 : 0.05, color: pal[i] },
+      itemStyle: { color: pal[i] } });
+  });
+  var tipFmt = function(ps){
+    if(!ps || !ps.length) return '';
+    var idx = ps[0].dataIndex, s = '<b>' + dates[idx] + '</b>';
+    var seen = {};
+    ps.forEach(function(p){
+      var ci = -1;
+      codes.forEach(function(c, q){ if(names[c] === p.seriesName) ci = q; });
+      if(ci < 0 || seen[p.seriesName]) return;
+      seen[p.seriesName] = 1;
+      s += '<br/>' + p.seriesName + '：净值 ' + navs[codes[ci]][idx].toFixed(2) + '，回撤 ' + dds[codes[ci]][idx].toFixed(2) + '%';
+    });
+    return s;
+  };
+  cEq.setOption({
+    animation: false,
+    tooltip: { trigger: 'axis', axisPointer: { type: 'cross' }, formatter: tipFmt },
+    legend: { type: 'scroll', top: 0, left: 0, right: 0, itemWidth: 14, itemHeight: 8, textStyle: { fontSize: 11 } },
+    grid: { left: 62, right: 26, top: 40, bottom: 62 },
+    xAxis: { type: 'category', data: dates, boundaryGap: false, axisLabel: { show: false }, axisTick: { show: false }, axisLine: { lineStyle: { color: '#ccc' } } },
+    yAxis: { type: state.log ? 'log' : 'value', name: '累计净值（基期=100）' + (state.log ? '（对数刻度）' : '（线性刻度）'), nameTextStyle: { fontSize: 10, color: '#666', align: 'left' }, axisLabel: { fontSize: 10, color: '#888' }, splitLine: { lineStyle: { color: '#f0ece4' } } },
+    dataZoom: [
+      { type: 'inside', xAxisIndex: 0, start: state.zoom.start, end: state.zoom.end },
+      { type: 'slider', xAxisIndex: 0, bottom: 8, height: 16, start: state.zoom.start, end: state.zoom.end }
+    ],
+    series: serEq
+  }, true);
+  cDD.setOption({
+    animation: false,
+    tooltip: { trigger: 'axis', axisPointer: { type: 'cross' }, formatter: tipFmt },
+    grid: { left: 62, right: 26, top: 26, bottom: 44 },
+    xAxis: { type: 'category', data: dates, boundaryGap: false, axisLabel: { fontSize: 10, color: '#888' }, axisTick: { show: false }, axisLine: { lineStyle: { color: '#ccc' } } },
+    yAxis: { type: 'value', max: 0, name: '水下回撤（%）', nameTextStyle: { fontSize: 10, color: '#666', align: 'left' }, axisLabel: { fontSize: 10, color: '#888' }, splitLine: { lineStyle: { color: '#f0ece4' } } },
+    dataZoom: [ { type: 'inside', xAxisIndex: 0, start: state.zoom.start, end: state.zoom.end } ],
+    series: serDD
+  }, true);
+  updateEqAlt();
+}
+
+function updateEqAlt(){
+  var st = statsOf(state.code, state.range[0], state.range[1]);
+  var ddAll = dds[state.code];
+  var minObj = { v: ddAll[0], d: dates[0] }, i;
+  for(i = 1; i < ddAll.length; i++){ if(ddAll[i] < minObj.v) minObj = { v: ddAll[i], d: dates[i] }; }
+  var el = document.getElementById('altEq');
+  if(el) el.textContent = '上画布展示 ' + names[state.code] + ' 与另外 ' + (codes.length - 1) + ' 个标的在 2021-01-04 至 2026-12-18 间的基期=100 归一化净值（当前为' + (state.log ? '对数' : '线性') + '刻度）。当前选中标的 ' + names[state.code] + ' 在所选区间（' + dates[state.range[0]] + ' 至 ' + dates[state.range[1]] + '）内累计收益 ' + (st ? st.total.toFixed(2) : '—') + '%，年化波动 ' + (st ? st.annVol.toFixed(2) : '—') + '%，最大回撤 ' + (st ? st.mdd.toFixed(2) : '—') + '%。';
+  var el2 = document.getElementById('altDd');
+  if(el2) el2.textContent = '下画布展示同一时间轴上的水下回撤（相对历史峰值的跌幅，0 为峰值、向下为负）。' + names[state.code] + ' 全区间最大水下回撤出现在 ' + minObj.d + '，幅度 ' + minObj.v.toFixed(2) + '%。';
+}
+
+function refreshKpis(){
+  var i0 = state.range[0], i1 = state.range[1];
+  var r = sliceRets(state.code, i0, i1);
+  var s = statsFromRet(r);
+  var f = distFeatures(r);
+  var box = document.getElementById('kpiCards');
+  var titleEl = document.getElementById('kpiTitle');
+  if(titleEl) titleEl.textContent = names[state.code] + '｜' + dates[i0] + ' 至 ' + dates[i1];
+  var altEl = document.getElementById('altKpi');
+  if(!s){
+    if(box) box.innerHTML = '<div class="box"><div class="lab">样本不足</div><div class="val">—</div></div>';
+    if(altEl) altEl.textContent = '所选区间样本不足（少于 2 个交易日），无法计算统计指标。';
+    return;
+  }
+  var up = s.total >= 0;
+  var cls = up ? 'up' : 'down';
+  var arr = [
+    ['区间总收益', (up ? '▲ ' : '▼ ') + s.total.toFixed(2) + '%', cls],
+    ['年化收益', s.annRet.toFixed(2) + '%', ''],
+    ['年化波动', s.annVol.toFixed(2) + '%', ''],
+    ['最大回撤', s.mdd.toFixed(2) + '%', ''],
+    ['近似夏普', s.sharpe.toFixed(2), ''],
+    ['日收益中位数', s.q50.toFixed(3) + '%', ''],
+    ['日收益5%分位', s.q05.toFixed(2) + '%', ''],
+    ['日收益95%分位', s.q95.toFixed(2) + '%', ''],
+    ['偏度（分布特征）', isFinite(f.skew) ? f.skew.toFixed(2) : '—', ''],
+    ['超额峰度（分布特征）', isFinite(f.kurt) ? f.kurt.toFixed(2) : '—', ''],
+    ['正收益天数占比', isFinite(f.posRatio) ? f.posRatio.toFixed(2) + '%' : '—', ''],
+    ['样本交易日数', String(s.n), '']
+  ];
+  if(box) box.innerHTML = arr.map(function(a){
+    return '<div class="box"><div class="lab">' + a[0] + '</div><div class="val ' + a[2] + '">' + a[1] + '</div></div>';
+  }).join('');
+  if(altEl) altEl.textContent = names[state.code] + ' 在 ' + dates[i0] + ' 至 ' + dates[i1] + ' 共 ' + s.n + ' 个交易日内的统计指标：区间总收益 ' + (up ? '正 ' : '负 ') + Math.abs(s.total).toFixed(2) + '%，年化收益 ' + s.annRet.toFixed(2) + '%，年化波动 ' + s.annVol.toFixed(2) + '%，最大回撤 ' + s.mdd.toFixed(2) + '%，近似夏普 ' + s.sharpe.toFixed(2) + '；日收益中位数 ' + s.q50.toFixed(3) + '%，5% 分位 ' + s.q05.toFixed(2) + '%，95% 分位 ' + s.q95.toFixed(2) + '%；偏度 ' + (isFinite(f.skew) ? f.skew.toFixed(2) : '—') + '，超额峰度 ' + (isFinite(f.kurt) ? f.kurt.toFixed(2) : '—') + '，正收益天数占比 ' + (isFinite(f.posRatio) ? f.posRatio.toFixed(2) : '—') + '%。';
+}
+
+function buildHist(){
+  var i0 = state.range[0], i1 = state.range[1];
+  var arr = sliceRets(state.code, i0, i1);
+  var el = document.getElementById('altHist');
+  if(arr.length < 8){
+    cHist.setOption({ animation: false, title: { text: '所选区间样本不足（少于 8 个交易日），无法绘制分布', left: 'center', top: 'middle', textStyle: { fontSize: 12, color: '#999' } }, series: [], xAxis: { show: false }, yAxis: { show: false } }, true);
+    if(el) el.textContent = '所选区间样本不足，无法绘制日收益率分布。';
+    return;
+  }
+  var mn = Math.min.apply(null, arr), mx = Math.max.apply(null, arr);
+  var nb = 36, w = (mx - mn) / nb || 0.01;
+  var counts = new Array(nb); for(var i = 0; i < nb; i++) counts[i] = 0;
+  arr.forEach(function(v){ var b = Math.floor((v - mn) / w); if(b >= nb) b = nb - 1; if(b < 0) b = 0; counts[b]++; });
+  var labels = []; for(i = 0; i < nb; i++) labels.push('');
+  var sorted = arr.slice().sort(function(a, b){ return a - b; });
+  function q(p){ var idx = (sorted.length - 1) * p, lo = Math.floor(idx), hi = Math.ceil(idx); return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo); }
+  var mean = 0; for(i = 0; i < arr.length; i++) mean += arr[i]; mean /= arr.length;
+  var q05 = q(0.05), q50 = q(0.5), q95 = q(0.95);
+  function binOf(v){ var b = Math.floor((v - mn) / w); if(b >= nb) b = nb - 1; if(b < 0) b = 0; return b; }
+  var c = cOf(state.code);
+  cHist.setOption({
+    animation: false,
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' },
+      formatter: function(ps){ var p = ps[0], b = p.dataIndex; return names[state.code] + ' 日收益率箱：' + (mn + b * w).toFixed(2) + '% ~ ' + (mn + (b + 1) * w).toFixed(2) + '%<br/>交易日数：' + p.value; } },
+    grid: { left: 58, right: 72, top: 26, bottom: 46 },
+    xAxis: { type: 'category', data: labels, axisLabel: { show: false }, axisTick: { show: false }, name: '日收益率（%）等宽分箱（36 箱）', nameLocation: 'middle', nameGap: 26, nameTextStyle: { fontSize: 11, color: '#666' } },
+    yAxis: { type: 'value', min: 0, name: '交易日数', nameTextStyle: { fontSize: 11, color: '#666' }, axisLabel: { fontSize: 10, color: '#888' }, splitLine: { lineStyle: { color: '#f0ece4' } } },
+    series: [{
+      type: 'bar', data: counts, barCategoryGap: '4%', itemStyle: { color: c, opacity: 0.85 },
+      markLine: { silent: true, symbol: 'none', animation: false, data: [
+        { xAxis: binOf(q05), lineStyle: { color: '#7a7a7a', type: 'dashed', width: 1 }, label: { show: true, position: 'insideEndBottom', formatter: '5%分位 ' + q05.toFixed(2) + '%', fontSize: 9, color: '#666' } },
+        { xAxis: binOf(q50), lineStyle: { color: '#4a4a4a', type: 'solid', width: 1 }, label: { show: true, position: 'insideEndTop', formatter: '中位数 ' + q50.toFixed(2) + '%', fontSize: 9, color: '#444' } },
+        { xAxis: binOf(mean), lineStyle: { color: ud().up, type: 'solid', width: 1.4 }, label: { show: true, position: 'insideEndTop', formatter: '均值 ' + mean.toFixed(2) + '%', fontSize: 9, color: ud().up } },
+        { xAxis: binOf(q95), lineStyle: { color: '#7a7a7a', type: 'dashed', width: 1 }, label: { show: true, position: 'insideEndBottom', formatter: '95%分位 ' + q95.toFixed(2) + '%', fontSize: 9, color: '#666' } }
+      ] }
+    }]
+  }, true);
+  if(el) el.textContent = '所选区间（' + dates[i0] + ' 至 ' + dates[i1] + '）内 ' + names[state.code] + ' 共 ' + arr.length + ' 个交易日样本，日收益率均值 ' + mean.toFixed(3) + '%，中位数 ' + q50.toFixed(3) + '%，5% 分位 ' + q05.toFixed(2) + '%，95% 分位 ' + q95.toFixed(2) + '%，最小 ' + mn.toFixed(2) + '%，最大 ' + mx.toFixed(2) + '%。';
+}
+
+function buildCorr(){
+  var i0 = state.range[0], i1 = state.range[1];
+  var cols = codes.map(function(c){ return sliceRets(c, i0, i1); });
+  var data = [], i, j, r;
+  for(i = 0; i < codes.length; i++){
+    for(j = 0; j < codes.length; j++){
+      r = (i === j) ? 1 : pearson(cols[i], cols[j]);
+      var ok = isFinite(r);
+      data.push({ value: [j, i, ok ? r : 0], raw: ok ? r : null });
+    }
+  }
+  var labels = codes.map(function(c){ return names[c]; });
+  var colors = state.cvd
+    ? ['#0072B2', '#9ecfe8', '#f7f5f1', '#f0b79a', '#D55E00']
+    : ['#1e6f8f', '#a9d4e2', '#f7f5f1', '#f0b3a8', '#c0392b'];
+  cCorr.setOption({
+    animation: false,
+    tooltip: { formatter: function(p){ var v = p.data.raw; return names[codes[p.value[1]]] + ' × ' + names[codes[p.value[0]]] + '<br/>皮尔逊 r = ' + (v == null ? '样本不足' : v.toFixed(3)); } },
+    grid: { left: 86, right: 24, top: 20, bottom: 78 },
+    xAxis: { type: 'category', data: labels, axisLabel: { fontSize: 10, color: '#777', rotate: 34 }, splitArea: { show: false }, axisTick: { show: false } },
+    yAxis: { type: 'category', data: labels, axisLabel: { fontSize: 10, color: '#777' }, axisTick: { show: false } },
+    visualMap: { min: -1, max: 1, calculable: false, orient: 'horizontal', left: 'center', bottom: 14, itemWidth: 12, itemHeight: 90, text: ['+1 正相关', '-1 负相关'], textStyle: { fontSize: 10, color: '#777' }, inRange: { color: colors } },
+    series: [{
+      type: 'heatmap', data: data,
+      label: { show: true, fontSize: 9, formatter: function(p){ return p.data.raw == null ? '—' : p.data.raw.toFixed(2); } },
+      itemStyle: { borderColor: '#fff', borderWidth: 1 },
+      emphasis: { itemStyle: { borderColor: '#2b2b2b', borderWidth: 2 } }
+    }]
+  }, true);
+  cCorr.off('click');
+  cCorr.on('click', function(p){ if(p && p.value){ var idx = p.value[0]; if(codes[idx]) selectCode(codes[idx]); } });
+  var el = document.getElementById('altCorr');
+  if(el){
+    var best = null, pair = '';
+    for(i = 0; i < codes.length; i++) for(j = i + 1; j < codes.length; j++){
+      r = pearson(cols[i], cols[j]);
+      if(isFinite(r) && (best === null || r > best)){ best = r; pair = names[codes[i]] + ' 与 ' + names[codes[j]]; }
+    }
+    el.textContent = '所选区间（' + dates[i0] + ' 至 ' + dates[i1] + '）内共 ' + codes.length + ' 个标的的日收益率皮尔逊相关系数矩阵，颜色以 0 为中性、向 +1 与 -1 两端发散。当前区间内相关性最高的一对为 ' + pair + '，r = ' + (best === null ? '—' : best.toFixed(3)) + '。相关不代表因果（R24）。';
+  }
+}
+
+function buildBeta(){
+  var code = state.code, ret = rets[code];
+  var bs = ['sz399006', 'sh000300'];
+  var win = 60, pal = palette();
+  var series = [];
+  bs.forEach(function(bc, bi){
+    var rb = rets[bc], arr = new Array(N);
+    for(var i = 0; i < N; i++) arr[i] = null;
+    for(var k = win; k < ret.length; k++){
+      var sx = 0, sy = 0, cnt = 0, t;
+      for(t = k - win; t < k; t++){ if(ret[t] != null && rb[t] != null){ sx += ret[t]; sy += rb[t]; cnt++; } }
+      if(cnt < 30) continue;
+      var mx = sx / cnt, my = sy / cnt, cov = 0, vx = 0, a, b2;
+      for(t = k - win; t < k; t++){ if(ret[t] != null && rb[t] != null){ a = ret[t] - mx; b2 = rb[t] - my; cov += a * b2; vx += a * a; } }
+      if(vx <= 0) continue;
+      arr[k + 1] = cov / vx;
+    }
+    series.push({ name: '相对' + names[bc], type: 'line', data: arr, showSymbol: false, connectNulls: false,
+      lineStyle: { width: 1.6, color: pal[bi] }, itemStyle: { color: pal[bi] }, emphasis: { focus: 'series' } });
+  });
+  series[0].markLine = { silent: true, symbol: 'none', animation: false, data: [
+    { yAxis: 1, lineStyle: { color: '#9a9a9a', type: 'dashed' }, label: { formatter: 'Beta=1.0', fontSize: 9, color: '#888', position: 'insideEndTop' } },
+    { yAxis: 0, lineStyle: { color: '#c9c3b8', type: 'dotted' }, label: { formatter: 'Beta=0', fontSize: 9, color: '#a0a0a0', position: 'insideEndBottom' } }
+  ] };
+  cBeta.setOption({
+    animation: false,
+    tooltip: { trigger: 'axis', valueFormatter: function(v){ return v == null ? '—' : v.toFixed(2); } },
+    legend: { top: 0, left: 0, itemWidth: 14, itemHeight: 8, textStyle: { fontSize: 11 } },
+    grid: { left: 56, right: 24, top: 40, bottom: 38 },
+    xAxis: { type: 'category', data: dates, boundaryGap: false, axisLabel: { fontSize: 10, color: '#888' }, axisTick: { show: false } },
+    yAxis: { type: 'value', name: '滚动 60 日 Beta', nameTextStyle: { fontSize: 10, color: '#666' }, axisLabel: { fontSize: 10, color: '#888' }, splitLine: { lineStyle: { color: '#f0ece4' } } },
+    series: series
+  }, true);
+  var el = document.getElementById('altBeta');
+  if(el){
+    var last = null, lb = null, q;
+    for(q = N - 1; q >= 0; q--){ if(series[0].data[q] != null){ last = series[0].data[q]; lb = dates[q]; break; } }
+    var last2 = null;
+    for(q = N - 1; q >= 0; q--){ if(series[1].data[q] != null){ last2 = series[1].data[q]; break; } }
+    el.textContent = '本图给出 ' + names[code] + ' 相对创业板指与沪深300 的 60 日滚动 Beta 走势（窗口使用截至前一交易日的数据）。最近一期（' + (lb || '—') + '）相对创业板指 Beta 为 ' + (last == null ? '—' : last.toFixed(2)) + '，相对沪深300 Beta 为 ' + (last2 == null ? '—' : last2.toFixed(2)) + '。Beta 衡量系统性风险暴露，不反映特质风险，也不能推出因果。';
+  }
+}
+
+function buildBubble(){
+  var pts = [];
+  codes.forEach(function(c){
+    var r = rets[c], nav = navs[c], d = dds[c];
+    var n = r.length, mean = 0, k;
+    for(k = 0; k < n; k++) mean += r[k]; mean /= n;
+    var v = 0; for(k = 0; k < n; k++) v += Math.pow(r[k] - mean, 2);
+    var annVol = Math.sqrt(v / n) * Math.sqrt(252);
+    var totalNav = nav[N - 1] / nav[0];
+    var annRet = (Math.pow(totalNav, 252 / (N - 1)) - 1) * 100;
+    var mdd = Math.min.apply(null, d);
+    pts.push({ name: names[c], code: c, value: [annVol, annRet, mdd], itemStyle: { color: cOf(c), opacity: 0.8, borderColor: '#fff', borderWidth: 1 } });
+  });
+  cBubble.setOption({
+    animation: false,
+    tooltip: { formatter: function(p){ var v = p.value; return '<b>' + p.name + '</b><br/>年化波动率：' + v[0].toFixed(2) + '%<br/>区间年化收益：' + v[1].toFixed(2) + '%<br/>最大回撤：' + v[2].toFixed(2) + '%<br/>气泡面积按 |最大回撤| 的平方根映射半径'; } },
+    grid: { left: 62, right: 30, top: 26, bottom: 46 },
+    xAxis: { type: 'value', name: '年化波动率（%）', nameLocation: 'middle', nameGap: 28, nameTextStyle: { fontSize: 11, color: '#666' }, axisLabel: { fontSize: 10, color: '#888' }, splitLine: { lineStyle: { color: '#f0ece4' } } },
+    yAxis: { type: 'value', name: '区间年化收益率（%）', nameTextStyle: { fontSize: 11, color: '#666' }, axisLabel: { fontSize: 10, color: '#888' }, splitLine: { lineStyle: { color: '#f0ece4' } } },
+    series: [{
+      type: 'scatter', data: pts,
+      symbolSize: function(val){ return Math.sqrt(Math.abs(val[2])) * 3.2; },
+      label: { show: true, position: 'top', fontSize: 10, color: '#555', formatter: function(p){ return p.name; } },
+      markLine: { silent: true, symbol: 'none', animation: false, data: [{ yAxis: 0, lineStyle: { color: '#c9c3b8', type: 'dashed' }, label: { formatter: '年化收益 0 线', fontSize: 9, color: '#999', position: 'insideEndTop' } }] }
+    }]
+  }, true);
+  cBubble.off('click');
+  cBubble.on('click', function(p){ if(p && p.data && p.data.code) selectCode(p.data.code); });
+  var el = document.getElementById('altBubble');
+  if(el){
+    var hi = pts.slice().sort(function(a, b){ return b.value[1] - a.value[1]; })[0];
+    var lo = pts.slice().sort(function(a, b){ return a.value[1] - b.value[1]; })[0];
+    el.textContent = '8 个标的在全区间（2021-01-04 至 2026-12-18）的年化波动率、年化收益率与最大回撤对比。年化收益率最高为 ' + hi.name + '（' + hi.value[1].toFixed(2) + '%，年化波动 ' + hi.value[0].toFixed(2) + '%，最大回撤 ' + hi.value[2].toFixed(2) + '%）；最低为 ' + lo.name + '（' + lo.value[1].toFixed(2) + '%）。气泡面积按最大回撤幅度的平方根映射，仅作量级提示，精确数值请读下方指标表。';
+  }
+}
+
+var ST = (function(){
+  var st = ['sz300750', 'sz002594', 'sz300014', 'sz002074', 'sz002466'];
+  var m = rets[st[0]].length;
+  var A = new Array(m), B = new Array(m), C = new Array(m);
+  var k, j, s, c, v;
+  for(k = 0; k < m; k++){
+    s = 0; c = 0;
+    for(j = 0; j < 5; j++){ v = rets[st[j]][k]; if(v != null && isFinite(v)){ s += v; c++; } }
+    A[k] = c ? s / c : 0;
+    B[k] = 0;
+  }
+  var trades = [];
+  function momentum(end){
+    var out = {};
+    for(var q = 0; q < 5; q++){
+      var p = 1;
+      for(var t = end - 20; t < end; t++){ p *= (1 + rets[st[q]][t] / 100); }
+      out[st[q]] = (p - 1) * 100;
+    }
+    return out;
+  }
+  for(var b = 20; b < m; b += 20){
+    var mom = momentum(b);
+    var order = st.slice().sort(function(x, y){ return mom[y] - mom[x]; });
+    var pick = order.slice(0, 2);
+    trades.push([dates[b + 1], pick.map(function(cc){ return names[cc]; }).join(' / '), pick.map(function(cc){ return names[cc] + ' ' + mom[cc].toFixed(2) + '%'; }).join(' ; ')]);
+    var end = Math.min(b + 20, m);
+    for(k = b; k < end; k++){ B[k] = (rets[pick[0]][k] + rets[pick[1]][k]) / 2; }
+  }
+  var win = 60, volArr = new Array(m), vols = [];
+  for(k = win; k < m; k++){
+    var xs = A.slice(k - win, k), mean = 0, q;
+    for(q = 0; q < xs.length; q++) mean += xs[q]; mean /= xs.length;
+    var vv = 0; for(q = 0; q < xs.length; q++) vv += Math.pow(xs[q] - mean, 2);
+    var vol = Math.sqrt(vv / xs.length) * Math.sqrt(252);
+    volArr[k] = vol; vols.push(vol);
+  }
+  var sortedVols = vols.slice().sort(function(a, b2){ return a - b2; });
+  var med = sortedVols[Math.floor(sortedVols.length / 2)];
+  for(k = 0; k < m; k++){
+    var w = (volArr[k] != null && volArr[k] > med) ? 0.5 : 1;
+    C[k] = A[k] * w;
+  }
+  return { A: A, B: B, C: C, trades: trades, med: med, n: m };
+})();
+
+var ST_NAMES = { A: 'A 五只个股等权（每日再平衡）', B: 'B 20日动量 Top2（20日调仓）', C: 'C 等权 + 60日波动率择时（降仓50%）' };
+var ST_KEYS = ['A', 'B', 'C'];
+
+function buildStrat(){
+  var sd = dates.slice(1), pal = palette();
+  var navSeries = [], ddSeries = [];
+  ST_KEYS.forEach(function(k, idx){
+    var r = ST[k], nav = [], dd = [], v = 100, peak = 100, i;
+    for(i = 0; i < r.length; i++){ v *= (1 + r[i] / 100); nav.push(v); if(v > peak) peak = v; dd.push((v / peak - 1) * 100); }
+    ST['nav_' + k] = nav; ST['dd_' + k] = dd;
+    navSeries.push({ name: ST_NAMES[k], type: 'line', data: nav, showSymbol: false,
+      lineStyle: { width: 1.8, color: pal[idx] }, itemStyle: { color: pal[idx] }, emphasis: { focus: 'series' } });
+    ddSeries.push({ name: ST_NAMES[k], type: 'line', data: dd, showSymbol: false,
+      lineStyle: { width: 1.2, color: pal[idx] }, itemStyle: { color: pal[idx] }, areaStyle: { opacity: 0.14, color: pal[idx] } });
+  });
+  cStrat.setOption({
+    animation: false,
+    tooltip: { trigger: 'axis', valueFormatter: function(v){ return v == null ? '—' : v.toFixed(2); } },
+    legend: { top: 0, left: 0, itemWidth: 14, itemHeight: 8, textStyle: { fontSize: 11 } },
+    grid: { left: 60, right: 26, top: 42, bottom: 34 },
+    xAxis: { type: 'category', data: sd, boundaryGap: false, axisLabel: { fontSize: 10, color: '#888' }, axisTick: { show: false } },
+    yAxis: { type: 'value', name: '策略累计净值（基期=100）', nameTextStyle: { fontSize: 10, color: '#666' }, axisLabel: { fontSize: 10, color: '#888' }, splitLine: { lineStyle: { color: '#f0ece4' } } },
+    dataZoom: [{ type: 'inside' }, { type: 'slider', bottom: 4, height: 14 }],
+    series: navSeries
+  }, true);
+  cStratDD.setOption({
+    animation: false,
+    tooltip: { trigger: 'axis', valueFormatter: function(v){ return v == null ? '—' : v.toFixed(2) + '%'; } },
+    grid: { left: 60, right: 26, top: 16, bottom: 34 },
+    xAxis: { type: 'category', data: sd, boundaryGap: false, axisLabel: { fontSize: 10, color: '#888' }, axisTick: { show: false } },
+    yAxis: { type: 'value', max: 0, name: '策略水下回撤（%）', nameTextStyle: { fontSize: 10, color: '#666' }, axisLabel: { fontSize: 10, color: '#888' }, splitLine: { lineStyle: { color: '#f0ece4' } } },
+    dataZoom: [{ type: 'inside' }, { type: 'slider', bottom: 4, height: 14 }],
+    series: ddSeries
+  }, true);
+  var rows = '', altTxt = [];
+  ST_KEYS.forEach(function(k){
+    var s2 = statsFromRet(ST[k]);
+    if(!s2) return;
+    var up = s2.total >= 0;
+    rows += '<tr><td>' + ST_NAMES[k] + '</td><td class="' + (up ? 'up' : 'down') + '">' + (up ? '▲ ' : '▼ ') + s2.total.toFixed(2) + '</td><td>' + s2.annRet.toFixed(2) + '</td><td>' + s2.annVol.toFixed(2) + '</td><td>' + s2.mdd.toFixed(2) + '</td><td>' + s2.sharpe.toFixed(2) + '</td><td>' + s2.q50.toFixed(3) + '</td></tr>';
+    altTxt.push(ST_NAMES[k] + ' 区间累计收益 ' + s2.total.toFixed(2) + '%，年化收益 ' + s2.annRet.toFixed(2) + '%，年化波动 ' + s2.annVol.toFixed(2) + '%，最大回撤 ' + s2.mdd.toFixed(2) + '%，近似夏普 ' + s2.sharpe.toFixed(2));
+  });
+  document.querySelector('#stratTable tbody').innerHTML = rows;
+  var el = document.getElementById('altStrat');
+  if(el) el.textContent = '策略回测区间 2021-01-05 至 2026-12-18（首个交易日为收益起点）。' + altTxt.join('；') + '。波动率择时阈值取全区间滚动 60 日年化波动率的中位数 ' + ST.med.toFixed(2) + '%。回测未计交易成本与滑点。';
+}
+
+function buildStatsTable(){
+  var i0 = state.range[0], i1 = state.range[1];
+  var rows = '';
+  codes.forEach(function(c){
+    var s = statsOf(c, i0, i1);
+    if(!s) return;
+    var isUp = s.total >= 0;
+    rows += '<tr><td>' + names[c] + '</td><td>' + c + '</td><td class="' + (isUp ? 'up' : 'down') + '">' + (isUp ? '▲ ' : '▼ ') + s.total.toFixed(2) + '</td><td>' + s.annRet.toFixed(2) + '</td><td>' + s.annVol.toFixed(2) + '</td><td>' + s.mdd.toFixed(2) + '</td><td>' + s.sharpe.toFixed(2) + '</td><td>' + s.q05.toFixed(2) + '</td><td>' + s.q50.toFixed(3) + '</td><td>' + s.q95.toFixed(2) + '</td></tr>';
+  });
+  document.querySelector('#statsTable tbody').innerHTML = rows;
+  document.getElementById('rangeLabel').textContent = dates[i0] + ' 至 ' + dates[i1] + '（' + (i1 - i0) + ' 个交易日）';
+}
+
+function collectOutliers(){
+  var i0 = state.range[0], i1 = state.range[1];
+  var list = [];
+  var targets = (OUT.scope === 'all') ? codes : [state.code];
+  targets.forEach(function(c){
+    var r = rets[c], cs = closeS[c], d = dds[c];
+    if(!r) return;
+    var kStart = Math.max(0, i0);
+    var kEnd = Math.min(r.length - 1, i1 - 1);
+    for(var k = kStart; k <= kEnd; k++){
+      var v = r[k];
+      if(v == null || !isFinite(v)) continue;
+      if(Math.abs(v) > OUT.th){
+        var di = k + 1;
+        list.push({ code: c, name: names[c], date: dates[di], chg: v, close: cs[di], prev: cs[di - 1], dd: d[di] });
+      }
+    }
+  });
+  list.sort(function(a, b){
+    if(OUT.sort === 'abs') return Math.abs(b.chg) - Math.abs(a.chg);
+    if(a.date < b.date) return 1;
+    if(a.date > b.date) return -1;
+    return 0;
+  });
+  return list;
+}
+
+function buildOutliers(){
+  var list = collectOutliers();
+  var nUp = 0, nDn = 0, maxAbs = 0, maxObj = null, i;
+  for(i = 0; i < list.length; i++){
+    if(list[i].chg > 0) nUp++; else nDn++;
+    if(Math.abs(list[i].chg) > maxAbs){ maxAbs = Math.abs(list[i].chg); maxObj = list[i]; }
+  }
+  var i0 = state.range[0], i1 = state.range[1];
+  var scopeTxt = (OUT.scope === 'all') ? '全部 8 个标的' : ('仅 ' + names[state.code]);
+  var sumEl = document.getElementById('outlierSummary');
+  if(sumEl){
+    var s = '当前口径：' + scopeTxt + '｜' + dates[i0] + ' 至 ' + dates[i1] + '｜阈值 ±' + OUT.th + '% → 共检出 ' + list.length + ' 个极端收益离群日（上涨 ' + nUp + ' 个，下跌 ' + nDn + ' 个）。';
+    if(maxObj) s += '幅度最大的一笔：' + maxObj.date + ' ' + maxObj.name + ' ' + (maxObj.chg > 0 ? '▲ +' : '▼ ') + maxObj.chg.toFixed(2) + '%。';
+    else s += '当前口径下没有超过阈值的离群日，可下调阈值（5%）或扩大范围（全部 8 个标的）再核查。';
+    sumEl.textContent = s;
+  }
+  var body = document.getElementById('outlierBody');
+  var MAXROWS = 400;
+  if(body){
+    if(!list.length){
+      body.innerHTML = '<tr><td colspan="7" style="text-align:left;color:#999">当前口径下无符合条件的离群日。</td></tr>';
+    } else {
+      var rows = '';
+      var lim = Math.min(list.length, MAXROWS);
+      for(i = 0; i < lim; i++){
+        var o = list[i];
+        var upo = o.chg > 0;
+        rows += '<tr data-code="' + o.code + '"><td>' + o.date + '</td><td>' + o.name + '</td><td>' + o.code + '</td>' +
+          '<td class="' + (upo ? 'up' : 'down') + '">' + (upo ? '▲ +' : '▼ ') + o.chg.toFixed(2) + '</td>' +
+          '<td>' + o.close.toFixed(2) + '</td><td>' + o.prev.toFixed(2) + '</td><td>' + o.dd.toFixed(2) + '</td></tr>';
+      }
+      body.innerHTML = rows;
+      var trs = body.querySelectorAll('tr');
+      for(i = 0; i < trs.length; i++){
+        trs[i].addEventListener('click', function(){
+          var cd = this.getAttribute('data-code');
+          if(cd) selectCode(cd);
+        });
+      }
+    }
+  }
+  var tail = document.getElementById('outlierTail');
+  if(tail){
+    tail.textContent = list.length > 400 ? ('共 ' + list.length + ' 条，表格仅显示前 400 条；请使用「导出离群日清单 CSV」查看全部记录。点击任意一行可把该标的设为当前分析标的。')
+      : '点击任意一行可把该标的设为当前分析标的（联动净值/回撤、直方图、滚动 Beta 与指标卡）。阈值 ±' + OUT.th + '% 为绝对涨跌幅口径，不同波动率标的的触发概率并不等价。';
+  }
+  var altEl = document.getElementById('altOutlier');
+  if(altEl){
+    altEl.textContent = '在 ' + dates[i0] + ' 至 ' + dates[i1] + ' 区间内，口径为「' + scopeTxt + '」、阈值为 ±' + OUT.th + '% 时，共检出 ' + list.length + ' 个极端收益离群日（上涨 ' + nUp + ' 个、下跌 ' + nDn + ' 个）。' +
+      (maxObj ? ('幅度最大的一笔为 ' + maxObj.date + ' 的 ' + maxObj.name + '，日涨跌幅 ' + (maxObj.chg > 0 ? '+' : '') + maxObj.chg.toFixed(2) + '%，当日收盘 ' + maxObj.close.toFixed(2) + '，前收盘 ' + maxObj.prev.toFixed(2) + '，当日相对历史峰值回撤 ' + maxObj.dd.toFixed(2) + '%。') : '当前口径下无超过阈值的离群日。') +
+      '清单仅陈述涨跌幅事实，不含事件成因与因果判断。';
+  }
+}
+
+function refreshAll(){
+  buildHist();
+  buildCorr();
+  buildBeta();
+  buildStatsTable();
+  updateEqAlt();
+  refreshKpis();
+  buildOutliers();
+}
+
+function selectCode(code){
+  if(!code || codes.indexOf(code) < 0) return;
+  state.code = code;
+  var sel = document.getElementById('stockSelect');
+  if(sel) sel.value = code;
+  buildEquity();
+  refreshAll();
+}
+
+function setLog(v){
+  state.log = v;
+  var a = document.getElementById('btnLog'), b = document.getElementById('btnLinear');
+  var a2 = document.getElementById('btnLog2'), b2 = document.getElementById('btnLinear2');
+  if(a) a.classList.toggle('on', v);
+  if(b) b.classList.toggle('on', !v);
+  if(a2) a2.classList.toggle('on', v);
+  if(b2) b2.classList.toggle('on', !v);
+  buildEquity();
+}
+
+var rebuildTimer = null;
+var zoomGuard = false;
+
+function onZoomUpdate(s, e){
+  var i0 = Math.floor(s / 100 * (N - 1));
+  var i1 = Math.min(N - 1, Math.ceil(e / 100 * (N - 1)));
+  if(i1 <= i0) i1 = Math.min(N - 1, i0 + 1);
+  state.range = [i0, i1];
+  state.zoom = { start: s, end: e };
+  var qs = document.querySelectorAll('.qrange');
+  for(var qi = 0; qi < qs.length; qi++) qs[qi].classList.remove('on');
+  if(rebuildTimer) clearTimeout(rebuildTimer);
+  rebuildTimer = setTimeout(function(){ refreshAll(); }, 120);
+}
+
+function applyZoomFrom(s, e, srcChart){
+  if(zoomGuard) return;
+  zoomGuard = true;
+  if(srcChart !== 'eq'){ cEq.setOption({ dataZoom: [ { start: s, end: e }, { start: s, end: e } ] }); }
+  if(srcChart !== 'dd'){ cDD.setOption({ dataZoom: [ { start: s, end: e } ] }); }
+  setTimeout(function(){ zoomGuard = false; }, 0);
+  onZoomUpdate(s, e);
+}
+
+function setRangeByIndex(i0, i1){
+  i0 = Math.max(0, Math.min(N - 1, i0));
+  i1 = Math.max(i0 + 1, Math.min(N - 1, i1));
+  var s = i0 / (N - 1) * 100, e = i1 / (N - 1) * 100;
+  state.zoom = { start: s, end: e };
+  state.range = [i0, i1];
+  zoomGuard = true;
+  cEq.setOption({ dataZoom: [ { start: s, end: e }, { start: s, end: e } ] });
+  cDD.setOption({ dataZoom: [ { start: s, end: e } ] });
+  setTimeout(function(){ zoomGuard = false; }, 0);
+  refreshAll();
+}
+
+cEq.on('dataZoom', function(){
+  var o = cEq.getOption().dataZoom[0];
+  applyZoomFrom(o.start, o.end, 'eq');
+});
+cDD.on('dataZoom', function(){
+  var o = cDD.getOption().dataZoom[0];
+  applyZoomFrom(o.start, o.end, 'dd');
+});
+
+var sel = document.getElementById('stockSelect');
+codes.forEach(function(c){ var o = document.createElement('option'); o.value = c; o.textContent = names[c] + '（' + c + '）'; sel.appendChild(o); });
+sel.value = state.code;
+sel.addEventListener('change', function(){ selectCode(this.value); });
+
+document.getElementById('btnLog').addEventListener('click', function(){ setLog(true); });
+document.getElementById('btnLinear').addEventListener('click', function(){ setLog(false); });
+var bLog2 = document.getElementById('btnLog2');
+var bLin2 = document.getElementById('btnLinear2');
+if(bLog2) bLog2.addEventListener('click', function(){ setLog(true); });
+if(bLin2) bLin2.addEventListener('click', function(){ setLog(false); });
+
+document.getElementById('btnCvd').addEventListener('click', function(){
+  state.cvd = !state.cvd;
+  this.classList.toggle('on', state.cvd);
+  document.body.classList.toggle('cvd', state.cvd);
+  buildEquity(); buildHist(); buildBeta(); buildCorr(); buildBubble(); buildStrat(); buildStatsTable(); refreshKpis(); buildOutliers();
+});
+
+var outThSel = document.getElementById('outTh');
+if(outThSel) outThSel.addEventListener('change', function(){ OUT.th = parseFloat(this.value); buildOutliers(); });
+var outScopeSel = document.getElementById('outScope');
+if(outScopeSel) outScopeSel.addEventListener('change', function(){ OUT.scope = this.value; buildOutliers(); });
+var outSortSel = document.getElementById('outSort');
+if(outSortSel) outSortSel.addEventListener('change', function(){ OUT.sort = this.value; buildOutliers(); });
+
+function applyQuick(q){
+  var i0, i1;
+  if(q === 'all'){ i0 = 0; i1 = N - 1; }
+  else if(q === 'p1'){ i0 = 0; i1 = Math.max(1, idxOfDate('2024-01-01') - 1); }
+  else if(q === 'p2'){ i0 = idxOfDate('2024-01-01'); i1 = N - 1; }
+  else if(q === 'p3'){ i0 = idxOfDate('2026-06-18'); i1 = N - 1; }
+  else { i0 = 0; i1 = N - 1; }
+  setRangeByIndex(i0, i1);
+  var qs = document.querySelectorAll('.qrange');
+  for(var qi = 0; qi < qs.length; qi++) qs[qi].classList.toggle('on', qs[qi].getAttribute('data-q') === q);
+}
+
+var qbtns = document.querySelectorAll('.qrange');
+for(var qi = 0; qi < qbtns.length; qi++){
+  qbtns[qi].addEventListener('click', function(){ applyQuick(this.getAttribute('data-q')); });
+}
+
+document.getElementById('btnReset').addEventListener('click', function(){ applyQuick('all'); });
+
+function dl(name, header, rows){
+  var csv = '\ufeff' + header.join(',') + '\n' + rows.map(function(r){ return r.join(','); }).join('\n');
+  var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+function exportNav(){
+  var rows = [];
+  for(var i = 0; i < N; i++){ var r = [dates[i]]; codes.forEach(function(c){ r.push(navs[c][i].toFixed(4)); }); rows.push(r); }
+  dl('nav_base100_20210104_20261218.csv', ['日期'].concat(codes.map(function(c){ return names[c]; })), rows);
+}
+function exportDd(){
+  var rows = [];
+  for(var i = 0; i < N; i++){ var r = [dates[i]]; codes.forEach(function(c){ r.push(dds[c][i].toFixed(4)); }); rows.push(r); }
+  dl('underwater_drawdown_20210104_20261218.csv', ['日期'].concat(codes.map(function(c){ return names[c]; })), rows);
+}
+function exportStats(){
+  var rows = [], i0 = state.range[0], i1 = state.range[1];
+  codes.forEach(function(c){
+    var rr = sliceRets(c, i0, i1);
+    var s = statsFromRet(rr); if(!s) return;
+    var f = distFeatures(rr);
+    rows.push([names[c], c, dates[i0], dates[i1], s.total.toFixed(4), s.annRet.toFixed(4), s.annVol.toFixed(4), s.mdd.toFixed(4), s.sharpe.toFixed(4), s.q05.toFixed(4), s.q50.toFixed(4), s.q95.toFixed(4), (isFinite(f.skew) ? f.skew.toFixed(4) : ''), (isFinite(f.kurt) ? f.kurt.toFixed(4) : ''), (isFinite(f.posRatio) ? f.posRatio.toFixed(4) : ''), s.n]);
+  });
+  dl('range_stats_' + dates[i0] + '_' + dates[i1] + '.csv', ['名称','代码','起始日','结束日','区间总收益%','年化收益%','年化波动%','最大回撤%','近似夏普','日收益5%分位%','日收益中位数%','日收益95%分位%','偏度','超额峰度','正收益天数占比%','样本交易日数'], rows);
+}
+function exportCorr(){
+  var i0 = state.range[0], i1 = state.range[1];
+  var cols = codes.map(function(c){ return sliceRets(c, i0, i1); });
+  var rows = [];
+  codes.forEach(function(c, i){
+    var r = [names[c]];
+    codes.forEach(function(c2, j){ var v = (i === j) ? 1 : pearson(cols[i], cols[j]); r.push(isFinite(v) ? v.toFixed(4) : ''); });
+    rows.push(r);
+  });
+  dl('corr_matrix_' + dates[i0] + '_' + dates[i1] + '.csv', ['名称'].concat(codes.map(function(c){ return names[c]; })), rows);
+}
+function exportOutliers(){
+  var list = collectOutliers();
+  var rows = list.map(function(o){
+    return [o.date, o.name, o.code, o.chg.toFixed(4), o.close.toFixed(4), o.prev.toFixed(4), o.dd.toFixed(4)];
+  });
+  var i0 = state.range[0], i1 = state.range[1];
+  dl('outlier_days_th' + OUT.th + '_' + dates[i0] + '_' + dates[i1] + '.csv', ['日期','标的','代码','日涨跌幅%','当日收盘','前收盘','当日相对历史峰值回撤%'], rows);
+}
+function exportTrades(){
+  dl('strategyB_rebalance_records.csv', ['调仓日期','持有标的','入选标的20日动量'], ST.trades);
+}
+window.exportNav = exportNav; window.exportDd = exportDd; window.exportStats = exportStats;
+window.exportCorr = exportCorr; window.exportOutliers = exportOutliers; window.exportTrades = exportTrades;
+
+buildEquity();
+buildHist();
+buildBeta();
+buildCorr();
+buildBubble();
+buildStrat();
+buildStatsTable();
+refreshKpis();
+buildOutliers();
+window.addEventListener('resize', function(){
+  [cEq, cDD, cHist, cBeta, cCorr, cBubble, cStrat, cStratDD].forEach(function(c){ c.resize(); });
+});
+})();
+</script>
+</body>
+</html>

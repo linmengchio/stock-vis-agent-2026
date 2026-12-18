@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>六年周期里的宁德时代｜数据新闻图解</title>
+<style>
+:root{--bg:#faf8f4;--card:#ffffff;--ink:#1f1d1a;--muted:#6f6a62;--line:#e6e1d8;--pos:#d9483b;--neg:#1e8e68;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.7;}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 18px 60px;}
+header h1{font-size:28px;margin:8px 0 6px;letter-spacing:.5px;}
+header .sub{color:#4a453f;margin:0 0 6px;font-size:15px;}
+header .meta{color:var(--muted);font-size:12.5px;margin:0;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:18px 0;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+.chart{width:100%;height:420px;}
+.mini-title{font-size:12.5px;color:#4a453f;margin:10px 0 2px;font-weight:600;}
+.modebar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px;}
+.newsnote{margin-top:12px;display:grid;gap:7px;}
+.note{background:#fbf9f4;border-left:3px solid #c9a227;padding:8px 11px;font-size:12.5px;color:#3a3631;border-radius:2px;}
+.note b{color:#1f1d1a;}
+.note .src{color:#8a857c;font-size:11px;margin-top:3px;}
+.controls{position:sticky;top:0;z-index:30;background:rgba(250,248,244,.95);backdrop-filter:blur(4px);border-bottom:1px solid var(--line);padding:9px 0;}
+.controls .inner{max-width:1080px;margin:0 auto;padding:0 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+button.btn{font-size:12.5px;padding:5px 11px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;}
+button.btn:hover{border-color:#bdb6a9;}
+button.btn.active{background:#1f1d1a;color:#fff;border-color:#1f1d1a;}
+.hint{font-size:12px;color:var(--muted);margin-left:auto;}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:16px 0;}
+.fact{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;}
+.fact .k{font-size:12px;color:var(--muted);}
+.fact .v{font-size:20px;font-weight:600;}
+.fact .n{font-size:11.5px;color:var(--muted);}
+h2{font-size:17px;margin:4px 0 2px;}
+.caption{font-size:12.5px;color:var(--muted);margin:8px 0 0;}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;font-size:12.5px;color:#4a453f;}
+details summary{cursor:pointer;color:#2f7a5c;outline:none;}
+details p{margin:6px 0;}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:9px;background:#f1ede4;color:#6f6a62;margin-right:6px;}
+footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:28px;padding-top:14px;}
+#loadFail{display:none;padding:24px;color:#d9483b;}
+@media (max-width:640px){.chart{height:320px;}header h1{font-size:22px;}.hint{display:none;}}
+</style>
+</head>
+<body>
+<div class='controls'>
+  <div class='inner'>
+    <button class='btn' id='btnCb'>色盲安全模式（橙蓝）</button>
+    <button class='btn' id='btnLog'>对数坐标</button>
+    <button class='btn active' data-filter='all'>事件：全部</button>
+    <button class='btn' data-filter='positive'>仅正面</button>
+    <button class='btn' data-filter='negative'>仅负面</button>
+    <span class='hint'>点击图中事件圆点或条形，可联动查看该事件窗口</span>
+  </div>
+</div>
+<div class='wrap'>
+  <div id='loadFail'>未能加载 ./data/stock_market_bundle.js，请确认该文件与页面位于同一目录后重新打开。</div>
+
+  <header>
+    <h1>六年周期里的宁德时代</h1>
+    <p class='sub'>2019—2025 年营收与净利润持续扩张，2021—2026 年股价与估值经历一轮完整回撤</p>
+    <p class='meta'>行情快照：2026-12-18 16:14 ｜ 前复权日线 1445 个交易日（2021-01-04 至 2026-12-18）</p>
+  </header>
+
+  <div class='facts'>
+    <div class='fact'><div class='k'>近 6 个月（2026-06-18 → 2026-12-18）</div><div class='v' id='f1'>-47.38%</div><div class='n'>创业板指 -45.01%，超额 -2.37 个百分点</div></div>
+    <div class='fact'><div class='k'>区间最高 / 最低（前复权）</div><div class='v'>467.35 → 120.31</div><div class='n'>2026-05-07 / 2024-01-30</div></div>
+    <div class='fact'><div class='k'>最新收盘（2026-12-18）</div><div class='v'>205.30 元</div><div class='n'>较区间高点 -56.06%</div></div>
+    <div class='fact'><div class='k'>2019 → 2025 年营业收入</div><div class='v'>457.88 → 4237.02 亿</div><div class='n'>净利润 45.60 → 722.01 亿元</div></div>
+  </div>
+
+  <div class='card'>
+    <h2>图 1｜六年归一化走势：宁德时代 vs 创业板指 vs 沪深300（2021-01-04 = 100）</h2>
+    <div id='chart1' class='chart'></div>
+    <div class='caption'>三条曲线统一以 2021-01-04 为 100 归一化，避免 200 元股价与 2300 点指数直接并列。三角标记为 13 个历史里程碑事件（▲ 正面 / ▼ 负面 / ● 中性），菱形标记为 3 个关键拐点。拖动底部滑块可缩放时间窗，页面会实时报出该区间的真实涨跌幅。</div>
+    <div class='caption' id='rangeInfo'></div>
+    <div class='newsnote' id='keyNotes'></div>
+    <details><summary>设计理由卡（展开）</summary>
+      <p><b>图表类型：</b>多序列折线 + 事件散点 + 关键拐点菱形标记，支持线性/对数切换。</p>
+      <p><b>映射：</b>交易日→X 轴；归一化指数（基期=100）→Y 轴；标的→线色；事件情绪→颜色 + ▲▼● 形状冗余；关键拐点→菱形 + 短导读标签。</p>
+      <p><b>交互意图：</b>Select（点击事件/拐点）、Explore（时间滑块）、Reconfigure（线性↔对数）、Filter（事件极性）、Abstract/Elaborate（拐点导读卡）、Connect（联动图 3/图 4）。</p>
+      <p><b>规则与出处：</b>R05、R11、R14、R18、R20、R21、R22、R23、R25、R26、R33。</p>
+      <p><b>本设计弱化/隐藏了什么：</b>归一化抹去了三者绝对量纲（读不出每股价格与指数点数）；对数坐标放大小额波动的视觉斜率；拐点导读只陈述可核验事实（区间极值、事件标题、当日涨跌、量比、T+10 超额），不解释成因，读者不能据此推断因果（R24）。</p>
+    </details>
+    <details><summary>文字替代摘要（Alt Text Summary，展开）</summary>
+      <p id='alt1'></p>
+    </details>
+  </div>
+
+  <div class='card'>
+    <h2>图 2｜股价 × 碳酸锂现货价 × 新能源车渗透率（可切换对照）</h2>
+    <p class='caption'>三项指标量纲不同，依 R22 一律不使用双 Y 轴，改为上下对齐、各自仅保留一条纵轴的独立画布，仅以时间对齐观察拐点先后。可切换三种对照模式。</p>
+    <div class='modebar'>
+      <button class='btn active' data-mode2='A'>月度三联（股价 / 锂价 / 渗透率）</button>
+      <button class='btn' data-mode2='B'>年度对照：碳酸锂 vs 毛利率</button>
+      <button class='btn' data-mode2='C'>季度剪刀差：营收增速 vs 净利增速</button>
+    </div>
+
+    <div id='grpA'>
+      <div class='mini-title'>① 宁德时代月均收盘价（元）</div>
+      <div id='chart2a' class='chart' style='height:210px'></div>
+      <div class='mini-title'>② 碳酸锂现货月均价（数据源原始单位）</div>
+      <div id='chart2b' class='chart' style='height:210px'></div>
+      <div class='mini-title'>③ 新能源车渗透率（%）</div>
+      <div id='chart2c' class='chart' style='height:250px'></div>
+    </div>
+
+    <div id='grpB' style='display:none'>
+      <div class='mini-title'>① 碳酸锂年度均价（由月度源数据年均聚合）</div>
+      <div id='chart2d' class='chart' style='height:210px'></div>
+      <div class='mini-title'>② 宁德时代年度毛利率与净利率（年报口径，%；未披露年份留白）</div>
+      <div id='chart2e' class='chart' style='height:240px'></div>
+      <div class='caption' id='modeBnote'></div>
+      <div class='caption'>读图提示：上下两段横轴严格按年份对齐，请按“同一年份”纵向比对锂价与毛利率的位置，而不要比较两段曲线的倾斜角度或是否交叉——两段纵轴独立，曲线交叉不构成任何成本与毛利之间的因果证据（R22、R24）。</div>
+    </div>
+
+    <div id='grpC' style='display:none'>
+      <div class='mini-title'>① 季度累计营收同比 vs 累计净利同比（%，同量纲共轴）</div>
+      <div id='chart2f' class='chart' style='height:240px'></div>
+      <div class='mini-title'>② 同期碳酸锂季度均价（由月度源数据季均聚合，原始单位）</div>
+      <div id='chart2g' class='chart' style='height:210px'></div>
+      <div class='caption' id='modeCnote'></div>
+      <div class='caption'>读图提示：上段两条同量纲曲线可直接比较（增速差即为“剪刀差”）；上下两段量纲不同，故分开画布，仅按季度时间对齐阅读。</div>
+    </div>
+
+    <details><summary>设计理由卡（展开）</summary>
+      <p><b>图表类型：</b>三种模式均为垂直对齐小多图（Small Multiples）——每个量纲一个独立画布、每个画布只有一条纵轴。</p>
+      <p><b>映射：</b>A：月份→共享 X 轴，月均收盘价 / 碳酸锂月均价 / 渗透率→各自 Y 轴；B：报告年度→共享 X 轴，年度锂价均价→上画布 Y 轴，毛利率/净利率→下画布 Y 轴；C：季度→共享 X 轴，营收/净利同比增速→上画布 Y 轴（同量纲共轴），季度锂价均价→下画布 Y 轴。</p>
+      <p><b>交互意图：</b>Reconfigure（模式切换）、Explore（悬停读数 / 同步缩放）、Encode（色盲安全配色切换）。</p>
+      <p><b>规则与出处：</b>R02、R09、R22、R23、R24、R32。</p>
+      <p><b>本设计弱化/隐藏了什么：</b>各画布纵轴独立，不能靠曲线交叉推断联动；刻意弱化锂价与股价/毛利的因果暗示；年度与季度均价为月度源数据再聚合，抹平月内波动；2019–2020 年锂价不在月度源覆盖范围、2026 年报未披露，相应位置留白而非补数。</p>
+    </details>
+    <details><summary>文字替代摘要（Alt Text Summary，展开）</summary>
+      <p id='alt2a'></p>
+      <p id='alt2b'></p>
+      <p id='alt2c'></p>
+    </details>
+  </div>
+
+  <div class='card'>
+    <h2>图 3｜13 个里程碑事件的 T+10 相对创业板指超额收益</h2>
+    <div id='chart3' class='chart' style='height:470px'></div>
+    <div class='caption'>以 0 为锚点的发散色：红=跑赢创业板指，绿=跑输。T+10 超额为事件日之后 10 个交易日的累计超额（相对事件前第 5 个交易日收盘）。点击任意条形可锁定该事件。</div>
+    <h2 style='margin-top:20px'>图 4｜所选事件的 T-5 → T+10 超额收益窗口</h2>
+    <div class='caption' id='eventDetail'>点击上方条形或图 1 中的事件标记以查看窗口。</div>
+    <div id='chart4' class='chart' style='height:300px'></div>
+    <details><summary>设计理由卡（展开）</summary>
+      <p><b>图表类型：</b>横向发散配色条形图 + 窗口折线图（含 0 基准线与事件日竖线）。</p>
+      <p><b>映射：</b>事件→Y 轴类别；T+10 超额（%）→条形长度；正负→发散色板；窗口偏移 -5…+10→折线 X 轴；累计超额→折线 Y 轴。</p>
+      <p><b>交互意图：</b>Select（点击条形/圆点）、Filter（事件极性）、Abstract/Elaborate（事件明细文本）、Connect（图 1↔图 3↔图 4）。</p>
+      <p><b>规则与出处：</b>R07、R15、R17、R19、R24、R26、R28、R32。</p>
+      <p><b>本设计弱化/隐藏了什么：</b>只看 T+10 单一端点，隐藏窗口内路径；相对创业板指的超额不等于绝对涨跌；窗口仅 16 个交易日，样本过小，不构成因果证据；事件日不在交易日序列时会留白而非插值。</p>
+    </details>
+    <details><summary>文字替代摘要（Alt Text Summary，展开）</summary>
+      <p id='alt3'></p>
+    </details>
+  </div>
+
+  <div class='card'>
+    <h2>图 5｜2019—2025 年营业收入/净利润 与 毛利率/净利率（上下对齐小多图）</h2>
+    <p class='caption'>两段单位不同（亿元 / %），依 R22 拆成上下对齐的两个独立画布，不做双 Y 轴。上段柱状图纵轴自 0 起（R19）。</p>
+    <div class='mini-title'>① 营业收入与净利润（亿元）</div>
+    <div id='chart5a' class='chart' style='height:250px'></div>
+    <div class='mini-title'>② 毛利率与净利率（%）</div>
+    <div id='chart5b' class='chart' style='height:230px'></div>
+    <details><summary>设计理由卡（展开）</summary>
+      <p><b>图表类型：</b>分组柱状图（独立画布）+ 折线图（独立画布），共享年份横轴。</p>
+      <p><b>映射：</b>报告年度→X 轴；营收/净利润（亿元）→5a 柱高（零基线）；毛利率/净利率（%）→5b 折线位置。</p>
+      <p><b>交互意图：</b>Explore（悬停精确数值）、Elaborate（Tooltip 展开同比增速与 ROE）。</p>
+      <p><b>规则与出处：</b>R02、R07、R19、R22。</p>
+      <p><b>本设计弱化/隐藏了什么：</b>净利润柱相对营收柱很矮，同轴下难以直接目测其绝对高度，需借助 Tooltip；年度聚合隐藏了季度节奏与季节性；仅含 2019–2025 完整年报口径。</p>
+    </details>
+    <details><summary>文字替代摘要（Alt Text Summary，展开）</summary>
+      <p id='alt5'></p>
+    </details>
+  </div>
+
+  <footer>
+    <p><b>数据来源与口径：</b>腾讯财经实时/收盘批量行情接口（qt.gtimg.cn）；腾讯财经前复权日 K 线接口（web.ifzq.gtimg.cn）；东方财富 F10 财务分析与主营构成接口；公开电池级碳酸锂现货月均价与中汽协/乘联会新能源车渗透率。</p>
+    <p>行情快照时间：2026-12-18 16:14 ｜ 日线区间：2021-01-04 至 2026-12-18，共 1445 个交易日 ｜ 财务口径：2019–2025 年度报告，2024Q4–2026Q3 单季/累计数据。</p>
+    <p>说明：事件窗口超额收益按“相对事件前第 5 个交易日收盘、剔除创业板指同期涨跌”的口径计算；若事件日期不在交易日序列中则该事件窗口留白，不做插值或补数。图 2 中的年度/季度锂价均价均由月度源数据现场聚合计算。关键拐点导读只陈述已核验事实，未作因果解释。</p>
+  </footer>
+</div>
+
+<script src='./lib/echarts.min.js'></script>
+<script src='./data/stock_market_bundle.js'></script>
+<script>
+(function(){
+  var D = window.STOCK_MARKET_DATA;
+  if(!D){ document.getElementById('loadFail').style.display='block'; return; }
+
+  var dates = (D.panel && D.panel.dates) || [];
+  var N = dates.length;
+  var nav = (D.panel && D.panel.navSeries) || {};
+  var sc = (D.panel && D.panel.seriesClose) || {};
+  function pick(o, ks){ for(var i=0;i<ks.length;i++){ if(o && o[ks[i]]) return o[ks[i]]; } return null; }
+
+  var catlRaw = pick(nav,['sz300750']) || pick(sc,['sz300750']) || ((D.catl && D.catl.ohlcv) ? D.catl.ohlcv.map(function(r){ return r[1]; }) : null);
+  var cybRaw  = pick(nav,['sz399006']) || pick(sc,['sz399006']);
+  var hsRaw   = pick(nav,['sh000300']) || pick(sc,['sh000300']);
+
+  function cut(a){ if(!a) return null; return a.length > N ? a.slice(0,N) : a; }
+  catlRaw = cut(catlRaw); cybRaw = cut(cybRaw); hsRaw = cut(hsRaw);
+
+  function normalize(a){ if(!a) return null; var b = a[0] || 1; return a.map(function(v){ return (v==null||!b) ? null : +(v/b*100).toFixed(2); }); }
+  var catlNav = normalize(catlRaw);
+  var cybNav  = normalize(cybRaw);
+  var hsNav   = normalize(hsRaw);
+
+  var dr = (D.panel && D.panel.dailyReturns) || {};
+  var rC = pick(dr,['sz300750']);
+  var rY = pick(dr,['sz399006']);
+
+  function cumFromRet(r){ if(!r) return null; var c=[1]; for(var i=0;i<r.length;i++){ c[i+1] = c[i] * (1 + (r[i]||0)/100); } return c; }
+  function cumFromSeries(a){ if(!a) return null; var c=[1]; for(var i=1;i<a.length;i++){ c[i] = (a[i-1] && a[i]) ? c[i-1]*a[i]/a[i-1] : c[i-1]; } return c; }
+  var cumC = cut(cumFromRet(rC)) || cut(cumFromSeries(catlRaw));
+  var cumY = cut(cumFromRet(rY)) || cut(cumFromSeries(cybRaw));
+
+  function senti(ev){
+    var s = ev.sentiment;
+    if(typeof s === 'number') return s>0 ? 'positive' : (s<0 ? 'negative' : 'neutral');
+    s = String(s||'').toLowerCase();
+    if(s.indexOf('pos')>=0 || s.indexOf('good')>=0 || s.indexOf('bull')>=0) return 'positive';
+    if(s.indexOf('neg')>=0 || s.indexOf('bad')>=0 || s.indexOf('bear')>=0) return 'negative';
+    return 'neutral';
+  }
+
+  var events = (D.catl && D.catl.events) ? D.catl.events.slice() : [];
+  events.forEach(function(e,i){
+    e._i = i;
+    e._idx = dates.length ? dates.indexOf(e.date) : -1;
+    e._s = senti(e);
+  });
+
+  function windowOf(idx){
+    if(idx < 0 || !cumC || !cumY) return null;
+    var start = Math.max(0, idx-5);
+    var end = Math.min(N-1, idx+10);
+    if(end <= start) return null;
+    var base = start;
+    var out = [];
+    for(var j=start; j<=end; j++){
+      var a = (cumC[j]/cumC[base] - 1) * 100;
+      var b = (cumY[j]/cumY[base] - 1) * 100;
+      out.push([j-idx, +(a-b).toFixed(2)]);
+    }
+    return out;
+  }
+  events.forEach(function(e){
+    e._w = windowOf(e._idx);
+    e._t10 = (e._w && e._w.length) ? e._w[e._w.length-1][1] : (e.t10Alpha!=null ? e.t10Alpha : null);
+  });
+
+  var extremes = (D.catl && D.catl.extremes) || (D.meta && (D.meta.extremes || D.meta.catlExtremes)) || null;
+
+  var KEY_TURNS = [
+    {date:'2024-10-08'},
+    {date:'2026-05-07'},
+    {date:'2026-10-21'}
+  ];
+  (function initKeyTurns(){
+    KEY_TURNS.forEach(function(t){
+      t._idx = dates.indexOf(t.date);
+      t._ev = null;
+      for(var i=0;i<events.length;i++){ if(events[i].date === t.date){ t._ev = events[i]; break; } }
+      t._ex = null;
+      if(extremes){
+        ['high','low','latest'].forEach(function(k){
+          if(extremes[k] && extremes[k].date === t.date){ t._ex = {kind:k, price:extremes[k].price, date:extremes[k].date}; }
+        });
+      }
+    });
+  })();
+
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function turnShort(t){
+    var d = t.date.slice(5);
+    if(t._ex){
+      if(t._ex.kind === 'high') return d + ' 区间高点 ' + t._ex.price + ' 元';
+      if(t._ex.kind === 'low')  return d + ' 区间低点 ' + t._ex.price + ' 元';
+      return d + ' 最新收盘 ' + t._ex.price + ' 元';
+    }
+    if(t._ev) return d + ' ' + String(t._ev.title || '里程碑事件').slice(0, 12);
+    return d + ' 关键拐点';
+  }
+
+  var CB = false, LOG = false, FILTER = 'all', SEL = 0, MODE2 = 'A';
+
+  function PAL(){
+    if(CB) return {pos:'#d55e00', neg:'#0072b2', neutral:'#7f7f7f', s1:'#d55e00', s2:'#0072b2', s3:'#8c8c8c', grid:'#e3e0da', ink:'#22201d'};
+    return {pos:'#d9483b', neg:'#1e8e68', neutral:'#8a857c', s1:'#d9483b', s2:'#c98a2e', s3:'#5b6b7f', grid:'#e6e1d8', ink:'#22201d'};
+  }
+
+  var c1  = echarts.init(document.getElementById('chart1'));
+  var c2a = echarts.init(document.getElementById('chart2a'));
+  var c2b = echarts.init(document.getElementById('chart2b'));
+  var c2c = echarts.init(document.getElementById('chart2c'));
+  var c3  = echarts.init(document.getElementById('chart3'));
+  var c4  = echarts.init(document.getElementById('chart4'));
+  var c5a = echarts.init(document.getElementById('chart5a'));
+  var c5b = echarts.init(document.getElementById('chart5b'));
+
+  var c2d = null, c2e = null, c2f = null, c2g = null;
+
+  try{ echarts.connect([c2a, c2b, c2c]); }catch(err){}
+
+  var dz1 = {start:0, end:100};
+
+  function render1(){
+    var P = PAL();
+    var evData = [];
+    events.forEach(function(e){
+      if(e._idx < 0) return;
+      if(FILTER !== 'all' && e._s !== FILTER) return;
+      var v = (catlNav && catlNav[e._idx] != null) ? catlNav[e._idx] : null;
+      if(v == null) return;
+      evData.push({
+        name: e.date + '  ' + (e.title || ''),
+        value: [e.date, v],
+        symbol: (e._s === 'neutral') ? 'circle' : 'triangle',
+        symbolRotate: (e._s === 'negative') ? 180 : 0,
+        symbolSize: 12,
+        itemStyle: {color: (e._s === 'positive' ? P.pos : (e._s === 'negative' ? P.neg : P.neutral)), borderColor:'#ffffff', borderWidth:1},
+        _evIdx: e._i
+      });
+    });
+
+    var mpData = [];
+    KEY_TURNS.forEach(function(t, i){
+      if(t._idx < 0 || !catlNav) return;
+      var v = catlNav[t._idx];
+      if(v == null) return;
+      mpData.push({
+        name: t.date,
+        coord: [t.date, v],
+        value: v,
+        symbol: 'diamond',
+        symbolSize: 13,
+        itemStyle: {color: P.pos, borderColor:'#ffffff', borderWidth: 1.5},
+        label: {
+          show: true,
+          position: (i % 2 === 0) ? 'top' : 'bottom',
+          distance: 9,
+          formatter: turnShort(t),
+          fontSize: 10.5,
+          color: P.ink,
+          backgroundColor: 'rgba(255,255,255,.9)',
+          borderColor: P.grid,
+          borderWidth: 1,
+          borderRadius: 3,
+          padding: [3, 5]
+        }
+      });
+    });
+
+    c1.setOption({
+      animation: false,
+      grid: {left:70, right:30, top:58, bottom:82},
+      legend: {top:10, left:70, data:['宁德时代','创业板指','沪深300'], textStyle:{fontSize:12, color:P.ink}},
+      tooltip: {trigger:'axis', backgroundColor:'rgba(255,255,255,.96)', borderColor:P.grid, textStyle:{color:P.ink, fontSize:12}},
+      xAxis: {type:'category', data:dates, boundaryGap:false, axisLabel:{color:P.ink, fontSize:10}, axisLine:{lineStyle:{color:P.grid}}},
+      yAxis: {
+        type: LOG ? 'log' : 'value',
+        logBase: 10,
+        name: LOG ? '归一化指数（2021-01-04 = 100，对数刻度）' : '归一化指数（2021-01-04 = 100）',
+        nameTextStyle:{fontSize:11, color:P.ink},
+        axisLabel:{fontSize:10, color:P.ink},
+        splitLine:{lineStyle:{color:'#efeae1'}}
+      },
+      dataZoom:[{type:'inside'}, {type:'slider', bottom:16, height:22, borderColor:P.grid, textStyle:{fontSize:10}, start:dz1.start, end:dz1.end}],
+      series:[
+        {name:'宁德时代', type:'line', data: catlNav || [], showSymbol:false, lineStyle:{width:2, color:P.s1}, itemStyle:{color:P.s1},
+          markPoint:{ data: mpData, tooltip:{ trigger:'item', formatter:function(p){ return p && p.data ? p.data.name : ''; } } }},
+        {name:'创业板指', type:'line', data: cybNav || [], showSymbol:false, lineStyle:{width:1.6, color:P.s2}, itemStyle:{color:P.s2}},
+        {name:'沪深300', type:'line', data: hsNav || [], showSymbol:false, lineStyle:{width:1.6, color:P.s3}, itemStyle:{color:P.s3}},
+        {name:'里程碑事件', type:'scatter', data:evData,
+          tooltip:{trigger:'item', formatter:function(p){ return p.data ? p.data.name : ''; }}}
+      ]
+    }, {notMerge:true});
+  }
+
+  function renderKeyNotes(){
+    var el = document.getElementById('keyNotes');
+    if(!el) return;
+    var hi = null;
+    if(catlRaw){
+      for(var i=0;i<catlRaw.length;i++){ if(catlRaw[i] != null && (hi == null || catlRaw[i] > hi)) hi = catlRaw[i]; }
+    }
+    var html = '<div class="caption">关键拐点新闻导读（内容仅陈述已核验数据中的事实，不作因果解释）</div>';
+    KEY_TURNS.forEach(function(t){
+      var parts = [];
+      if(t._ex){
+        var kindName = (t._ex.kind === 'high') ? '区间最高前复权价' : (t._ex.kind === 'low' ? '区间最低前复权价' : '最新收盘价');
+        parts.push(kindName + ' ' + t._ex.price + ' 元');
+      }
+      if(t._idx >= 0 && catlRaw && catlRaw[t._idx] != null){
+        var px = catlRaw[t._idx];
+        parts.push('当日前复权收盘 ' + px + ' 元');
+        if(hi){ parts.push('较区间最高价 ' + ((px/hi - 1)*100).toFixed(2) + '%'); }
+      } else {
+        parts.push('该日期不在日线交易日序列中，无当日行情读数');
+      }
+      if(t._ev){
+        parts.push('事件：' + esc(t._ev.title || ''));
+        if(t._ev.category) parts.push('类别：' + esc(t._ev.category));
+        if(t._ev.dayChg != null) parts.push('当日涨跌 ' + (t._ev.dayChg > 0 ? '+' : '') + t._ev.dayChg + '%');
+        if(t._ev.volRatio != null) parts.push('量比 ' + t._ev.volRatio);
+        if(t._ev._t10 != null) parts.push('T+10 相对创业板指超额 ' + (t._ev._t10 > 0 ? '+' : '') + t._ev._t10 + '%');
+      }
+      if(!t._ev && !t._ex){
+        parts.push('该日期未在已核验的结构化数据（13 项事件清单、区间极值记录）中检索到对应条目，此处仅标注时间位置，不作事实解读，亦不补造数据');
+      }
+      html += '<div class="note"><b>' + t.date + '</b> ｜ ' + parts.join(' ｜ ') +
+              '<div class="src">来源：已核验数据摘要（事件清单 / 区间极值 / 前复权日线现场计算），行情快照 2026-12-18 16:14</div></div>';
+    });
+    el.innerHTML = html;
+  }
+
+  function updateRangeInfo(){
+    var opt = c1.getOption();
+    var dz = (opt.dataZoom && opt.dataZoom[0]) || null;
+    var el = document.getElementById('rangeInfo');
+    if(!dz || !catlNav || !cybNav){ if(el) el.innerHTML = ''; return; }
+    var s = Math.round(dz.start/100*(N-1));
+    var e = Math.round(dz.end/100*(N-1));
+    if(!(catlNav[s] > 0) || !(cybNav[s] > 0)){ if(el) el.innerHTML = ''; return; }
+    var a = (catlNav[e]/catlNav[s] - 1) * 100;
+    var b = (cybNav[e]/cybNav[s] - 1) * 100;
+    el.innerHTML = '当前缩放区间：' + dates[s] + ' → ' + dates[e] + '；宁德时代 ' + a.toFixed(2) + '%，创业板指 ' + b.toFixed(2) + '%，超额 ' + (a-b).toFixed(2) + ' 个百分点（相对区间起点，非年化）。';
+  }
+
+  c1.on('datazoom', function(){
+    var o = c1.getOption();
+    var d = (o.dataZoom && o.dataZoom[0]) || null;
+    if(d) dz1 = {start:d.start, end:d.end};
+    updateRangeInfo();
+  });
+
+  c1.on('click', function(p){
+    if(p && p.data && p.data._evIdx != null) selectEvent(p.data._evIdx);
+  });
+
+  function miniOption(x, sName, data, color, showX, withSlider, yName){
+    var P = PAL();
+    return {
+      animation:false,
+      grid:{left:64, right:30, top:20, bottom: withSlider ? 62 : 26},
+      tooltip:{trigger:'axis', backgroundColor:'rgba(255,255,255,.96)', borderColor:P.grid, textStyle:{color:P.ink, fontSize:12}},
+      xAxis:{
+        type:'category', data:x, boundaryGap:false,
+        axisLabel:{show: showX, fontSize:10, color:P.ink},
+        axisTick:{show: showX},
+        axisLine:{lineStyle:{color:P.grid}}
+      },
+      yAxis:{
+        type:'value', name: yName, nameTextStyle:{fontSize:11, color:P.ink},
+        axisLabel:{fontSize:10, color:P.ink}, splitLine:{lineStyle:{color:'#efeae1'}}
+      },
+      dataZoom: withSlider ? [{type:'inside'},{type:'slider', bottom:8, height:18, borderColor:P.grid, textStyle:{fontSize:10}}] : [{type:'inside'}],
+      series:[{name:sName, type:'line', data:data, showSymbol:false, lineStyle:{width:2, color:color}, itemStyle:{color:color}}]
+    };
+  }
+
+  function render2A(){
+    var P = PAL();
+    var M = (D.catl && D.catl.monthly) || [];
+    var x = M.map(function(m){ return m.ym; });
+    c2a.setOption(miniOption(x, '月均收盘价', M.map(function(m){ return m.avgClose; }), P.s1, false, false, '元'), {notMerge:true});
+    c2b.setOption(miniOption(x, '碳酸锂现货月均价', M.map(function(m){ return m.lithiumPrice; }), P.s2, false, false, '原始单位'), {notMerge:true});
+    c2c.setOption(miniOption(x, '新能源车渗透率', M.map(function(m){ return m.nevPenetration; }), P.s3, true, true, '%'), {notMerge:true});
+  }
+
+  function parseYM(ym){
+    var s = String(ym == null ? '' : ym);
+    var parts = s.split(/[^0-9]+/);
+    if(parts.length < 2) return null;
+    return { y: +parts[0], m: +parts[1] };
+  }
+
+  function yearLiAvg(){
+    var M = (D.catl && D.catl.monthly) || [];
+    var map = {};
+    M.forEach(function(mo){
+      var p = parseYM(mo.ym); if(!p) return;
+      if(mo.lithiumPrice == null) return;
+      if(!map[p.y]) map[p.y] = {sum:0, n:0};
+      map[p.y].sum += +mo.lithiumPrice; map[p.y].n++;
+    });
+    return map;
+  }
+
+  function quarterLiAvg(){
+    var M = (D.catl && D.catl.monthly) || [];
+    var map = {};
+    M.forEach(function(mo){
+      var p = parseYM(mo.ym); if(!p) return;
+      if(mo.lithiumPrice == null) return;
+      var q = Math.floor((p.m-1)/3) + 1;
+      var k = p.y + 'Q' + q;
+      if(!map[k]) map[k] = {sum:0, n:0};
+      map[k].sum += +mo.lithiumPrice; map[k].n++;
+    });
+    var out = {};
+    for(var k in map){ if(map.hasOwnProperty(k)) out[k] = +(map[k].sum/map[k].n).toFixed(1); }
+    return out;
+  }
+
+  function ensure2B(){
+    if(!c2d){
+      c2d = echarts.init(document.getElementById('chart2d'));
+      c2e = echarts.init(document.getElementById('chart2e'));
+    }
+  }
+  function ensure2C(){
+    if(!c2f){
+      c2f = echarts.init(document.getElementById('chart2f'));
+      c2g = echarts.init(document.getElementById('chart2g'));
+    }
+  }
+
+  function render2B(){
+    ensure2B();
+    var P = PAL();
+    var A = (D.catl && D.catl.financials && D.catl.financials.annual) || [];
+    var yrs = A.map(function(a){ return String(a.year); });
+    var li = yearLiAvg();
+    var liData = A.map(function(a){ var v = li[a.year]; return (v && v.n) ? +(v.sum/v.n).toFixed(1) : null; });
+    var gmData = A.map(function(a){ return a.grossMargin; });
+    var nmData = A.map(function(a){ return a.netMargin; });
+
+    c2d.setOption(miniOption(yrs, '碳酸锂年度均价', liData, P.s2, false, false, '原始单位'), {notMerge:true});
+
+    c2e.setOption({
+      animation:false,
+      grid:{left:64, right:30, top:34, bottom:34},
+      legend:{top:2, left:64, data:['毛利率（%）','净利率（%）'], textStyle:{fontSize:12, color:P.ink}},
+      tooltip:{
+        trigger:'axis', backgroundColor:'rgba(255,255,255,.96)', borderColor:P.grid, textStyle:{color:P.ink, fontSize:12},
+        formatter:function(ps){
+          if(!ps || !ps.length) return '';
+          var a = A[ps[0].dataIndex] || {};
+          var s = (a.period || a.year) + '<br/>';
+          s += '毛利率：' + (a.grossMargin == null ? '无数据' : a.grossMargin + '%') + '<br/>';
+          s += '净利率：' + (a.netMargin == null ? '无数据' : a.netMargin + '%');
+          if(a.revenueYi != null) s += '<br/>营业收入：' + a.revenueYi + ' 亿元';
+          return s;
+        }
+      },
+      xAxis:{type:'category', data:yrs, axisLabel:{fontSize:11, color:P.ink}, axisLine:{lineStyle:{color:P.grid}}},
+      yAxis:{type:'value', name:'%', nameTextStyle:{fontSize:11, color:P.ink}, axisLabel:{fontSize:10, color:P.ink}, splitLine:{lineStyle:{color:'#efeae1'}}},
+      series:[
+        {name:'毛利率（%）', type:'line', showSymbol:true, symbolSize:6, connectNulls:false, lineStyle:{width:2, color:P.pos}, itemStyle:{color:P.pos}, data:gmData},
+        {name:'净利率（%）', type:'line', showSymbol:true, symbolSize:6, connectNulls:false, lineStyle:{width:2, color:P.s3}, itemStyle:{color:P.s3}, data:nmData}
+      ]
+    }, {notMerge:true});
+
+    var q = (D.catl && D.catl.financials && D.catl.financials.quarterly) || [];
+    var last = q.length ? q[q.length-1] : null;
+    var note = '';
+    if(last){
+      note = '最新披露 ' + last.quarter + '（报告期 ' + last.reportDate + '）：累计营业收入 ' + last.revCumYi + ' 亿元（同比 ' + last.revYoYCum + '%），累计净利润 ' + last.npCumYi + ' 亿元（同比 ' + last.npYoYCum + '%），累计毛利率 ' + last.grossMarginCum + '%、净利率 ' + last.netMarginCum + '%。';
+      if(last.revYoYCum > last.npYoYCum){
+        note += ' 收入同比增速高于净利润同比增速，呈“增收不增利”的剪刀差。';
+      }
+      note += ' 注：2026 年度报告尚未披露，上段年度毛利率与净利率在 2026 年位置留白。';
+    }
+    document.getElementById('modeBnote').innerHTML = note;
+  }
+
+  function render2C(){
+    ensure2C();
+    var P = PAL();
+    var q = (D.catl && D.catl.financials && D.catl.financials.quarterly) || [];
+    var qs = q.map(function(o){ return o.quarter; });
+    var revYoY = q.map(function(o){ return o.revYoYCum; });
+    var npYoY  = q.map(function(o){ return o.npYoYCum; });
+    var qli = quarterLiAvg();
+    var liData = qs.map(function(k){ return (qli[k] != null) ? qli[k] : null; });
+
+    c2f.setOption({
+      animation:false,
+      grid:{left:64, right:30, top:34, bottom:34},
+      legend:{top:2, left:64, data:['累计营收同比（%）','累计净利同比（%）'], textStyle:{fontSize:12, color:P.ink}},
+      tooltip:{
+        trigger:'axis', backgroundColor:'rgba(255,255,255,.96)', borderColor:P.grid, textStyle:{color:P.ink, fontSize:12},
+        formatter:function(ps){
+          if(!ps || !ps.length) return '';
+          var o = q[ps[0].dataIndex] || {};
+          var s = (o.quarter || '') + '（报告期 ' + (o.reportDate || '') + '）<br/>';
+          s += '累计营收：' + o.revCumYi + ' 亿元，同比 ' + o.revYoYCum + '%<br/>';
+          s += '累计净利润：' + o.npCumYi + ' 亿元，同比 ' + o.npYoYCum + '%<br/>';
+          s += '毛利率 ' + o.grossMarginCum + '% ｜ 净利率 ' + o.netMarginCum + '%';
+          return s;
+        }
+      },
+      xAxis:{type:'category', data:qs, axisLabel:{fontSize:11, color:P.ink}, axisLine:{lineStyle:{color:P.grid}}},
+      yAxis:{type:'value', name:'%', nameTextStyle:{fontSize:11, color:P.ink}, axisLabel:{fontSize:10, color:P.ink}, splitLine:{lineStyle:{color:'#efeae1'}}},
+      series:[
+        {name:'累计营收同比（%）', type:'line', showSymbol:true, symbolSize:6, lineStyle:{width:2, color:P.s2}, itemStyle:{color:P.s2}, data:revYoY},
+        {name:'累计净利同比（%）', type:'line', showSymbol:true, symbolSize:6, lineStyle:{width:2, color:P.s1}, itemStyle:{color:P.s1}, data:npYoY}
+      ]
+    }, {notMerge:true});
+
+    c2g.setOption(miniOption(qs, '碳酸锂季度均价', liData, P.s2, true, false, '原始单位'), {notMerge:true});
+
+    var last = q.length ? q[q.length-1] : null;
+    var el = document.getElementById('modeCnote');
+    if(last){
+      el.innerHTML = '最新 ' + last.quarter + '：累计营收同比 ' + last.revYoYCum + '%，累计净利同比 ' + last.npYoYCum + '%，增速差 ' + (last.revYoYCum - last.npYoYCum).toFixed(2) + ' 个百分点；累计毛利率 ' + last.grossMarginCum + '%、净利率 ' + last.netMarginCum + '%。';
+    } else {
+      el.innerHTML = '';
+    }
+  }
+
+  function render2(){
+    if(MODE2 === 'A') render2A();
+    else if(MODE2 === 'B') render2B();
+    else render2C();
+  }
+
+  function visibleEvents(){
+    return events.filter(function(e){ return FILTER === 'all' || e._s === FILTER; });
+  }
+
+  function render3(){
+    var P = PAL();
+    var evs = visibleEvents();
+    var labels = evs.map(function(e){
+      var t = (e.title || '').slice(0, 12);
+      return (e.date ? e.date.slice(5) : '') + ' ' + t;
+    });
+    c3.setOption({
+      animation:false,
+      grid:{left:170, right:44, top:24, bottom:56},
+      tooltip:{
+        trigger:'item',
+        backgroundColor:'rgba(255,255,255,.96)', borderColor:P.grid, textStyle:{color:P.ink, fontSize:12},
+        formatter:function(p){
+          var e = events[p.data._evIdx];
+          if(!e) return '';
+          var v = p.data.value;
+          return (e.date || '') + '<br/>' + (e.title || '') + '<br/>T+10 相对创业板指超额：' + (v==null ? '无数据' : (v>0?'+':'') + v + '%');
+        }
+      },
+      xAxis:{
+        type:'value',
+        name:'T+10 超额（%）',
+        nameTextStyle:{fontSize:11, color:P.ink},
+        min:function(v){ return Math.min(0, v.min); },
+        max:function(v){ return Math.max(0, v.max); },
+        axisLabel:{fontSize:10, color:P.ink},
+        splitLine:{lineStyle:{color:'#efeae1'}}
+      },
+      yAxis:{
+        type:'category',
+        inverse:true,
+        data:labels,
+        axisLabel:{fontSize:11, color:P.ink, width:160, overflow:'truncate'},
+        axisTick:{show:false},
+        axisLine:{lineStyle:{color:P.grid}}
+      },
+      series:[{
+        name:'T+10 超额',
+        type:'bar',
+        barMaxWidth:16,
+        data: evs.map(function(e){
+          var v = (e._t10 == null) ? null : e._t10;
+          return {
+            value: v,
+            _evIdx: e._i,
+            itemStyle:{
+              color: (v == null) ? '#cfc9be' : (v >= 0 ? P.pos : P.neg),
+              borderColor: (SEL === e._i) ? '#1f1d1a' : 'transparent',
+              borderWidth: (SEL === e._i) ? 2 : 0
+            }
+          };
+        })
+      }]
+    }, {notMerge:true});
+  }
+
+  c3.on('click', function(p){
+    if(p && p.data && p.data._evIdx != null) selectEvent(p.data._evIdx);
+  });
+
+  function render4(){
+    var P = PAL();
+    var e = events[SEL];
+    var el = document.getElementById('eventDetail');
+    if(!e){ c4.clear(); if(el) el.innerHTML = '暂无事件数据。'; return; }
+    var html = '<span class="tag">' + esc(e.category || '事件') + '</span>' + esc(e.date || '') + ' ｜ ' + esc(e.title || '');
+    if(e.dayChg != null) html += ' ｜ 当日涨跌 ' + (e.dayChg > 0 ? '+' : '') + e.dayChg + '%';
+    if(e.volRatio != null) html += ' ｜ 量比 ' + e.volRatio;
+    if(e._t10 != null) html += ' ｜ T+10 相对创业板指超额 ' + (e._t10 > 0 ? '+' : '') + e._t10 + '%';
+    if(el) el.innerHTML = html;
+
+    var w = e._w;
+    if(!w || !w.length){ c4.clear(); return; }
+    c4.setOption({
+      animation:false,
+      title:{text:'T-5 → T+10 相对创业板指累计超额（%）', left:66, top:2, textStyle:{fontSize:12, fontWeight:'normal', color:P.ink}},
+      grid:{left:66, right:30, top:44, bottom:44},
+      tooltip:{trigger:'axis', backgroundColor:'rgba(255,255,255,.96)', borderColor:P.grid, textStyle:{color:P.ink, fontSize:12}},
+      xAxis:{type:'category', data:w.map(function(p){ return String(p[0]); }), axisLabel:{fontSize:10, color:P.ink}, axisLine:{lineStyle:{color:P.grid}}},
+      yAxis:{type:'value', axisLabel:{fontSize:10, color:P.ink, formatter:'{value}%'}, splitLine:{lineStyle:{color:'#efeae1'}}},
+      series:[{
+        name:'累计超额',
+        type:'line',
+        data:w.map(function(p){ return p[1]; }),
+        showSymbol:true, symbolSize:5,
+        lineStyle:{width:2, color:P.s1}, itemStyle:{color:P.s1},
+        markLine:{
+          silent:true, symbol:'none',
+          data:[
+            {yAxis:0, lineStyle:{color:'#b9b3a8'}},
+            {xAxis:'0', lineStyle:{color:'#b9b3a8', type:'dashed'}}
+          ],
+          label:{show:false}
+        }
+      }]
+    }, {notMerge:true});
+  }
+
+  function selectEvent(i){
+    if(i == null || i < 0 || i >= events.length) return;
+    SEL = i;
+    render3();
+    render4();
+  }
+
+  function render5(){
+    var P = PAL();
+    var A = (D.catl && D.catl.financials && D.catl.financials.annual) || [];
+    var yrs = A.map(function(a){ return a.period || String(a.year); });
+
+    c5a.setOption({
+      animation:false,
+      grid:{left:70, right:30, top:34, bottom:34},
+      legend:{top:2, left:70, data:['营业收入（亿元）','净利润（亿元）'], textStyle:{fontSize:12, color:P.ink}},
+      tooltip:{
+        trigger:'axis', backgroundColor:'rgba(255,255,255,.96)', borderColor:P.grid, textStyle:{color:P.ink, fontSize:12},
+        formatter:function(ps){
+          if(!ps || !ps.length) return '';
+          var a = A[ps[0].dataIndex] || {};
+          var s = (a.period || '') + '<br/>';
+          s += '营业收入：' + a.revenueYi + ' 亿元' + (a.revYoY != null ? '（同比 ' + a.revYoY + '%）' : '') + '<br/>';
+          s += '净利润：' + a.netProfitYi + ' 亿元' + (a.npYoY != null ? '（同比 ' + a.npYoY + '%）' : '') + '<br/>';
+          if(a.roe != null) s += 'ROE：' + a.roe + '%';
+          return s;
+        }
+      },
+      xAxis:{type:'category', data:yrs, axisLabel:{show:false}, axisTick:{show:false}, axisLine:{lineStyle:{color:P.grid}}},
+      yAxis:{type:'value', name:'亿元', min:0, nameTextStyle:{fontSize:11, color:P.ink}, axisLabel:{fontSize:10, color:P.ink}, splitLine:{lineStyle:{color:'#efeae1'}}},
+      series:[
+        {name:'营业收入（亿元）', type:'bar', barMaxWidth:28, itemStyle:{color:P.s2}, data:A.map(function(a){ return a.revenueYi; })},
+        {name:'净利润（亿元）', type:'bar', barMaxWidth:28, itemStyle:{color:P.s1}, data:A.map(function(a){ return a.netProfitYi; })}
+      ]
+    }, {notMerge:true});
+
+    c5b.setOption({
+      animation:false,
+      grid:{left:70, right:30, top:34, bottom:34},
+      legend:{top:2, left:70, data:['毛利率（%）','净利率（%）'], textStyle:{fontSize:12, color:P.ink}},
+      tooltip:{
+        trigger:'axis', backgroundColor:'rgba(255,255,255,.96)', borderColor:P.grid, textStyle:{color:P.ink, fontSize:12},
+        formatter:function(ps){
+          if(!ps || !ps.length) return '';
+          var a = A[ps[0].dataIndex] || {};
+          return (a.period || '') + '<br/>毛利率：' + a.grossMargin + '%<br/>净利率：' + a.netMargin + '%';
+        }
+      },
+      xAxis:{type:'category', data:yrs, axisLabel:{fontSize:11, color:P.ink}, axisLine:{lineStyle:{color:P.grid}}},
+      yAxis:{type:'value', name:'%', nameTextStyle:{fontSize:11, color:P.ink}, axisLabel:{fontSize:10, color:P.ink}, splitLine:{lineStyle:{color:'#efeae1'}}},
+      series:[
+        {name:'毛利率（%）', type:'line', showSymbol:true, symbolSize:6, lineStyle:{width:2, color:P.pos}, itemStyle:{color:P.pos}, data:A.map(function(a){ return a.grossMargin; })},
+        {name:'净利率（%）', type:'line', showSymbol:true, symbolSize:6, lineStyle:{width:2, color:P.s3}, itemStyle:{color:P.s3}, data:A.map(function(a){ return a.netMargin; })}
+      ]
+    }, {notMerge:true});
+  }
+
+  function setText(id, s){ var el = document.getElementById(id); if(el) el.textContent = s; }
+
+  function renderAlts(){
+    var ex = extremes;
+    var r6 = (D.meta && D.meta.retail6M) || null;
+    var A = (D.catl && D.catl.financials && D.catl.financials.annual) || [];
+    var Q = (D.catl && D.catl.financials && D.catl.financials.quarterly) || [];
+    var M = (D.catl && D.catl.monthly) || [];
+
+    // 图 1
+    var s1 = '【图 1｜范围】横轴为 ' + (dates[0]||'') + ' 至 ' + (dates[N-1]||'') + '，共 ' + N + ' 个交易日；纵轴为归一化指数（2021-01-04 = 100），比较宁德时代、创业板指、沪深300。';
+    s1 += '【读法】指数越高表示相对起点涨得越多；对数模式下斜率代表等比例变化。';
+    s1 += '【关键数字】';
+    if(ex && ex.high) s1 += '区间最高前复权价 ' + ex.high.price + ' 元（' + ex.high.date + '）；';
+    if(ex && ex.low) s1 += '区间最低 ' + ex.low.price + ' 元（' + ex.low.date + '）；';
+    if(ex && ex.latest) s1 += '最新 ' + ex.latest.price + ' 元（' + ex.latest.date + '）；';
+    if(r6) s1 += '近 6 个月（' + r6.startDate + ' 至 ' + r6.endDate + '）宁德时代 ' + r6.catlReturnPct + '%、创业板指 ' + r6.cybReturnPct + '%，超额 ' + r6.excessPct + ' 个百分点；';
+    s1 += '图中共标注 ' + events.length + ' 个里程碑事件（▲ 正面 / ▼ 负面 / ● 中性）与 ' + KEY_TURNS.length + ' 个关键拐点菱形标记。';
+    s1 += '【边界】归一化隐藏绝对价格量纲；拐点标记仅指示时间位置，不构成因果解释。';
+    setText('alt1', s1);
+
+    // 图 2-A
+    var s2a = '【图 2-A｜范围】横轴为 ' + (M.length ? M[0].ym : '') + ' 至 ' + (M.length ? M[M.length-1].ym : '') + '，共 ' + M.length + ' 个月；三段自上而下分别为宁德时代月均收盘价（元）、碳酸锂现货月均价（原始单位）、新能源车渗透率（%）。';
+    s2a += '【读法】三个画布各自独立纵轴且共享时间轴，只能按月份纵向对齐阅读，不能比较三段曲线的斜率。';
+    s2a += '【边界】碳酸锂单价沿用数据源原始单位，未做换算与通胀调整；三项指标的同期变动不代表因果。';
+    setText('alt2a', s2a);
+
+    // 图 2-B
+    var li = yearLiAvg();
+    var liTxt = [];
+    A.forEach(function(a){ var v = li[a.year]; if(v && v.n) liTxt.push(a.year + ' 年 ' + (v.sum/v.n).toFixed(1)); });
+    var gmTxt = [];
+    A.forEach(function(a){ if(a.grossMargin != null) gmTxt.push(a.year + ' 年 ' + a.grossMargin + '%'); });
+    var s2b = '【图 2-B｜范围】横轴为 2019—2025 年度（年报口径）；上段为碳酸锂年度均价' + (liTxt.length ? '（' + liTxt.join('、') + '）' : '（源数据未覆盖的年份留白）') + '；下段为宁德时代年度毛利率' + (gmTxt.length ? '（' + gmTxt.join('、') + '）' : '') + '。';
+    s2b += '【读法】两段按年份对齐，请按同一年份纵向比对，不要比较两段曲线的倾斜角度或是否交叉。';
+    s2b += '【边界】年度均价聚合抹平了月内波动；2019–2020 年锂价不在月度源覆盖范围、2026 年报未披露，相应位置留白不补数；锂价与毛利率的时间先后关系不能证明因果。';
+    setText('alt2b', s2b);
+
+    // 图 2-C
+    var s2c = '【图 2-C｜范围】横轴为 ' + (Q.length ? Q[0].quarter : '') + ' 至 ' + (Q.length ? Q[Q.length-1].quarter : '') + '，共 ' + Q.length + ' 个季度；上段为季度累计营收同比与累计净利同比（同为 %，可共轴直接比较），下段为碳酸锂季度均价。';
+    if(Q.length){
+      var lst = Q[Q.length-1];
+      s2c += '【关键数字】最新 ' + lst.quarter + '：累计营收 ' + lst.revCumYi + ' 亿元（同比 ' + lst.revYoYCum + '%），累计净利润 ' + lst.npCumYi + ' 亿元（同比 ' + lst.npYoYCum + '%），增速差 ' + (lst.revYoYCum - lst.npYoYCum).toFixed(2) + ' 个百分点，累计毛利率 ' + lst.grossMarginCum + '%、净利率 ' + lst.netMarginCum + '%。';
+    }
+    s2c += '【边界】仅 8 个季度样本，不足以做统计推断；累计同比不反映单季环比；季度锂价为月度均值再聚合。';
+    setText('alt2c', s2c);
+
+    // 图 3 / 4
+    var t10 = events.filter(function(e){ return e._t10 != null; }).map(function(e){ return {d:e.date, v:e._t10}; });
+    var s3 = '【图 3｜范围】列出 ' + events.length + ' 个里程碑事件在事件日后 10 个交易日相对创业板指的累计超额收益（基准为事件前第 5 个交易日收盘）。';
+    if(t10.length){
+      var mx = t10[0], mn = t10[0];
+      t10.forEach(function(o){ if(o.v > mx.v) mx = o; if(o.v < mn.v) mn = o; });
+      s3 += '【关键数字】最大超额 ' + mx.v + '%（' + mx.d + '），最小 ' + mn.v + '%（' + mn.d + '）。';
+    }
+    s3 += '【读法】正值以红色（跑赢创业板指）、负值以绿色（跑输）表示，条形长度代表偏离幅度；点击条形后，图 4 展示该事件 T-5 至 T+10 的超额收益演化路径，纵轴 0 线代表与创业板指持平。';
+    s3 += '【边界】只呈现 T+10 单一端点，隐藏窗口内路径；相对超额不等于绝对涨跌；窗口仅 16 个交易日，不构成因果证据；事件日不在交易日序列时留白不插值。';
+    setText('alt3', s3);
+
+    // 图 5
+    var s5 = '【图 5｜范围】横轴为 2019—2025 年度（年报口径）。上段为营业收入与净利润（亿元，纵轴自 0 起），下段为毛利率与净利率（%）。';
+    if(A.length){
+      var a0 = A[0], a1 = A[A.length-1];
+      s5 += '【关键数字】营业收入 ' + a0.revenueYi + ' → ' + a1.revenueYi + ' 亿元，净利润 ' + a0.netProfitYi + ' → ' + a1.netProfitYi + ' 亿元，毛利率 ' + a0.grossMargin + '% → ' + a1.grossMargin + '%，净利率 ' + a0.netMargin + '% → ' + a1.netMargin + '%。';
+    }
+    s5 += '【读法】两段上下对齐，同一列代表同一年度；上段两柱同单位可比，下段两条折线同单位可比。';
+    s5 += '【边界】净利润柱相对营收柱很矮，需借助 Tooltip 读取精确值；年度聚合隐藏季度节奏；仅含 2019–2025 完整年报口径。';
+    setText('alt5', s5);
+  }
+
+  function renderAll(){
+    render1();
+    render2();
+    render3();
+    render4();
+    render5();
+    renderKeyNotes();
+    renderAlts();
+    updateRangeInfo();
+  }
+
+  document.getElementById('btnCb').addEventListener('click', function(){
+    CB = !CB;
+    this.classList.toggle('active', CB);
+    this.textContent = CB ? '色盲安全模式：已开启（橙/蓝）' : '色盲安全模式（橙蓝）';
+    renderAll();
+  });
+
+  document.getElementById('btnLog').addEventListener('click', function(){
+    LOG = !LOG;
+    this.classList.toggle('active', LOG);
+    this.textContent = LOG ? '对数坐标：已开启' : '对数坐标';
+    render1();
+    updateRangeInfo();
+  });
+
+  var fbtns = document.querySelectorAll('[data-filter]');
+  for(var i=0;i<fbtns.length;i++){
+    fbtns[i].addEventListener('click', function(){
+      FILTER = this.getAttribute('data-filter');
+      for(var j=0;j<fbtns.length;j++) fbtns[j].classList.remove('active');
+      this.classList.add('active');
+      render1();
+      render3();
+    });
+  }
+
+  var mbtns = document.querySelectorAll('[data-mode2]');
+  function switchMode2(m){
+    MODE2 = m;
+    for(var k=0;k<mbtns.length;k++){
+      mbtns[k].classList.toggle('active', mbtns[k].getAttribute('data-mode2') === m);
+    }
+    document.getElementById('grpA').style.display = (m === 'A') ? '' : 'none';
+    document.getElementById('grpB').style.display = (m === 'B') ? '' : 'none';
+    document.getElementById('grpC').style.display = (m === 'C') ? '' : 'none';
+    render2();
+    if(m === 'A'){ c2a.resize(); c2b.resize(); c2c.resize(); }
+    if(m === 'B' && c2d){ c2d.resize(); c2e.resize(); }
+    if(m === 'C' && c2f){ c2f.resize(); c2g.resize(); }
+  }
+  for(var k2=0;k2<mbtns.length;k2++){
+    mbtns[k2].addEventListener('click', function(){
+      switchMode2(this.getAttribute('data-mode2'));
+    });
+  }
+
+  window.addEventListener('resize', function(){
+    c1.resize(); c2a.resize(); c2b.resize(); c2c.resize();
+    if(c2d){ c2d.resize(); c2e.resize(); }
+    if(c2f){ c2f.resize(); c2g.resize(); }
+    c3.resize(); c4.resize(); c5a.resize(); c5b.resize();
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
