@@ -3,132 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>股票可视化设计 Agent · 四角色交互系统演示门户</title>
+  <title>多角色股票数据可视化</title>
   <style>
     :root {
-      --bg: #faf8f4; --card: #ffffff; --border: #e5dfd3;
-      --ink: #1e293b; --muted: #64748b; --blue: #2563eb; --amber: #d97706;
+      --bg: #f8f7f4; --card: #ffffff; --border: #e5e2db;
+      --ink: #1e293b; --muted: #64748b; --accent: #1e293b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.65; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 22px 60px; }
-    .hero { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px 32px; margin-bottom: 24px; }
-    .eyebrow { display: inline-block; font-size: 12px; font-weight: 700; color: var(--blue); background: rgba(37,99,235,.09); padding: 3px 10px; border-radius: 99px; margin-bottom: 10px; }
-    h1 { font-size: 26px; font-weight: 800; margin-bottom: 8px; }
-    .lead { font-size: 14.5px; color: var(--muted); max-width: 860px; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 24px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .15s, border-color .15s; }
-    .card:hover { transform: translateY(-2px); border-color: var(--blue); }
-    .role-tag { font-size: 11.5px; font-weight: 700; color: var(--amber); margin-bottom: 4px; }
-    .card h2 { font-size: 18px; margin-bottom: 8px; }
-    .card p { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
-    .meta-list { font-size: 12.5px; color: var(--ink); background: #f5f2eb; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; }
-    .btn { display: inline-block; text-decoration: none; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; padding: 8px 15px; border-radius: 8px; text-align: center; }
-    .btn:hover { background: var(--blue); }
-    .stress-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 18px 22px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .rules-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
-    .rules-box h3 { font-size: 16px; margin-bottom: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #ece7dc; }
-    th { background: #f5f2eb; font-weight: 700; }
-    footer { margin-top: 28px; font-size: 12px; color: var(--muted); }
-    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 40px 20px 56px; }
+    header { margin-bottom: 28px; }
+    h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .sub { font-size: 14px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between;
+      gap: 14px; transition: border-color .15s, box-shadow .15s;
+    }
+    .card:hover { border-color: #94a3b8; box-shadow: 0 2px 10px rgba(15, 23, 42, .05); }
+    .card h2 { font-size: 16.5px; font-weight: 600; margin-bottom: 6px; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+    .btn {
+      display: inline-block; align-self: flex-start; text-decoration: none;
+      color: var(--ink); background: #f1f5f9; border: 1px solid #cbd5e1;
+      font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 7px;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .extra-bar {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;
+      gap: 14px; flex-wrap: wrap;
+    }
+    .extra-bar span { font-size: 13.5px; color: var(--muted); }
+    footer { margin-top: 28px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } .wrap { padding: 24px 16px 40px; } }
   </style>
 </head>
 <body>
 <div class="wrap">
-  <section class="hero">
-    <div class="eyebrow">路线 C · Python + DeepSeek-Flash + 33条独立规则库 + 第⑥步自动自查</div>
-    <h1>股票可视化设计 Agent：四角色生成系统汇总门户</h1>
-    <p class="lead">
-      本站点汇总了“股票可视化设计 Agent”针对同一底层行情与财报数据底座，通过多轮对话追问、What–Why–How 抽象确认、依据 33 条课程规则生成并通过第⑥步 Playwright + 静态规则自动自查后输出的 4 套差异化可交互网页与 1 个压力测试警示妥协页。所有页面均自带色盲安全模式切换、设计理由卡与文字替代摘要。
-    </p>
-  </section>
+  <header>
+    <h1>多角色股票数据可视化</h1>
+    <p class="sub">基于同一批 A 股市场与新能源板块数据，针对四类用户角色生成的可视化界面。</p>
+  </header>
 
-  <section class="grid">
+  <main class="grid">
     <article class="card">
       <div>
-        <div class="role-tag">角色 1 · PC 宽屏高密度 · 全市场宏观视角 · 读者驱动</div>
-        <h2>证券公司（风控与投研部门）</h2>
-        <p>面向收盘后盘面扫描、行业风险阈值监控与内部汇报，覆盖全市场 12 个行业 73 只代表股及 5 大宽基指数。</p>
-        <div class="meta-list">
-          <b>视图与编码：</b>宽基指数紧凑对比条 + 行业总市值矩形树图 + 全市场涨跌家数直方图 + 行业净流入排序条形图 + 73 股异动气泡散点。<br/>
-          <b>核心交互：</b>点击树图/条形图跨图过滤个股、高换手/高振幅阈值滑块、行业明细下钻。
-        </div>
+        <h2>证券公司（风控与投研）</h2>
+        <p>全市场 12 个行业市值与涨跌格局、行业资金净流入排序及 73 只代表股异动筛选。</p>
       </div>
-      <a class="btn" href="./role1_securities.html">进入证券公司分析系统 →</a>
+      <a class="btn case-link" data-case="role1_securities_firm" href="./role1_securities.html">查看界面 →</a>
     </article>
 
     <article class="card">
       <div>
-        <div class="role-tag">角色 2 · 桌面统计工作台 · 多股面板 · 读者驱动</div>
-        <h2>量化研究员（新能源因子与回测）</h2>
-        <p>面向多标的统计检验与尾部风险核查，覆盖宁德时代等 8 个标的 2021-01-04 至 2026-12-18 共 1445 日面板数据。</p>
-        <div class="meta-list">
-          <b>视图与编码：</b>对数/线性累计净值与水下回撤 + 日收益分布直方图与分位线 + 8×8 相关系数热力矩阵 + 滚动 60 日 Beta + 极端收益离群日清单。<br/>
-          <b>核心交互：</b>时间滑块/快捷区间刷选重算全页指标、CSV 数据一键导出。
-        </div>
+        <h2>量化研究员</h2>
+        <p>新能源板块 8 只标的 2021–2026 累计净值、水下回撤、收益分布与相关性矩阵。</p>
       </div>
-      <a class="btn" href="./role2_quant.html">进入量化研究员工作台 →</a>
+      <a class="btn case-link" data-case="role2_quant_researcher" href="./role2_quant.html">查看界面 →</a>
     </article>
 
     <article class="card">
       <div>
-        <div class="role-tag">角色 3 · 手机竖屏优先 (430px) · 马提尼酒杯滚动叙事 · 作者驱动为主</div>
-        <h2>普通股民（持仓半年去留决策）</h2>
-        <p>针对非专业投资者在手机端快速判断宁德时代近半年表现，先给白话结论，再按需展开细节与公告。</p>
-        <div class="meta-list">
-          <b>视图与编码：</b>近 6 个月事实结论卡（-47.38% vs 创业板 -45.01%）+ 基期=100 指数化对比 + 水下回撤 + 公告窗口图 + 对齐 K 线与零基线成交量。<br/>
-          <b>核心交互：</b>概览+细节时间滑块动态算涨幅（替代截断 Y 轴）、点击公告弹出白话解读抽屉。
-        </div>
+        <h2>普通股民（手机端视图）</h2>
+        <p>宁德时代近半年相对创业板指表现、重要公告事件窗口与日 K 线成交量。</p>
       </div>
-      <a class="btn" href="./role3_retail.html">进入普通股民移动端页面 →</a>
+      <a class="btn case-link" data-case="role3_retail_investor" href="./role3_retail.html">查看界面 →</a>
     </article>
 
     <article class="card">
       <div>
-        <div class="role-tag">角色 4 · 杂志专栏与步进图解 · 跨模态小多图 · 作者/读者混合</div>
-        <h2>财经数据记者（六年产业周期特稿）</h2>
-        <p>面向财经专题报道与公众传播，串联 2021–2026 六年股价、13 个标志事件、财报盈利转折与碳酸锂产业周期。</p>
-        <div class="meta-list">
-          <b>视图与编码：</b>六年归一化里程碑走势 + 股价×碳酸锂×新能源车渗透率垂直对齐小多图 + 13 事件 T+10 超额条形图与 T-5~T+10 窗口图 + 营收/毛利率对比。<br/>
-          <b>核心交互：</b>小多图切换毛利率剪刀差对照、点击事件同步更新窗口细节与文字摘要。
-        </div>
+        <h2>财经记者（行业周期专栏）</h2>
+        <p>宁德时代六年股价周期、股价/碳酸锂/渗透率对齐对照及年报营收与毛利率。</p>
       </div>
-      <a class="btn" href="./role4_journalist.html">进入财经记者专题页面 →</a>
+      <a class="btn case-link" data-case="role4_financial_journalist" href="./role4_journalist.html">查看界面 →</a>
     </article>
-  </section>
+  </main>
 
-  <section class="stress-box">
-    <div>
-      <div class="role-tag" style="color:#b45309;">压力测试 3 · R22 双 Y 轴反驳与二次坚持妥协示例</div>
-      <h2 style="font-size:16.5px;margin-bottom:4px;">当用户二次坚持要求“宁德时代股价 vs 碳酸锂价格”双 Y 轴图时</h2>
-      <p style="font-size:13px;color:#78350f;">首轮 Agent 依据 R22/R24 拒绝默认双轴并推荐对齐小多图；用户二次坚持后生成此妥协页，顶部自动加注醒目黄色理论风险警示横幅，并附带对齐小多图与真实相关性散点检验（月度收益率 Pearson r = 0.003）供核对。</p>
-    </div>
-    <a class="btn" style="background:#b45309;" href="./stress3_dual_axis_warning.html">查看双 Y 轴警示页 →</a>
-  </section>
-
-  <section class="rules-box">
-    <h3>规则知识库七大模块覆盖总览（33 条 · R01–R33）</h3>
-    <table>
-      <thead>
-        <tr><th>模块</th><th>规则编号</th><th>核心约束与理论依据</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>任务与数据抽象</td><td>R01–R05</td><td>五维需求门控（只问不画）、N/O/Q/T 尺度判定、What-Why-How 确认、全市场/个股粒度匹配、衍生比较指标转换</td></tr>
-        <tr><td>有效视觉编码</td><td>R06–R10</td><td>Mackinlay 表达性/有效性、数值比较用共同基线位置/长度（禁 3D 饼图）、矩形树图、散点回归/热力矩阵、K 线与气泡规范</td></tr>
-        <tr><td>人类感官感知</td><td>R11–R14</td><td>预注意 Pop-out 控制、史蒂文斯幂定律气泡半径取平方根、格式塔分组、颜色+形状冗余增益</td></tr>
-        <tr><td>色彩设计与无障碍</td><td>R15–R18</td><td>类别色≤8、顺序与发散色板、A 股红涨绿跌与 ▲▼ 冗余 + Okabe-Ito 橙蓝色盲安全模式一键切换</td></tr>
-        <tr><td>误导式展示自查</td><td>R19–R25</td><td>柱图严格零基线、45° 纵横比与滑块替代拉轴、对数坐标、双 Y 轴拦截与警示、上下文基准、防伪相关/辛普森悖论、中立事实标题</td></tr>
-        <tr><td>交互与认知鸿沟</td><td>R26–R29</td><td>概览→缩放过滤→按需细节、覆盖≥3 类 Yi 交互意图、跨图刷选联动（Brushing &amp; Linking）、缩减执行与评估鸿沟</td></tr>
-        <tr><td>叙事与可访问性</td><td>R30–R33</td><td>Segel &amp; Heer 体裁按专业度匹配、马提尼酒杯结构、数据锚定事件注释、设计理由卡（含弱化说明）与文字替代摘要</td></tr>
-      </tbody>
-    </table>
+  <section class="extra-bar">
+    <span>补充对照：当用户坚持使用双 Y 轴时的风险提示与散点相关性核对页</span>
+    <a class="btn case-link" data-case="stress_test_3_dual_axis_insist" href="./stress3_dual_axis_warning.html">查看页面 →</a>
   </section>
 
   <footer>
-    数据来源：腾讯财经实时/收盘批量行情接口 (qt.gtimg.cn)、腾讯财经前复权日K线接口 (web.ifzq.gtimg.cn)、东方财富 F10 财务分析接口及公开碳酸锂/新能源车渗透率序列（快照时间：2026-12-18 16:14；日线区间：2021-01-04 至 2026-12-18，1445 个交易日）。
+    数据来源：腾讯财经行情与前复权日线接口、东方财富 F10 财务数据、公开碳酸锂月度均价及新能源车渗透率（快照时间：2026-12-18 16:14；日线区间：2021-01-04 至 2026-12-18）。
   </footer>
 </div>
+<script>
+(function () {
+  if (window.parent !== window) {
+    document.querySelectorAll('.case-link').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.parent.postMessage({
+          type: 'LOAD_CASE',
+          caseId: a.getAttribute('data-case'),
+          href: a.getAttribute('href')
+        }, '*');
+      });
+    });
+  }
+})();
+</script>
 </body>
 </html>

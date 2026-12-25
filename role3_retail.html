@@ -1,672 +1,571 @@
 <!DOCTYPE html>
-<html lang='zh-CN'>
+<html lang="zh-CN">
 <head>
-<meta charset='UTF-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1.0'>
-<title>宁德时代近6个月事实回看</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宁德时代走势与公告对照</title>
 <style>
-:root{--up:#d9483b;--down:#1e8e68;}
-*{box-sizing:border-box;}
-body{margin:0;background:#faf8f4;color:#2b2b2b;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.62;}
-.wrap{max-width:480px;margin:0 auto;padding:14px 14px 110px;}
-h1{font-size:17px;line-height:1.45;margin:6px 0 10px;font-weight:700;}
-h2{font-size:15px;margin:0 0 6px;}
-.sub{font-size:12px;color:#8a8377;margin:0 0 10px;}
-.card{background:#fff;border:1px solid #ece7df;border-radius:14px;padding:14px;margin:16px 0;}
-.verdict{background:#fff;border:1px solid #ece7df;border-left:4px solid #b8a98c;border-radius:14px;padding:14px;}
-.verdict .big{font-size:15px;font-weight:700;line-height:1.65;}
-.verdict .note{font-size:13px;color:#5a5348;margin-top:8px;}
-.stat{display:flex;gap:8px;margin-top:12px;}
-.stat div{flex:1;background:#f4f0e8;border-radius:10px;padding:9px 4px;text-align:center;font-size:11px;color:#6b6257;}
-.stat span{display:block;font-size:15px;font-weight:700;margin-top:3px;}
-.up{color:var(--up);}
-.down{color:var(--down);}
-.chart{width:100%;height:270px;}
-.chart.kline{height:220px;}
-.chart.vol{height:120px;}
-.toolbar{margin:12px 0 4px;}
-.seg{display:flex;background:#f1ece2;border-radius:999px;padding:3px;margin:10px 0 6px;}
-.seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:8px 0;font-size:13px;color:#6b6257;}
-.seg button.on{background:#3a3530;color:#fff;font-weight:700;}
-.win-tag{display:inline-block;font-size:12px;font-weight:700;color:#4a4438;background:#f4f0e8;border-radius:8px;padding:4px 10px;margin:2px 0 6px;}
-.rowbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 2px;}
-button{font:inherit;font-size:12px;background:#fff;border:1px solid #d9d2c6;border-radius:999px;padding:7px 13px;color:#4a4438;}
-button.on{background:#3a3530;color:#fff;border-color:#3a3530;}
-.evlist{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;}
-.evlist button{white-space:nowrap;flex:0 0 auto;}
-details{margin-top:10px;border-top:1px dashed #e6e0d5;padding-top:10px;font-size:12.5px;color:#6b6257;line-height:1.75;}
-summary{cursor:pointer;font-weight:600;color:#4a4438;padding:2px 0;}
-details p{margin:6px 0;}
-.altbox{background:#f8f5ef;border-radius:10px;padding:9px 10px;margin-top:8px;}
-.altbox .hd{font-size:12px;font-weight:700;color:#4a4438;margin-bottom:4px;}
-.altlist{margin:0;padding-left:18px;}
-.altlist li{margin:3px 0;}
-.rule-note{font-size:11px;color:#8a8377;}
-.evtitle{font-size:13px;font-weight:600;margin:6px 0;color:#3a3530;}
-.panel-tag{font-size:11px;color:#a39a88;margin:8px 0 2px;}
-.range-tag{display:inline-block;margin:8px 0 4px;font-size:12px;font-weight:700;background:#f4f0e8;border-radius:8px;padding:5px 9px;color:#4a4438;}
-footer{font-size:11px;color:#8a8377;margin-top:18px;line-height:1.8;border-top:1px solid #ece7df;padding-top:12px;}
-.drawer{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:#fff;
-  border-top:1px solid #e6e0d5;border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,0.14);
-  transform:translateY(110%);transition:transform .2s ease;z-index:60;max-height:46vh;overflow-y:auto;}
-.drawer.show{transform:translateY(0);}
-.drawer-hd{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #f0ebe1;font-size:13px;color:#3a3530;}
-.drawer-bd{padding:12px 14px 16px;font-size:12.5px;color:#5a5348;line-height:1.75;}
-.drv-t{font-size:13px;font-weight:700;color:#2b2b2b;margin:0 0 6px;}
-.drv-m{font-size:12px;color:#6b6257;margin:0 0 8px;}
-.drv-f{font-size:12px;color:#3a3530;background:#f7f4ee;border-radius:8px;padding:7px 9px;margin:0 0 8px;}
-.drv-note{font-size:11px;color:#8a8377;margin:0;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:#f7f5f1;color:#232a33;line-height:1.5;font-size:14px}
+.wrap{max-width:460px;margin:0 auto;padding:0 12px 28px}
+.topbar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid #ece9e3;position:sticky;top:0;z-index:20;max-width:460px;margin:0 auto}
+.back-btn{flex:0 0 auto;font-size:12px;color:#3b6ea5;text-decoration:none;border:1px solid #d8e2ee;background:#f5f9ff;padding:5px 8px;border-radius:7px;white-space:nowrap}
+.title-wrap{flex:1 1 auto;min-width:0}
+.title-wrap h1{font-size:14.5px;margin:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snap{font-size:10.5px;color:#8a94a0}
+.ghost-btn{flex:0 0 auto;font-size:11.5px;color:#3b6ea5;background:#fff;border:1px solid #d8e2ee;padding:5px 8px;border-radius:7px}
+.card{background:#fff;border:1px solid #eeeae3;border-radius:12px;padding:12px;margin-top:12px}
+.card h2{font-size:13.5px;margin:0 0 2px;font-weight:600}
+.sub{font-size:11px;color:#8a94a0;margin:0 0 6px}
+.chart{width:100%}
+.conclusion h2{font-size:14px}
+.bigline{font-size:13px;margin:6px 0 0;line-height:1.65}
+.num{font-weight:700}
+.up{color:#d9483b}
+.down{color:#1e8e68}
+.tag{display:inline-block;font-size:10.5px;color:#6b7581;background:#f3f1ec;border-radius:5px;padding:2px 6px;margin-right:5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px;max-height:88px;overflow-y:auto}
+.chip{font-size:11px;padding:5px 8px;border-radius:14px;border:1px solid #e2ded6;background:#fbfaf8;color:#3d4652;max-width:100%}
+.chip.active{border-color:#d9483b;background:#fdf1ef;color:#b3392d;font-weight:600}
+.evt-info{font-size:11.5px;color:#5b6572;margin-top:6px;line-height:1.6}
+.zoom-note{font-size:11.5px;color:#5b6572;background:#f7f5f1;border:1px solid #eeeae3;border-radius:8px;padding:6px 8px;margin-top:8px;line-height:1.6}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.seg{display:flex;gap:4px;background:#f3f1ec;border-radius:16px;padding:3px}
+.seg button{border:none;background:transparent;font-size:11.5px;padding:5px 10px;border-radius:13px;color:#5b6572;white-space:nowrap}
+.seg button.active{background:#fff;color:#232a33;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.toolbar .ghost2{font-size:11.5px;padding:5px 10px;border-radius:14px;border:1px solid #e2ded6;background:#fff;color:#4a5462;white-space:nowrap}
+.toolbar .ghost2.on{background:#eef4fb;border-color:#b9d0e8;color:#2f5d8c}
+.mini-label{font-size:10.5px;color:#98a0aa;margin:4px 0 0}
+footer{font-size:10.5px;color:#98a0aa;text-align:center;padding:14px 8px 0;line-height:1.7}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .22s;z-index:40}
+.mask.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;width:380px;max-width:92vw;height:100vh;background:#fff;box-shadow:-6px 0 22px rgba(0,0,0,.12);transform:translateX(105%);transition:transform .25s ease;z-index:50;overflow-y:auto;padding:16px 16px 32px}
+.drawer.open{transform:translateX(0)}
+.drawer h3{font-size:14px;margin:0 0 10px}
+.drawer .close{position:absolute;top:10px;right:12px;border:none;background:#f3f1ec;border-radius:8px;padding:4px 9px;font-size:12px;color:#5b6572}
+.rc{border:1px solid #eeeae3;border-radius:10px;padding:10px;margin-bottom:10px;background:#fcfbf9}
+.rc h4{font-size:12.5px;margin:0 0 6px}
+.rc p{font-size:11.5px;color:#545e6a;margin:3px 0;line-height:1.6}
+.rc b{color:#2d3540}
+.popup-mask{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.popup-mask.open{opacity:1;pointer-events:auto}
+.popup{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:88vw;max-width:340px;background:#fff;border-radius:12px;padding:14px 14px 12px;box-shadow:0 10px 34px rgba(0,0,0,.22);z-index:61;opacity:0;pointer-events:none;transition:opacity .2s;max-height:78vh;overflow-y:auto}
+.popup.open{opacity:1;pointer-events:auto}
+.popup h4{font-size:13.5px;margin:0 20px 6px 0;font-weight:600;line-height:1.5}
+.popup .p-date{font-size:10.5px;color:#8a94a0;margin-bottom:6px}
+.popup p{font-size:12px;color:#545e6a;margin:5px 0;line-height:1.7}
+.popup .close-p{position:absolute;top:10px;right:12px;border:none;background:#f3f1ec;border-radius:7px;padding:3px 8px;font-size:11.5px;color:#5b6572}
 </style>
 </head>
 <body>
-<div class='wrap'>
-<h1>宁德时代近 6 个月事实回看（2026-06-18 ~ 2026-12-18）</h1>
 
-<div class='verdict'>
-<div class='big'>累计 <span class='down' id='numCatl'>-47.38% ▼</span>，同期创业板指 <span class='down' id='numCyb'>-45.01% ▼</span>，相对跑输 <span class='down' id='numEx'>2.37 个百分点 ▼</span></div>
-<div class='note'>两者走势高度同向，本区间回撤以板块整体为主，个股相对基准的差异有限。下方三档按钮可把走势在「近半年 / 近一年 / 全周期」之间切换，切换后基期会重新锚定在所选窗口首日，因此三档窗口的指数点位不可直接互比；本结论卡数字固定为近半年口径。本页只呈现已发生事实与基准对比，不预测未来涨跌。</div>
-<div class='stat'>
-<div>宁德时代<span class='down' id='sCatl'>-47.38% ▼</span></div>
-<div>创业板指<span class='down' id='sCyb'>-45.01% ▼</span></div>
-<div>相对超额<span class='down' id='sEx'>-2.37pct ▼</span></div>
-</div>
-</div>
+<header class="topbar">
+  <a href="./index.html" class="back-btn" onclick="if(window.parent!==window){window.parent.postMessage({type:'BACK_HOME'},'*');return false;}">← 返回首页</a>
+  <div class="title-wrap">
+    <h1>宁德时代走势与公告对照</h1>
+    <div class="snap">数据快照 2026-12-18 16:14</div>
+  </div>
+  <button class="ghost-btn" id="btnRationale">设计理由卡</button>
+</header>
 
-<div class='toolbar'>
-<span class='win-tag' id='winTag'>当前窗口：近半年</span>
-<div class='seg' id='segWin'>
-  <button data-i='0' class='on'>近半年</button>
-  <button data-i='1'>近一年</button>
-  <button data-i='2'>全周期</button>
-</div>
-<div class='rowbar'>
-<span class='rule-note'>拖动时间滑块看细节 · 点①的公告圆点弹出解读</span>
-<button id='btnCvd'>色盲安全模式</button>
-</div>
-</div>
+<div class="wrap">
 
-<div class='card'>
-<h2>① 从 100 起步：宁德时代 vs 创业板指</h2>
-<p class='sub'>两条线同等于所选窗口首日的 100，涨跌幅可直接对比（基期=100 指数化，不使用双 Y 轴）。时间滑块可继续缩放，角标给出该子区间的真实涨跌幅。</p>
-<div id='chartNav' class='chart'></div>
-<div class='range-tag' id='navRangeTag'>所选区间：-</div>
-<div class='evlist' id='evList'></div>
-<button id='btnRecent'>只看近 1 个月公告</button>
-<details>
-<summary>设计理由卡 ①（含“弱化了什么”）+ 图表文字替代摘要</summary>
-<p><b>视图：</b>基期=100 归一化对比折线 + 公告锚点 + 时间滑块 + 三档窗口切换</p>
-<p><b>图表类型：</b>双序列折线图（同一量纲、同一起点、单一 Y 轴）</p>
-<p><b>映射：</b>X=交易日(T) · Y=窗口首日=100 归一化指数(Q) · 线色=标的(N) · 标记点=公告事件 · 分段按钮=窗口类型</p>
-<p><b>交互：</b>Reconfigure（切换近半年/近一年/全周期并重设基期）、Explore（拖时间滑块）、Select（点公告圆点）、Abstract/Elaborate（弹出解读抽屉）、Filter（近1个月）、Encode（色盲切换）</p>
-<p><b>规则与出处：</b>R05（各窗口以首日为基期=100）、R20（概览+细节并诚实标注区间真实涨跌幅）、R22（禁止双Y轴，改用指数化）、R26（Overview→Zoom→Details）、R27（多类交互意图）、R29（切换后立即给出状态反馈）</p>
-<p><b>该设计弱化/隐藏了什么：</b>三档窗口的基期不同，指数点位不可跨窗口直接比较；滑块缩进后窗口外走势暂时不可见；公告圆点只标日期，力度需点开抽屉查看；结论卡固定为近半年口径，与图形窗口可能不同步。</p>
-<div class='altbox'>
-  <div class='hd'>文字替代摘要（随窗口切换实时刷新）</div>
-  <ul class='altlist' id='altNavList'>
-    <li id='altLineWindow'>窗口：-</li>
-    <li id='altLineCatl'>宁德时代归一化：-</li>
-    <li id='altLineCyb'>创业板指归一化：-</li>
-    <li id='altLineRange'>当前所选子区间：-</li>
-  </ul>
-</div>
-</details>
-</div>
+  <section class="card conclusion">
+    <h2>区间结论</h2>
+    <p class="bigline" id="conclusionText">加载中…</p>
+    <p class="sub" id="conclusionSub" style="margin-top:8px">仅为数据事实呈现，不构成投资建议。</p>
+  </section>
 
-<div class='card'>
-<h2>② 水下回撤：窗口内最深亏到多少</h2>
-<p class='sub' id='ddNote'>口径：以当前窗口内最高收盘为峰的水下幅度（切换窗口后峰的定义随之改变）。</p>
-<div id='chartDD' class='chart'></div>
-<details>
-<summary>设计理由卡 ② + 图表文字替代摘要</summary>
-<p><b>视图：</b>水下回撤面积图</p>
-<p><b>图表类型：</b>面积折线图（纵轴全部 ≤ 0）</p>
-<p><b>映射：</b>X=交易日(T) · Y=距当前窗口最高收盘的跌幅%(Q) · 面积=水下深度</p>
-<p><b>交互：</b>Reconfigure（随窗口切换重算峰与回撤）、Explore（与①同跨度逐日比对）</p>
-<p><b>规则与出处：</b>R09（连续定量序列的尾部风险刻画）、R20（不截断纵轴夸大反弹，口径随窗口显式更新）、R23（明确数据范围）、R33（口径变化需说明）</p>
-<p><b>该设计弱化/隐藏了什么：</b>窗口切换后“峰”的定义改变（近半年峰 ≠ 2021 年以来高点），跨窗口的回撤数值不可直接比较；不显示您的个人成本线，无法直接映射个人浮亏。</p>
-<div class='altbox'>
-  <div class='hd'>文字替代摘要</div>
-  <ul class='altlist'>
-    <li id='altDD'>-</li>
-    <li id='altDDScope'>-</li>
-  </ul>
-</div>
-</details>
+  <div class="toolbar">
+    <div class="seg" id="rangeSeg">
+      <button data-key="m6" class="active">近半年</button>
+      <button data-key="y1">近一年</button>
+      <button data-key="all">全周期</button>
+    </div>
+    <button class="ghost2" id="btnCB">色盲配色</button>
+  </div>
+
+  <section class="card">
+    <h2 id="navTitle">① 从 100 起步：宁德时代 vs 创业板指</h2>
+    <p class="sub" id="navSub">基准 = 100；圆点为公告（点击看解读）；底部滑块可放大区间</p>
+    <div id="chartNav" class="chart" style="height:330px" aria-label="宁德时代与创业板指归一化走势对比折线，含公告标记与时间区间滑块"></div>
+    <div class="zoom-note" id="zoomNote">拖动下方滑块选择区间，将显示该区间的真实涨跌幅。</div>
+  </section>
+
+  <section class="card">
+    <h2>② 公告前后走势</h2>
+    <p class="sub">公告日 = 100，T-5 至 T+10 交易日</p>
+    <div class="chips" id="eventChips"></div>
+    <div id="chartEvent" class="chart" style="height:240px" aria-label="所选公告前后各交易日宁德时代与创业板指归一化走势"></div>
+    <div class="evt-info" id="eventInfo"></div>
+  </section>
+
+  <section class="card">
+    <h2 id="kTitle">③ 日K线与成交量</h2>
+    <p class="sub" id="kSub">上：K线，下：成交量（可缩放）</p>
+    <div id="chartK" class="chart" style="height:250px" aria-label="宁德时代日K线图"></div>
+    <div class="mini-label">单位：元</div>
+    <div id="chartVol" class="chart" style="height:110px" aria-label="宁德时代日成交量柱状图，与上方K线共享时间轴"></div>
+    <div class="mini-label">柱高为当日成交量</div>
+  </section>
+
+  <footer>
+    数据来源：腾讯财经实时/收盘行情与复权日K线、东方财富 F10 财务数据。<br>
+    快照时间 2026-12-18 16:14；K 线区间 2021-01-04 至 2026-12-18。
+  </footer>
 </div>
 
-<div class='card'>
-<h2>③ 公告事件窗口：公告前后它怎么走</h2>
-<p class='sub'>以公告日收盘为 100，观察前 5 个交易日到后 10 个交易日（基期=100）</p>
-<p class='evtitle' id='evTitle'>-</p>
-<div id='chartEv' class='chart'></div>
-<details>
-<summary>设计理由卡 ③ + 图表文字替代摘要</summary>
-<p><b>视图：</b>公告事件窗口（T-5 ~ T+10）</p>
-<p><b>图表类型：</b>事件窗口折线图（单一 Y 轴）</p>
-<p><b>映射：</b>X=事件日前后交易日(T) · Y=公告日=100 的归一化指数(Q) · markLine=公告日</p>
-<p><b>交互：</b>Select（点①圆点/公告按钮驱动）、Connect（跨视图联动）、Abstract/Elaborate（展开口径）</p>
-<p><b>规则与出处：</b>R09、R28（Brushing & Linking）、R32（数据锚定注释）、R05（窗口内基期=100）、R24（只呈现实际涨跌，不解释为因果）</p>
-<p><b>该设计弱化/隐藏了什么：</b>只覆盖前5后10个交易日，超出窗口的长期影响不可见；未做显著性检验，不能据此断定公告是涨跌原因；非交易日公告按最近交易日对齐；事件窗口不随顶部三档按钮切换而变化。</p>
-<div class='altbox'>
-  <div class='hd'>文字替代摘要</div>
-  <ul class='altlist'>
-    <li id='altEv'>-</li>
-  </ul>
-</div>
-</details>
-</div>
+<div class="mask" id="mask"></div>
+<aside class="drawer" id="drawer">
+  <button class="close" id="btnCloseDrawer">关闭</button>
+  <h3>设计理由卡</h3>
 
-<div class='card'>
-<h2>④ 日 K 线 与 ⑤ 成交量（垂直对齐小多图）</h2>
-<p class='sub'>上：开盘/收盘/最高/最低（红涨绿跌 + ▲▼）；下：成交量柱（纵轴自 0 起）。两张图为独立坐标轴、共享同一交易日序列，上下对齐并十字光标联动——以此替代双 Y 轴。顶部三档窗口同时作用于这两张图，下方滑块再缩放子区间。</p>
-<p class='panel-tag'>上半：价格（元）</p>
-<div id='chartK' class='chart kline'></div>
-<p class='panel-tag'>下半：成交量（手）</p>
-<div id='chartVol' class='chart vol'></div>
-<div class='range-tag' id='kRangeTag'>所选区间：-</div>
-<details>
-<summary>设计理由卡 ④⑤ + 图表文字替代摘要</summary>
-<p><b>视图：</b>日K线（上）+ 成交量柱（下）垂直对齐小多图 + 窗口切换 + 联动时间滑块</p>
-<p><b>图表类型：</b>蜡烛K线图 + 柱状图，两张画布、各自单一 Y 轴</p>
-<p><b>映射：</b>上：位置/长度=开收高低(Q)，颜色=涨跌方向；下：柱高=成交量(Q)，颜色同涨跌；角标=所选区间真实价格涨跌幅</p>
-<p><b>交互：</b>Reconfigure（切换窗口）、Explore（滑块缩放与十字光标联动）、Encode（色盲切换）、Abstract/Elaborate</p>
-<p><b>规则与出处：</b>R10（K线+独立成交量柱组合编码）、R22（小多图替代双Y轴）、R19（成交量柱纵轴 min:0，绝不截断）、R20（用时间滑块而非截断纵轴放大细节）、R14（颜色+符号冗余）、R18（色盲安全模式）、R13（格式塔接近性）</p>
-<p><b>该设计弱化/隐藏了什么：</b>全周期 1445 根K线在手机上极密，单根影线需放大滑块读取；成交量仍为绝对值、未换算换手率或量比；纵轴随窗口自适应，不同窗口的视觉起伏幅度不可目测比较，须看角标数字；未叠加均线等技术指标以避免视觉过载。</p>
-<div class='altbox'>
-  <div class='hd'>文字替代摘要</div>
-  <ul class='altlist'>
-    <li id='altKScope'>-</li>
-    <li id='altKEnds'>-</li>
-    <li id='altKRange'>-</li>
-  </ul>
-</div>
-</details>
-</div>
+  <div class="rc">
+    <h4>① 归一化对比折线（公告圆点 / 区间滑块 / 窗口切换）</h4>
+    <p><b>图表类型：</b>多折线图（基期归一化）＋ 事件散点 ＋ dataZoom 滑块 ＋ 时间窗口分段控件</p>
+    <p><b>编码映射：</b>交易日 → X 轴；相对窗口首日的涨跌 → Y 轴（基期=100）；标的类别 → 色相；公告 → 三角标记（红涨绿跌 + ▲▼ 形状冗余）；分段控件 → 时间窗口；滑块 → 窗口内时间范围</p>
+    <p><b>交互意图：</b>Filter（近半年/近一年/全周期）、Explore（拖动滑块显示真实涨跌）、Select（点击公告圆点）、Abstract/Elaborate（白话解读弹窗）、Reconfigure（色盲配色）</p>
+    <p><b>规则与理论：</b>R05、R22、R20、R26、R27、R29、R14、R18、R23、R25</p>
+    <p><b>弱化或隐藏了什么：</b>归一化后读不到绝对股价（需看 Tooltip 或下方 K 线）；窗口切换会改变基准日，跨窗口数值不可直接比较；切换后缩放复位为全览。</p>
+  </div>
 
-<footer id='foot'>数据来源加载中…</footer>
-<p id='err' class='rule-note'></p>
-</div>
+  <div class="rc">
+    <h4>② 公告前后走势小图</h4>
+    <p><b>图表类型：</b>双折线小图＋公告日参考线</p>
+    <p><b>编码映射：</b>相对交易日 → X 轴；相对公告日收盘的涨跌 → Y 轴（公告日=100）；标的 → 色相；公告日 → 虚线</p>
+    <p><b>交互意图：</b>Connect（与①公告圆点双向联动）、Select、Abstract/Elaborate</p>
+    <p><b>规则与理论：</b>R05、R24、R28、R23、R32</p>
+    <p><b>弱化或隐藏了什么：</b>只展示 T-5~T+10 窗口；公告后涨跌为同期价格表现，不等同于因果。</p>
+  </div>
 
-<div id='evDrawer' class='drawer' aria-hidden='true'>
-  <div class='drawer-hd'><b id='drawerTitle'>公告解读</b><button id='drawerClose'>关闭</button></div>
-  <div class='drawer-bd' id='drawerBody'></div>
-</div>
+  <div class="rc">
+    <h4>③ 日K线与成交量垂直对齐小多图</h4>
+    <p><b>图表类型：</b>蜡烛图（上画布）＋ 成交量柱状图（下画布），共享时间轴联动</p>
+    <p><b>编码映射：</b>交易日 → 共享 X 轴；开/收/低/高 → 蜡烛位置与长度；涨跌 → 红/绿；成交量 → 柱高（零基线）</p>
+    <p><b>交互意图：</b>Explore（两画布联动缩放平移，随窗口重绘）、Abstract/Elaborate（十字光标显示 OHLC 与成交量）</p>
+    <p><b>规则与理论：</b>R10、R19、R22（上下对齐小多图替代双 Y 轴）、R18、R13</p>
+    <p><b>弱化或隐藏了什么：</b>K 线未叠加公告标记，需回到①查看事件位置；成交量不含资金流向拆解；全周期蜡烛密集，需缩放查看细节。</p>
+  </div>
+</aside>
 
-<script src='./lib/echarts.min.js'></script>
-<script src='./data/stock_market_bundle.js'></script>
+<div class="popup-mask" id="popupMask"></div>
+<aside class="popup" id="evPopup">
+  <button class="close-p" id="btnClosePopup">关闭</button>
+  <h4 id="popTitle"></h4>
+  <div class="p-date" id="popDate"></div>
+  <div id="popBody"></div>
+</aside>
+
+<script src="./lib/echarts.min.js"></script>
+<script src="./data/stock_market_bundle.js"></script>
 <script>
 (function(){
   var D = window.STOCK_MARKET_DATA;
-  var errEl = document.getElementById('err');
-  if(!D || !D.panel){ if(errEl) errEl.textContent = '数据加载失败：请确认 ./data/stock_market_bundle.js 位于本地 data 目录。'; return; }
-  if(typeof echarts === 'undefined'){ if(errEl) errEl.textContent = '未找到 ECharts：请确认 ./lib/echarts.min.js 位于本地 lib 目录。'; return; }
+  if(!D){ document.getElementById('conclusionText').textContent = '数据文件未加载，请确认 ./data/stock_market_bundle.js 存在。'; return; }
 
-  var dates = D.panel.dates || [];
-  var codes = D.panel.codes || [];
-  var ohlcv = (D.catl && D.catl.ohlcv) || [];
-  var N = Math.min(dates.length, ohlcv.length);
-  var START6M = '2026-06-18';
+  var dates = D.panel.dates;
+  var closeMap = D.panel.seriesClose || {};
+  var catl = closeMap['sz300750'] || [];
+  var cyb  = closeMap['sz399006'] || [];
+  var meta = (D.meta && D.meta.retail6M) || {};
+  var lastIdx = dates.length - 1;
 
-  var PAL_NORMAL = { up:'#d9483b', down:'#1e8e68', catl:'#c0392b', cyb:'#6b7c93', ddArea:'rgba(30,142,104,0.16)' };
-  var PAL_CVD = { up:'#d55e00', down:'#0072b2', catl:'#d55e00', cyb:'#0072b2', ddArea:'rgba(0,114,178,0.14)' };
-  var cvd = false;
-  function currentPal(){ return cvd ? PAL_CVD : PAL_NORMAL; }
+  function findIdx(ds){ var idx = -1; for(var k=0;k<dates.length;k++){ if(dates[k] <= ds){ idx = k; } else { break; } } return idx < 0 ? 0 : idx; }
+  function fmtPct(v){ if(v===null || v===undefined || isNaN(v)) return '—'; var n = Number(v); return (n>=0?'+':'') + n.toFixed(2) + '%'; }
+  function shiftYear(ds, dy){ var p = ds.split('-'); var y = parseInt(p[0],10) + dy; return y + '-' + p[1] + '-' + p[2]; }
 
-  function keyOf(k){
-    if(D.panel.navSeries && D.panel.navSeries[k]) return k;
-    for(var i=0;i<codes.length;i++){
-      var c = (typeof codes[i] === 'string') ? codes[i] : ((codes[i] && codes[i].code) || '');
-      if(c.indexOf(k) >= 0) return c;
-    }
-    return k;
-  }
-  var K_CATL = keyOf('sz300750'), K_CYB = keyOf('sz399006');
-  function navArr(k){ return (D.panel.navSeries || {})[k] || null; }
-  var navCatl = navArr(K_CATL), navCyb = navArr(K_CYB);
-
-  var closeAll = [];
-  for(var i=0;i<N;i++){ closeAll.push(ohlcv[i][1]); }
-
-  /* —— 窗口定义 —— */
-  var WINDOWS = [
-    { key:'6M', label:'近半年', start:START6M },
-    { key:'1Y', label:'近一年', start:'2025-12-18' },
-    { key:'ALL', label:'全周期', start:null }
-  ];
-  var curWin = 0;
-  var win = null;
-
-  function buildData(){
-    var w = WINDOWS[curWin];
-    var s = 0;
-    if(w.start){ for(var i=0;i<N;i++){ if(dates[i] >= w.start){ s = i; break; } } }
-    var kd=[], kdata=[], closes=[], ddarr=[], peak=-Infinity;
-    for(var i=s;i<N;i++){
-      var r = ohlcv[i];
-      kd.push(dates[i]);
-      kdata.push([r[0], r[1], r[2], r[3]]);
-      closes.push(r[1]);
-      if(r[1] > peak) peak = r[1];
-      ddarr.push(+((r[1]/peak - 1) * 100).toFixed(2));
-    }
-    var nd=[], nr=[], yr=[];
-    for(var i=s;i<N;i++){
-      var a = navCatl ? navCatl[i] : null;
-      var b = navCyb ? navCyb[i] : null;
-      if(a != null && b != null){ nd.push(dates[i]); nr.push(a); yr.push(b); }
-    }
-    var cd, c1, y1;
-    if(nr.length > 0){
-      cd = nd;
-      var b1 = nr[0], b2 = yr[0];
-      c1 = nr.map(function(v){ return +(v/b1*100).toFixed(2); });
-      y1 = yr.map(function(v){ return +(v/b2*100).toFixed(2); });
-    } else {
-      cd = kd.slice();
-      var b0 = closes[0] || 1;
-      c1 = closes.map(function(v){ return +(v/b0*100).toFixed(2); });
-      y1 = null;
-    }
-    win = {
-      label: w.label,
-      s: s,
-      kDates: kd, kData: kdata, kClose: closes,
-      dd: ddarr, ddMin: ddarr.length ? Math.min.apply(null, ddarr) : 0,
-      cDates: cd, c100: c1, y100: y1
-    };
-  }
-
-  var anns = [];
-  var evs = (D.catl && D.catl.events) || [];
-  evs.forEach(function(e){
-    if(e && e.date) anns.push({ date:e.date, title:e.title || '事件', category:e.category || '事件', raw:e });
-  });
-  var ras = (D.catl && D.catl.retailAnnouncements) || [];
-  ras.forEach(function(x){
-    if(x && (x.date || x.dateStr)) anns.push({ date:(x.date || x.dateStr), title:(x.title || x.name || x.content || '公告'), category:(x.category || '公告'), raw:x });
-  });
-  anns.sort(function(x,y){ return x.date < y.date ? 1 : (x.date > y.date ? -1 : 0); });
-  var seen = {}, dedup = [];
-  anns.forEach(function(x){
-    var key = x.date + '|' + String(x.title).slice(0,10);
-    if(!seen[key]){ seen[key] = 1; dedup.push(x); }
-  });
-  var inSix = dedup.filter(function(x){ return x.date >= START6M && x.date <= '2026-12-18'; });
-  var useAnns = inSix.length >= 2 ? inSix : dedup.slice(0, 6);
-  if(useAnns.length > 10) useAnns = useAnns.slice(0, 10);
-
-  var curIdx = 0, onlyRecent = false;
-
-  function idxOf(list, d){
-    var best = 0;
-    for(var i=0;i<list.length;i++){ if(list[i] <= d) best = i; else break; }
-    return best;
-  }
-  function esc(s){
-    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  }
-  function pctText(p){ return (p < 0 ? '' : '+') + p.toFixed(2) + '%' + (p < 0 ? ' ▼' : ' ▲'); }
-  function pickRange(chart){
-    var opt = chart.getOption();
-    var dz = (opt && opt.dataZoom && opt.dataZoom[0]) || {};
-    return [ (typeof dz.start === 'number' ? dz.start : 0), (typeof dz.end === 'number' ? dz.end : 100) ];
-  }
-  function visIdx(n, s, e){
-    var i0 = Math.max(0, Math.floor((n - 1) * s / 100));
-    var i1 = Math.min(n - 1, Math.ceil((n - 1) * e / 100));
-    if(i1 <= i0) i1 = Math.min(n - 1, i0 + 1);
-    return [i0, i1];
-  }
-
-  var charts = {
-    nav: echarts.init(document.getElementById('chartNav')),
-    dd: echarts.init(document.getElementById('chartDD')),
-    ev: echarts.init(document.getElementById('chartEv')),
-    k: echarts.init(document.getElementById('chartK')),
-    vol: echarts.init(document.getElementById('chartVol'))
+  var RANGES = {
+    m6:{ label:'近半年', start:(meta.startDate || '2026-06-18') },
+    y1:{ label:'近一年', start:shiftYear(dates[lastIdx], -1) },
+    all:{ label:'全周期', start:dates[0] }
   };
+  var currentKey = 'm6';
 
-  var DZ_SLIDER = function(p){ return {
-    type:'slider', xAxisIndex:0, start:0, end:100, bottom:4, height:16, showDetail:false,
-    borderColor:'#e2dcd1', backgroundColor:'#faf8f4',
-    fillerColor:'rgba(192,57,43,0.10)', handleStyle:{ color:p.catl }, moveHandleSize:6,
-    dataBackground:{ lineStyle:{ color:'#d9d2c6' }, areaStyle:{ color:'#f2ede3' } },
-    selectedDataBackground:{ lineStyle:{ color:p.catl }, areaStyle:{ color:'rgba(192,57,43,0.12)' } }
-  }; };
+  var allEvents = (D.catl && D.catl.events) || [];
 
-  function anchorData(){
-    var arr = [];
-    if(!win || !win.cDates.length) return arr;
-    var d0 = win.cDates[0], d1 = win.cDates[win.cDates.length-1];
-    useAnns.forEach(function(x){
-      if(x.date < d0 || x.date > d1) return;
-      var idx = idxOf(win.cDates, x.date);
-      if(win.cDates[idx] == null) return;
-      arr.push({ name:x.date, coord:[ win.cDates[idx], win.c100[idx] ] });
+  var paletteA = { up:'#d9483b', down:'#1e8e68', idx:'#6b7fa3' };
+  var paletteB = { up:'#d55e00', down:'#0072b2', idx:'#8a8f98' };
+  var cbMode = false;
+  function P(){ return cbMode ? paletteB : paletteA; }
+
+  var chartNav = echarts.init(document.getElementById('chartNav'));
+  var chartEvent = echarts.init(document.getElementById('chartEvent'));
+  var chartK = echarts.init(document.getElementById('chartK'));
+  var chartVol = echarts.init(document.getElementById('chartVol'));
+
+  var W = null; // 当前窗口数据
+  var evIn = [];
+  var activeEv = 0;
+  var zoomState = { start: 0, end: 100 };
+
+  function buildWindow(key){
+    var target = RANGES[key].start;
+    var si = 0;
+    for(var i=0;i<dates.length;i++){ if(dates[i] >= target){ si = i; break; } }
+    if(si >= dates.length) si = dates.length - 1;
+    var subDates = dates.slice(si);
+    var cSub = catl.slice(si);
+    var ySub = cyb.slice(si);
+    var baseC = cSub[0] || 1;
+    var baseY = ySub[0] || 1;
+    W = {
+      key: key, si: si, subDates: subDates, cSub: cSub, ySub: ySub,
+      navCatl: cSub.map(function(v){ return +((v/baseC)*100).toFixed(2); }),
+      navCyb: ySub.map(function(v){ return +((v/baseY)*100).toFixed(2); }),
+      startDate: subDates[0], endDate: subDates[subDates.length-1]
+    };
+    evIn = allEvents.filter(function(e){ return e.date >= W.startDate && e.date <= W.endDate; });
+    evIn.sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+    activeEv = evIn.length ? evIn.length - 1 : 0;
+    zoomState = { start: 0, end: 100 };
+  }
+
+  function renderConclusion(){
+    var c0 = W.cSub[0], c1 = W.cSub[W.cSub.length-1];
+    var y0 = W.ySub[0], y1 = W.ySub[W.ySub.length-1];
+    var r = (c0 && c1) ? (c1/c0 - 1)*100 : NaN;
+    var ry = (y0 && y1) ? (y1/y0 - 1)*100 : NaN;
+    var ex = r - ry;
+    var cCls = (r >= 0) ? 'up' : 'down';
+    var yCls = (ry >= 0) ? 'up' : 'down';
+    var eCls = (ex >= 0) ? 'up' : 'down';
+    document.getElementById('conclusionText').innerHTML =
+      '窗口：' + W.startDate + ' 至 ' + W.endDate + '（共 ' + W.subDates.length + ' 个交易日）。' +
+      '宁德时代 <span class="num ' + cCls + '">' + fmtPct(r) + '</span>，' +
+      '同期创业板指 <span class="num ' + yCls + '">' + fmtPct(ry) + '</span>，' +
+      '相对大盘 <span class="num ' + eCls + '">' + fmtPct(ex) + '</span>。';
+    document.getElementById('conclusionSub').textContent =
+      '口径：按区间首尾收盘价计算；窗口起点为 ' + W.startDate + '。仅为数据事实呈现，不构成投资建议。';
+  }
+
+  function renderNav(){
+    var p = P();
+    document.getElementById('navTitle').textContent = '① 从 100 起步：宁德时代 vs 创业板指（' + RANGES[currentKey].label + '）';
+    document.getElementById('navSub').textContent = '基准 ' + W.startDate + ' = 100；圆点为公告（点击看解读）；底部滑块可放大区间';
+
+    var scatterData = [];
+    evIn.forEach(function(e, k){
+      var idx = findIdx(e.date);
+      var pos = idx - W.si;
+      if(pos < 0 || pos >= W.navCatl.length) return;
+      var up = (Number(e.dayChg) >= 0);
+      scatterData.push({
+        value: [dates[idx], W.navCatl[pos]],
+        evIdx: k,
+        title: e.title,
+        dayChg: e.dayChg,
+        t10Alpha: e.t10Alpha,
+        itemStyle: { color: up ? p.up : p.down },
+        symbol: 'triangle',
+        symbolRotate: up ? 0 : 180,
+        symbolSize: 14
+      });
     });
-    return arr;
+
+    var nLabels = W.subDates.length;
+    chartNav.setOption({
+      animation: false,
+      grid: { left: 6, right: 14, top: 30, bottom: 46, containLabel: true },
+      legend: { top: 0, left: 0, itemWidth: 14, itemHeight: 8, textStyle: { fontSize: 11, color: '#4a5462' }, data: ['宁德时代','创业板指','公告'] },
+      tooltip: {
+        trigger: 'axis', confine: true,
+        textStyle: { fontSize: 11 },
+        formatter: function(ps){
+          var s = ps[0].axisValue + '<br/>';
+          ps.forEach(function(it){
+            if(it.seriesName === '公告'){
+              s += '公告：' + (it.data.title || '') + '<br/>当日 ' + fmtPct(it.data.dayChg) + '，其后 10 日相对大盘 ' + fmtPct(it.data.t10Alpha) + '<br/>';
+            } else {
+              s += it.seriesName + '：' + it.value + '<br/>';
+            }
+          });
+          return s;
+        }
+      },
+      xAxis: {
+        type: 'category', data: W.subDates, boundaryGap: false,
+        axisTick: { show: false },
+        axisLine: { lineStyle: { color: '#e2ded6' } },
+        axisLabel: { fontSize: 10, color: '#8a94a0', interval: Math.max(1, Math.floor(nLabels/5)), formatter: function(v){ return v.slice(2, 7); } }
+      },
+      yAxis: {
+        type: 'value', scale: true, name: W.startDate.slice(2) + ' = 100',
+        nameTextStyle: { fontSize: 10, color: '#8a94a0' },
+        axisLabel: { fontSize: 10, color: '#8a94a0' },
+        splitLine: { lineStyle: { color: '#f0ede7' } }
+      },
+      dataZoom: [
+        { type: 'inside', xAxisIndex: 0, start: zoomState.start, end: zoomState.end },
+        {
+          type: 'slider', xAxisIndex: 0, start: zoomState.start, end: zoomState.end,
+          height: 18, bottom: 6, brushSelect: false, handleSize: 18,
+          fillerColor: 'rgba(180,190,205,.20)',
+          borderColor: '#e2ded6', backgroundColor: '#faf8f4',
+          dataBackground: { lineStyle: { color: '#d9dde3' }, areaStyle: { color: '#f0ede7' } },
+          selectedDataBackground: { lineStyle: { color: '#9fb2c9' }, areaStyle: { color: '#e8eef5' } },
+          textStyle: { fontSize: 10, color: '#8a94a0' }
+        }
+      ],
+      series: [
+        { name: '创业板指', type: 'line', data: W.navCyb, symbol: 'none', lineStyle: { width: 1.8, color: p.idx }, itemStyle: { color: p.idx } },
+        { name: '宁德时代', type: 'line', data: W.navCatl, symbol: 'none', lineStyle: { width: 2.2, color: p.up }, itemStyle: { color: p.up } },
+        { name: '公告', type: 'scatter', data: scatterData, z: 5 }
+      ]
+    }, true);
   }
 
-  function navOption(p){
-    var cd = win.cDates, c1 = win.c100, y1 = win.y100;
-    var series = [
-      { name:'宁德时代', type:'line', data:c1, symbol:'none',
-        lineStyle:{ width:2, color:p.catl }, itemStyle:{ color:p.catl },
-        markLine:{ silent:true, symbol:'none', data:[{ yAxis:100, lineStyle:{ color:'#dcd5c8', type:'dashed' }, label:{ formatter:'窗口首日=100', fontSize:10, color:'#a39a88' } }] },
-        markPoint:{ symbol:'pin', symbolSize:24, itemStyle:{ color:p.catl }, label:{ show:false }, data:anchorData() } }
-    ];
-    if(y1){ series.push({ name:'创业板指', type:'line', data:y1, symbol:'none', lineStyle:{ width:2, color:p.cyb, type:'dashed' }, itemStyle:{ color:p.cyb } }); }
-    return {
-      tooltip:{ trigger:'axis', confine:true, formatter:function(ps){
-        var s = ps[0].axisValue + '<br/>';
-        ps.forEach(function(x){ s += x.marker + x.seriesName + '：' + x.value + '（窗口首日=100）<br/>'; });
-        return s;
-      } },
-      legend:{ data: y1 ? ['宁德时代','创业板指'] : ['宁德时代'], top:0, itemWidth:14, itemHeight:8, itemGap:12, textStyle:{ fontSize:11, color:'#6b6257' } },
-      grid:{ left:10, right:18, top:38, bottom:46, containLabel:true },
-      xAxis:{ type:'category', data:cd, boundaryGap:false, axisTick:{show:false}, axisLine:{ lineStyle:{ color:'#e2dcd1' } },
-        axisLabel:{ fontSize:10, color:'#8a8377', interval: Math.max(0, Math.floor(cd.length/4)) } },
-      yAxis:{ type:'value', scale:true, axisLabel:{ fontSize:10, color:'#8a8377' }, splitLine:{ lineStyle:{ color:'#f3eee5' } } },
-      dataZoom:[ DZ_SLIDER(p) ],
-      series: series
-    };
+  function syncZoom(){
+    var opt = chartNav.getOption();
+    var dz = opt.dataZoom && opt.dataZoom[0];
+    var st = (dz && dz.start !== null && dz.start !== undefined) ? dz.start : 0;
+    var en = (dz && dz.end !== null && dz.end !== undefined) ? dz.end : 100;
+    zoomState.start = st;
+    zoomState.end = en;
+    var n = W.subDates.length;
+    if(!n) return;
+    var s = Math.max(0, Math.min(n-1, Math.round(st/100*(n-1))));
+    var e = Math.max(0, Math.min(n-1, Math.round(en/100*(n-1))));
+    if(e < s){ var t = s; s = e; e = t; }
+    var p0 = W.cSub[s], p1 = W.cSub[e];
+    var y0 = W.ySub[s], y1 = W.ySub[e];
+    var r = (p0 && p1) ? (p1/p0 - 1)*100 : NaN;
+    var ry = (y0 && y1) ? (y1/y0 - 1)*100 : NaN;
+    var rCls = (r >= 0) ? 'up' : 'down';
+    var ryCls = (ry >= 0) ? 'up' : 'down';
+    var exCls = ((r - ry) >= 0) ? 'up' : 'down';
+    var note = document.getElementById('zoomNote');
+    note.innerHTML = '所选窗口 ' + W.subDates[s].slice(2) + ' 至 ' + W.subDates[e].slice(2) +
+      '（第 ' + (s+1) + '~' + (e+1) + ' 个交易日，共 ' + n + ' 个）：宁德时代 <b class="' + rCls + '">' + fmtPct(r) + '</b>，' +
+      '创业板指 <b class="' + ryCls + '">' + fmtPct(ry) + '</b>，相对大盘 <b class="' + exCls + '">' + fmtPct(r - ry) + '</b>';
   }
 
-  function ddOption(p){
-    return {
-      tooltip:{ trigger:'axis', confine:true, formatter:function(ps){ return ps[0].axisValue + '<br/>自本窗口内最高收盘的水下幅度：' + ps[0].value + '%'; } },
-      grid:{ left:10, right:18, top:24, bottom:8, containLabel:true },
-      xAxis:{ type:'category', data:win.kDates, boundaryGap:false, axisTick:{show:false}, axisLine:{ lineStyle:{ color:'#e2dcd1' } },
-        axisLabel:{ fontSize:10, color:'#8a8377', interval: Math.max(0, Math.floor(win.kDates.length/4)) } },
-      yAxis:{ type:'value', max:0, axisLabel:{ fontSize:10, color:'#8a8377', formatter:'{value}%' }, splitLine:{ lineStyle:{ color:'#f3eee5' } } },
-      series:[{ type:'line', data:win.dd, symbol:'none', lineStyle:{ width:1.5, color:p.catl }, areaStyle:{ color:p.ddArea } }]
-    };
-  }
-
-  function kOption(p){
-    return {
-      tooltip:{ trigger:'axis', confine:true, axisPointer:{ type:'cross', lineStyle:{ color:'#c9c0ae' } },
-        formatter:function(ps){
-          var it = ps[0];
-          var d = (it.data && it.data.length) ? it.data : null;
-          if(!d) return it.axisValue;
-          return it.axisValue + '<br/>开 ' + d[0] + ' / 收 ' + d[1] + '<br/>低 ' + d[2] + ' / 高 ' + d[3] + '（元）';
-        } },
-      grid:{ left:10, right:18, top:14, bottom:46, containLabel:true },
-      xAxis:{ type:'category', data:win.kDates, axisTick:{show:false}, axisLine:{ lineStyle:{ color:'#e2dcd1' } }, axisLabel:{show:false} },
-      yAxis:{ type:'value', scale:true, axisLabel:{ fontSize:10, color:'#8a8377' }, splitLine:{ lineStyle:{ color:'#f3eee5' } } },
-      dataZoom:[ DZ_SLIDER(p) ],
-      series:[{ name:'宁德时代 日K', type:'candlestick', data:win.kData,
-        itemStyle:{ color:p.up, color0:p.down, borderColor:p.up, borderColor0:p.down } }]
-    };
-  }
-
-  function volOption(p){
-    var vols = [];
-    for(var i=win.s;i<N;i++){
-      var r = ohlcv[i];
-      vols.push({ value:r[4], itemStyle:{ color:(r[1] >= r[0]) ? p.up : p.down } });
-    }
-    return {
-      tooltip:{ trigger:'axis', confine:true, axisPointer:{ type:'shadow' },
-        formatter:function(ps){
-          var v = ps[0].value;
-          return ps[0].axisValue + '<br/>成交量：' + (v != null ? v : '-') + '（手）';
-        } },
-      grid:{ left:10, right:18, top:10, bottom:6, containLabel:true },
-      xAxis:{ type:'category', data:win.kDates, axisTick:{show:false}, axisLine:{ lineStyle:{ color:'#e2dcd1' } },
-        axisLabel:{ fontSize:10, color:'#8a8377', interval: Math.max(0, Math.floor(win.kDates.length/4)) } },
-      yAxis:{ type:'value', min:0, axisLabel:{ show:false }, splitLine:{ lineStyle:{ color:'#f3eee5' } } },
-      dataZoom:[ { type:'inside', xAxisIndex:0, start:0, end:100, zoomOnMouseWheel:false, moveOnMouseMove:false, moveOnMouseWheel:false, filterMode:'none' } ],
-      series:[{ name:'成交量', type:'bar', data:vols, barMaxWidth:6 }]
-    };
-  }
-
-  function renderEventChart(p){
-    var x = useAnns[curIdx];
-    if(!x || N === 0) return;
-    var idx = idxOf(dates.slice(0, N), x.date);
-    var from = Math.max(0, idx - 5), to = Math.min(N - 1, idx + 10);
-    var base = closeAll[idx] || 1;
-    var xs = [], ys = [];
-    for(var i=from;i<=to;i++){ xs.push(dates[i]); ys.push(+(closeAll[i]/base*100).toFixed(2)); }
-    var opt = {
-      tooltip:{ trigger:'axis', confine:true, formatter:function(ps){ return ps[0].axisValue + '<br/>相对公告日：' + ps[0].value + '（公告日=100）'; } },
-      grid:{ left:12, right:18, top:26, bottom:8, containLabel:true },
-      xAxis:{ type:'category', data:xs, boundaryGap:false, axisTick:{show:false}, axisLine:{ lineStyle:{ color:'#e2dcd1' } },
-        axisLabel:{ fontSize:10, color:'#8a8377', interval: Math.max(0, Math.floor(xs.length/4)) } },
-      yAxis:{ type:'value', scale:true, name:'公告日=100', nameTextStyle:{ fontSize:10, color:'#8a8377' },
-        axisLabel:{ fontSize:10, color:'#8a8377' }, splitLine:{ lineStyle:{ color:'#f3eee5' } } },
-      series:[{ type:'line', data:ys, symbol:'circle', symbolSize:4,
-        lineStyle:{ width:2, color:p.catl }, itemStyle:{ color:p.catl },
-        markLine:{ silent:true, symbol:'none', data:[{ xAxis: dates[idx], lineStyle:{ color:'#c9c0ae', type:'dashed' }, label:{ formatter:'公告日', fontSize:10, color:'#8a8377' } }] },
-        markPoint:{ symbol:'pin', symbolSize:26, itemStyle:{ color:p.catl }, label:{show:false}, data:[{ coord:[ dates[idx], 100 ] }] } }]
-    };
-    charts.ev.setOption(opt, true);
-  }
-
-  function visibleAnns(){
-    var out = [];
-    for(var i=0;i<useAnns.length;i++){
-      if(!onlyRecent || useAnns[i].date >= '2026-11-18') out.push({ a:useAnns[i], i:i });
-    }
-    return out;
-  }
-
-  function renderList(){
-    var box = document.getElementById('evList');
-    if(!box) return;
+  function renderEventChips(){
+    var box = document.getElementById('eventChips');
     box.innerHTML = '';
-    var items = visibleAnns();
-    if(items.length === 0){
-      var sp = document.createElement('span');
-      sp.className = 'rule-note';
-      sp.textContent = '该时间范围内没有已登记的公告';
-      box.appendChild(sp);
+    if(!evIn.length){
+      box.innerHTML = '<span class="sub">该时间窗口内无已登记的公告事件。</span>';
       return;
     }
-    items.forEach(function(it){
-      var btn = document.createElement('button');
-      btn.textContent = it.a.date.slice(5) + ' ' + String(it.a.title).slice(0, 10);
-      if(it.i === curIdx) btn.className = 'on';
-      btn.onclick = function(){
-        curIdx = it.i;
-        renderList(); renderEventTitle(); renderEventChart(currentPal());
-        if(drawerOpen) renderDrawer();
-      };
-      box.appendChild(btn);
+    evIn.forEach(function(e, k){
+      var b = document.createElement('button');
+      b.className = 'chip' + (k === activeEv ? ' active' : '');
+      b.textContent = e.date.slice(2) + ' ' + (e.title || '公告').slice(0, 8);
+      b.onclick = function(){ activeEv = k; renderEventChips(); renderEventChart(); };
+      box.appendChild(b);
     });
   }
 
-  function renderEventTitle(){
-    var x = useAnns[curIdx];
-    var t = x ? (x.date + ' · ' + x.title) : '暂无公告数据';
-    var e = document.getElementById('evTitle'); if(e) e.textContent = t;
-    var e2 = document.getElementById('altEv'); if(e2) e2.textContent = t;
+  function renderEventChart(){
+    var p = P();
+    var el = document.getElementById('eventInfo');
+    if(!evIn.length){ chartEvent.clear(); el.textContent = ''; return; }
+    var e = evIn[Math.min(activeEv, evIn.length-1)];
+    var idx = findIdx(e.date);
+    var a = Math.max(0, idx - 5);
+    var b = Math.min(dates.length - 1, idx + 10);
+    var c0 = catl[idx] || 1, y0 = cyb[idx] || 1;
+    var xs = [], cn = [], yn = [];
+    for(var k=a;k<=b;k++){
+      xs.push(dates[k].slice(2));
+      cn.push(+((catl[k]/c0)*100).toFixed(2));
+      yn.push(+((cyb[k]/y0)*100).toFixed(2));
+    }
+    var t0Idx = idx - a;
+
+    chartEvent.setOption({
+      animation: false,
+      grid: { left: 6, right: 14, top: 26, bottom: 20, containLabel: true },
+      legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 8, textStyle: { fontSize: 10.5, color: '#4a5462' }, data: ['宁德时代','创业板指'] },
+      tooltip: { trigger: 'axis', confine: true, textStyle: { fontSize: 11 } },
+      xAxis: {
+        type: 'category', data: xs, boundaryGap: false,
+        axisTick: { show: false },
+        axisLine: { lineStyle: { color: '#e2ded6' } },
+        axisLabel: { fontSize: 10, color: '#8a94a0', interval: Math.max(0, Math.floor(xs.length/5)) }
+      },
+      yAxis: {
+        type: 'value', scale: true, name: '公告日 = 100',
+        nameTextStyle: { fontSize: 10, color: '#8a94a0' },
+        axisLabel: { fontSize: 10, color: '#8a94a0' },
+        splitLine: { lineStyle: { color: '#f0ede7' } }
+      },
+      series: [
+        {
+          name: '宁德时代', type: 'line', data: cn, symbol: 'none',
+          lineStyle: { width: 2.2, color: p.up }, itemStyle: { color: p.up },
+          markLine: {
+            silent: true, symbol: 'none',
+            lineStyle: { type: 'dashed', color: '#b9c0c9', width: 1 },
+            label: { formatter: '公告日', fontSize: 9, color: '#8a94a0', position: 'end' },
+            data: [{ xAxis: xs[t0Idx] }]
+          }
+        },
+        { name: '创业板指', type: 'line', data: yn, symbol: 'none', lineStyle: { width: 1.8, color: p.idx }, itemStyle: { color: p.idx } }
+      ]
+    }, true);
+
+    el.innerHTML =
+      '<span class="tag">' + e.date + '</span>' + (e.title || '公告') +
+      '<br>当日涨跌 ' + fmtPct(e.dayChg) + '；其后 10 个交易日相对大盘 ' + fmtPct(e.t10Alpha);
   }
 
-  var drawerOpen = false;
-  function renderDrawer(){
-    var x = useAnns[curIdx];
-    var tEl = document.getElementById('drawerTitle');
-    var bEl = document.getElementById('drawerBody');
-    if(!x){ if(tEl) tEl.textContent = '公告解读'; if(bEl) bEl.innerHTML = '暂无公告数据'; return; }
-    if(tEl) tEl.textContent = x.date.slice(5) + ' 公告解读';
-    var raw = x.raw || {};
-    var html = '';
-    html += '<p class="drv-t">' + esc(x.title) + '</p>';
-    html += '<p class="drv-m">类别：' + esc(x.category || '公告') + (raw.sentiment ? ' · 情绪标签：' + esc(raw.sentiment) : '') + '</p>';
-    var facts = [];
-    if(raw.close != null) facts.push('公告日收盘 ' + raw.close + ' 元');
-    if(raw.dayChg != null) facts.push('当日涨跌 ' + (raw.dayChg < 0 ? '' : '+') + raw.dayChg + '%' + (raw.dayChg < 0 ? ' ▼' : ' ▲'));
-    if(raw.volRatio != null) facts.push('量比 ' + raw.volRatio);
-    if(raw.t10Alpha != null) facts.push('后10日超额 ' + (raw.t10Alpha < 0 ? '' : '+') + raw.t10Alpha + ' 个百分点' + (raw.t10Alpha < 0 ? ' ▼' : ' ▲'));
-    if(facts.length) html += '<p class="drv-f">' + facts.join(' ｜ ') + '</p>';
-    html += '<p class="drv-note">③ 事件窗口已同步为“以公告日收盘=100”的前5后10个交易日走势。仅呈现事实，不代表因果（R24）。</p>';
-    if(bEl) bEl.innerHTML = html;
+  var popupMask = document.getElementById('popupMask');
+  var popup = document.getElementById('evPopup');
+  function openPopup(e){
+    document.getElementById('popTitle').textContent = e.title || '公司公告';
+    document.getElementById('popDate').textContent = e.date + (e.category ? ' · ' + e.category : '');
+    var parts = [];
+    var dc = Number(e.dayChg);
+    if(!isNaN(dc)) parts.push('公告当天股价' + (dc >= 0 ? '上涨 ' : '下跌 ') + Math.abs(dc).toFixed(2) + '%。');
+    var a = Number(e.t10Alpha);
+    if(!isNaN(a)) parts.push('其后 10 个交易日，相对创业板指' + (a >= 0 ? '跑赢 ' : '跑输 ') + Math.abs(a).toFixed(2) + ' 个百分点。');
+    var vr = Number(e.volRatio);
+    if(!isNaN(vr) && vr > 0) parts.push('当天成交量约为近期平均的 ' + vr.toFixed(2) + ' 倍。');
+    parts.push('上述数字只反映同期的股价反应；公告与涨跌只是时间上相邻，不能据此断定由公告引起。');
+    document.getElementById('popBody').innerHTML = '<p>' + parts.join('') + '</p>';
+    popup.classList.add('open');
+    popupMask.classList.add('open');
   }
-  var justOpened = false;
-  function openDrawer(){
-    renderDrawer();
-    var d = document.getElementById('evDrawer');
-    if(!d) return;
-    d.classList.add('show');
-    d.setAttribute('aria-hidden','false');
-    drawerOpen = true; justOpened = true;
-    setTimeout(function(){ justOpened = false; }, 300);
-  }
-  function hideDrawer(){
-    var d = document.getElementById('evDrawer');
-    if(!d) return;
-    d.classList.remove('show');
-    d.setAttribute('aria-hidden','true');
-    drawerOpen = false;
-  }
-  var closeBtn = document.getElementById('drawerClose');
-  if(closeBtn) closeBtn.onclick = hideDrawer;
-  document.addEventListener('click', function(ev){
-    if(!drawerOpen || justOpened) return;
-    var d = document.getElementById('evDrawer');
-    if(d && d.contains(ev.target)) return;
-    hideDrawer();
-  });
+  function closePopup(){ popup.classList.remove('open'); popupMask.classList.remove('open'); }
+  document.getElementById('btnClosePopup').addEventListener('click', closePopup);
+  popupMask.addEventListener('click', closePopup);
 
-  function updateNavRange(){
-    if(!win || win.c100.length < 2) return;
-    var r = pickRange(charts.nav);
-    var idx = visIdx(win.c100.length, r[0], r[1]);
-    var p = (win.c100[idx[1]] / win.c100[idx[0]] - 1) * 100;
-    var txt = '所选区间 ' + win.cDates[idx[0]].slice(5) + ' ~ ' + win.cDates[idx[1]].slice(5) + '：' + pctText(p) + '（宁德时代，窗口首日=100）';
-    var e = document.getElementById('navRangeTag'); if(e) e.textContent = txt;
-    var e2 = document.getElementById('altLineRange'); if(e2) e2.textContent = '当前所选子区间：' + txt;
-  }
-  function updateKRange(){
-    if(!win || win.kDates.length < 2) return;
-    var r = pickRange(charts.k);
-    var idx = visIdx(win.kDates.length, r[0], r[1]);
-    var a = win.kClose[idx[0]], b = win.kClose[idx[1]];
-    var p = (b / a - 1) * 100;
-    var txt = '所选区间 ' + win.kDates[idx[0]].slice(5) + ' ~ ' + win.kDates[idx[1]].slice(5) + '：' + pctText(p) + '（收盘价 ' + a + ' → ' + b + ' 元）';
-    var e = document.getElementById('kRangeTag'); if(e) e.textContent = txt;
-    var e2 = document.getElementById('altKRange'); if(e2) e2.textContent = '当前所选子区间：' + txt;
-  }
-
-  function refreshTexts(){
-    if(!win) return;
-    var cd = win.cDates, c1 = win.c100, y1 = win.y100;
-    var e;
-    e = document.getElementById('winTag'); if(e) e.textContent = '当前窗口：' + win.label + '（' + cd[0] + ' ~ ' + cd[cd.length-1] + '）';
-    e = document.getElementById('altLineWindow');
-    if(e) e.textContent = '窗口：' + win.label + '，' + cd[0] + ' ~ ' + cd[cd.length-1] + '，共 ' + cd.length + ' 个交易日，以窗口首日为 100';
-    e = document.getElementById('altLineCatl');
-    if(e) e.textContent = '宁德时代归一化：100 → ' + c1[c1.length-1] + '（区间涨跌 ' + pctText(c1[c1.length-1] - 100) + '）';
-    e = document.getElementById('altLineCyb');
-    if(e) e.textContent = y1 ? ('创业板指归一化：100 → ' + y1[y1.length-1] + '（区间涨跌 ' + pctText(y1[y1.length-1] - 100) + '）') : '创业板指：该窗口数据不可用';
-    e = document.getElementById('ddNote');
-    if(e) e.textContent = '口径：以当前窗口（' + win.label + '）内最高收盘为峰的水下幅度；最深约 ' + win.ddMin.toFixed(2) + '%（不代表全历史口径）。';
-    e = document.getElementById('altDD');
-    if(e) e.textContent = '宁德时代自窗口内最高收盘的最大水下幅度：' + win.ddMin.toFixed(2) + '%';
-    e = document.getElementById('altDDScope');
-    if(e) e.textContent = '口径范围：' + win.label + '（' + win.kDates[0] + ' ~ ' + win.kDates[win.kDates.length-1] + '），峰随窗口改变，跨窗口数值不可直接比较';
-    e = document.getElementById('altKScope');
-    if(e) e.textContent = 'K线范围：' + win.label + '，' + win.kDates[0] + ' ~ ' + win.kDates[win.kDates.length-1] + '，共 ' + win.kDates.length + ' 根';
-    e = document.getElementById('altKEnds');
-    if(e) e.textContent = '收盘价：区间首日 ' + win.kClose[0] + ' 元 → 末日 ' + win.kClose[win.kClose.length-1] + ' 元（区间涨跌 ' + pctText((win.kClose[win.kClose.length-1]/win.kClose[0]-1)*100) + '）';
-  }
-
-  function paintAll(){
-    var p = currentPal();
-    document.documentElement.style.setProperty('--up', p.up);
-    document.documentElement.style.setProperty('--down', p.down);
-    charts.nav.setOption(navOption(p), true);
-    charts.dd.setOption(ddOption(p), true);
-    renderEventChart(p);
-    charts.k.setOption(kOption(p), true);
-    charts.vol.setOption(volOption(p), true);
-    updateNavRange();
-    updateKRange();
-    refreshTexts();
-  }
-
-  charts.nav.on('click', function(pr){
-    if(pr && pr.componentType === 'markPoint' && pr.name){
-      var d = String(pr.name);
-      for(var i=0;i<useAnns.length;i++){ if(useAnns[i].date === d){ curIdx = i; break; } }
-      renderList(); renderEventTitle(); renderEventChart(currentPal());
-      openDrawer();
+  chartNav.on('click', function(params){
+    if(params.seriesName === '公告' && params.data && params.data.evIdx !== undefined){
+      var k = params.data.evIdx;
+      if(k < 0 || k >= evIn.length) return;
+      activeEv = k;
+      renderEventChips();
+      renderEventChart();
+      openPopup(evIn[k]);
     }
   });
-  charts.nav.on('dataZoom', function(){ updateNavRange(); });
-  charts.k.on('dataZoom', function(){ updateKRange(); });
+  chartNav.on('dataZoom', function(){ syncZoom(); });
 
-  if(echarts.connect){ echarts.connect([charts.k, charts.vol]); }
+  function renderK(){
+    var p = P();
+    document.getElementById('kTitle').textContent = '③ 日K线与成交量（' + RANGES[currentKey].label + '）';
+    document.getElementById('kSub').textContent = W.startDate + ' 至 ' + W.endDate + '；上：K线，下：成交量（可缩放）';
 
-  document.getElementById('btnCvd').onclick = function(){
-    cvd = !cvd;
-    this.textContent = cvd ? '色盲安全模式：开' : '色盲安全模式';
-    this.className = cvd ? 'on' : '';
-    paintAll();
-  };
-  document.getElementById('btnRecent').onclick = function(){
-    onlyRecent = !onlyRecent;
-    this.className = onlyRecent ? 'on' : '';
-    renderList();
-  };
-
-  var segWin = document.getElementById('segWin');
-  if(segWin){
-    var btns = segWin.querySelectorAll('button');
-    for(var bi=0; bi<btns.length; bi++){
-      (function(b){
-        b.onclick = function(){
-          var i = parseInt(b.getAttribute('data-i'), 10) || 0;
-          if(i === curWin) return;
-          curWin = i;
-          for(var k=0;k<btns.length;k++){ btns[k].className = (k === curWin) ? 'on' : ''; }
-          buildData();
-          paintAll();
-        };
-      })(btns[bi]);
+    var ohlcv = (D.catl && D.catl.ohlcv) || [];
+    var n = Math.min(dates.length, ohlcv.length);
+    var xdates = [], kdata = [], vdata = [];
+    for(var i=W.si;i<n;i++){
+      var r = ohlcv[i];
+      if(!r) continue;
+      xdates.push(dates[i]);
+      var open = r[0], close = r[1], low = r[2], high = r[3], vol = r[4];
+      kdata.push([open, close, low, high]);
+      var up = close >= open;
+      vdata.push({ value: vol, itemStyle: { color: up ? p.up : p.down } });
     }
+
+    var nX = xdates.length;
+    var lblInterval = Math.max(1, Math.floor(nX/5));
+
+    chartK.setOption({
+      animation: false,
+      grid: { left: 6, right: 14, top: 12, bottom: 24, containLabel: true },
+      tooltip: { trigger: 'axis', confine: true, textStyle: { fontSize: 11 }, axisPointer: { type: 'cross' }, formatter: function(ps){
+        var arr = ps.filter(function(x){ return x.seriesType === 'candlestick'; });
+        if(!arr.length) return '';
+        var d = arr[0].data;
+        return arr[0].axisValue + '<br/>开 ' + d[1] + '　收 ' + d[2] + '<br/>低 ' + d[3] + '　高 ' + d[4];
+      } },
+      xAxis: {
+        type: 'category', data: xdates,
+        axisTick: { show: false },
+        axisLine: { lineStyle: { color: '#e2ded6' } },
+        axisLabel: { fontSize: 10, color: '#8a94a0', interval: lblInterval, formatter: function(v){ return v.slice(2, 7); } }
+      },
+      yAxis: {
+        scale: true, name: '元',
+        nameTextStyle: { fontSize: 10, color: '#8a94a0' },
+        axisLabel: { fontSize: 10, color: '#8a94a0' },
+        splitLine: { lineStyle: { color: '#f0ede7' } }
+      },
+      dataZoom: [{ type: 'inside', start: 0, end: 100 }],
+      series: [
+        {
+          name: '日K', type: 'candlestick', data: kdata,
+          itemStyle: { color: p.up, color0: p.down, borderColor: p.up, borderColor0: p.down }
+        }
+      ]
+    }, true);
+
+    chartVol.setOption({
+      animation: false,
+      grid: { left: 6, right: 14, top: 8, bottom: 20, containLabel: true },
+      tooltip: { trigger: 'axis', confine: true, textStyle: { fontSize: 11 }, formatter: function(ps){
+        if(!ps.length) return '';
+        return ps[0].axisValue + '<br/>成交量 ' + ps[0].data.value;
+      } },
+      xAxis: {
+        type: 'category', data: xdates,
+        axisTick: { show: false },
+        axisLine: { lineStyle: { color: '#e2ded6' } },
+        axisLabel: { fontSize: 10, color: '#8a94a0', interval: lblInterval, formatter: function(v){ return v.slice(2, 7); } }
+      },
+      yAxis: {
+        type: 'value', min: 0,
+        axisLabel: { fontSize: 10, color: '#8a94a0' },
+        splitLine: { lineStyle: { color: '#f0ede7' } }
+      },
+      dataZoom: [{ type: 'inside', start: 0, end: 100 }],
+      series: [
+        { name: '成交量', type: 'bar', data: vdata, barWidth: '62%' }
+      ]
+    }, true);
+
+    chartK.group = 'kv';
+    chartVol.group = 'kv';
+    echarts.connect('kv');
   }
+
+  function renderAll(){
+    buildWindow(currentKey);
+    renderConclusion();
+    renderNav();
+    syncZoom();
+    renderEventChips();
+    renderEventChart();
+    renderK();
+  }
+
+  var seg = document.getElementById('rangeSeg');
+  seg.addEventListener('click', function(ev){
+    var btn = ev.target.closest ? ev.target.closest('button[data-key]') : null;
+    if(!btn) return;
+    var key = btn.getAttribute('data-key');
+    if(!key || key === currentKey) return;
+    currentKey = key;
+    var all = seg.querySelectorAll('button');
+    for(var i=0;i<all.length;i++){
+      all[i].classList.toggle('active', all[i].getAttribute('data-key') === key);
+    }
+    renderAll();
+  });
+
+  var btnCB = document.getElementById('btnCB');
+  btnCB.addEventListener('click', function(){
+    cbMode = !cbMode;
+    btnCB.classList.toggle('on', cbMode);
+    renderAll();
+  });
+
+  var drawer = document.getElementById('drawer');
+  var mask = document.getElementById('mask');
+  function openDrawer(){ drawer.classList.add('open'); mask.classList.add('open'); }
+  function closeDrawer(){ drawer.classList.remove('open'); mask.classList.remove('open'); }
+  document.getElementById('btnRationale').addEventListener('click', openDrawer);
+  document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
+  mask.addEventListener('click', closeDrawer);
 
   window.addEventListener('resize', function(){
-    for(var k in charts){ if(charts[k] && charts[k].resize) charts[k].resize(); }
+    chartNav.resize(); chartEvent.resize(); chartK.resize(); chartVol.resize();
   });
 
-  function setTxt(id, v){ var e = document.getElementById(id); if(e) e.textContent = v; }
-  function setNum(id, v){
-    var e = document.getElementById(id);
-    if(!e) return;
-    e.textContent = v;
-    e.className = (v.indexOf('-') === 0) ? 'down' : 'up';
-  }
-  function signed(v, unit){ return (v < 0 ? '' : '+') + v + unit + (v < 0 ? ' ▼' : ' ▲'); }
-
-  var r6 = (D.meta && D.meta.retail6M) || {};
-  var cR = (r6.catlReturnPct != null) ? r6.catlReturnPct : -47.38;
-  var yR = (r6.cybReturnPct != null) ? r6.cybReturnPct : -45.01;
-  var exR = (r6.excessPct != null) ? r6.excessPct : -2.37;
-  setNum('numCatl', signed(cR, '%'));
-  setNum('numCyb', signed(yR, '%'));
-  setNum('numEx', signed(exR, ' 个百分点'));
-  setNum('sCatl', signed(cR, '%'));
-  setNum('sCyb', signed(yR, '%'));
-  setNum('sEx', (exR < 0 ? '' : '+') + exR + 'pct' + (exR < 0 ? ' ▼' : ' ▲'));
-
-  var src = (D.meta && D.meta.sources) || [];
-  var snap = (D.meta && D.meta.snapshotTime) || '2026-12-18 16:14';
-  var foot = document.getElementById('foot');
-  if(foot){
-    foot.innerHTML = '数据来源：' + (src.length ? src.join('；') : '腾讯财经/东方财富公开接口及公开锂价与渗透率数据') +
-      '<br/>行情快照时间：' + snap + '；可用K线区间：2021-01-04 ~ 2026-12-18（共 ' + N + ' 个交易日）。' +
-      '<br/>本页仅作数据呈现与基准对比，不构成投资建议。';
-  }
-
-  buildData();
-  renderList();
-  renderEventTitle();
-  paintAll();
+  renderAll();
 })();
 </script>
 </body>
